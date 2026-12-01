@@ -7,10 +7,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline.
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.1.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.1.0`
-2. `index.html` header badge – `<span class="ver">v1.1.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.1.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.1.1**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.1.1`
+2. `index.html` header badge – `<span class="ver">v1.1.1</span>`
+3. `sw.js` `VERSION` – `'mp-v1.1.1'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
