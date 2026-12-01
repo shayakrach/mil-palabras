@@ -1,0 +1,34 @@
+# Mil palabras – project notes
+
+Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Used on his Android phone in Chrome.
+
+## Files
+- `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
+- `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline. Bump `VERSION` in `sw.js` on every app change so phones pick up the update.
+
+## Next step (not done yet)
+Create a **public** GitHub repo `shayakrach/mil-palabras`, push these files to `main`, enable GitHub Pages from `main` / root, and give Shay the URL. He then:
+1. saves a backup in his current (local-file) copy of the app,
+2. opens the Pages URL in Chrome on Android → ⋮ → Install app,
+3. restores the backup once in the installed app.
+After that the address never changes, so updates keep his progress automatically.
+
+## How the app works
+- Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
+- Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
+- Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know": show the correct answer for 4 s, then auto-advance (Next skips the wait). Shay asked for exactly this.
+- No suspend feature (Shay asked to remove it).
+- Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned.
+- Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
+- Backup section: copy backup, save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists), restore from file or pasted text.
+
+## Sentences
+- Three built-in sentences between the `SENTENCES START` / `SENTENCES END` markers.
+- New sentences come as a file loaded in the app (Sentences → Load sentences file); the HTML does not change for that. Format: `{"sentences":[{"es","en","level":"easy|medium|hard","words":[]}]}`. Duplicates (same `es`) are skipped. Sentence progress is keyed by the Spanish text.
+- Levels: easy = only learned words; medium = mostly learned + 1–2 learning words; hard = more learning words, at most one not-yet-started word, longer/richer grammar.
+- Sentence files are made by a separate Claude skill (`mil-palabras-sentences`) plus a weekly scheduled task, working from Google Drive: `05 Language Learning/Mil palabras/` with `Backups/` and `Sentences/` subfolders. That part does not need this repo.
+
+## Rules from Shay
+- Keep the app offline and a single page.
+- Never delete anything without his explicit approval, given twice.
+- Number questions when asking him questions.
