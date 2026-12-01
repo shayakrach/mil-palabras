@@ -6,12 +6,14 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline. Bump `VERSION` in `sw.js` on every app change so phones pick up the update.
 
-## Next step (not done yet)
-Create a **public** GitHub repo `shayakrach/mil-palabras`, push these files to `main`, enable GitHub Pages from `main` / root, and give Shay the URL. He then:
-1. saves a backup in his current (local-file) copy of the app,
-2. opens the Pages URL in Chrome on Android → ⋮ → Install app,
-3. restores the backup once in the installed app.
-After that the address never changes, so updates keep his progress automatically.
+## Hosting (done 2026-12-01)
+- Public repo: https://github.com/shayakrach/mil-palabras (branch `main`).
+- Live app: https://shayakrach.github.io/mil-palabras/ (GitHub Pages from `main` / root; `.nojekyll` keeps Pages from running Jekyll).
+- Shay moves from his old local-file copy by: saving a backup there, opening the live URL in Chrome on Android → ⋮ → Install app, and restoring the backup once in the installed app.
+- The address never changes, so pushing to `main` updates his installed app and keeps his progress. Remember to bump `VERSION` in `sw.js` with every app change.
+
+## Commits
+Follow the musiclingo style: a short imperative subject with the `sw.js` version in brackets, e.g. `Fix X (mp-2)`, then a body explaining what changed, why, and how it was checked, then the `Co-Authored-By` line.
 
 ## How the app works
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
