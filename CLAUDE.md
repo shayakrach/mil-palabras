@@ -4,16 +4,32 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 
 ## Files
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
-- `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline. Bump `VERSION` in `sw.js` on every app change so phones pick up the update.
+- `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline.
+
+## Versioning (same scheme as musiclingo)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.1.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.1.0`
+2. `index.html` header badge – `<span class="ver">v1.1.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.1.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+
+Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
+- new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
+- small fix or removal → PATCH (v1.2.0 → v1.2.1)
+- notes-only commits (`CLAUDE.md`, `README.md`) → no bump, no version in the subject.
+
+Musiclingo once left its cache name unbumped for ~8 releases and phones kept running old code, which is why the cache name is tied to the app version here.
 
 ## Hosting (done 2026-12-01)
 - Public repo: https://github.com/shayakrach/mil-palabras (branch `main`).
 - Live app: https://shayakrach.github.io/mil-palabras/ (GitHub Pages from `main` / root; `.nojekyll` keeps Pages from running Jekyll).
 - Shay moves from his old local-file copy by: saving a backup there, opening the live URL in Chrome on Android → ⋮ → Install app, and restoring the backup once in the installed app.
-- The address never changes, so pushing to `main` updates his installed app and keeps his progress. Remember to bump `VERSION` in `sw.js` with every app change.
+- The address never changes, so merging to `main` updates his installed app and keeps his progress (see Versioning).
 
-## Commits
-Follow the musiclingo style: a short imperative subject with the `sw.js` version in brackets, e.g. `Fix X (mp-2)`, then a body explaining what changed, why, and how it was checked, then the `Co-Authored-By` line.
+## Commits and branches
+Follow musiclingo:
+- Work on a `claude/<short-topic>` branch, push it, and open a pull request to `main`; Shay merges it.
+- Subject: short and imperative, with the new app version in brackets, e.g. `Add audio for sentences (v1.2.0)`.
+- Body: what changed, why, and how it was checked (e.g. in the browser), then the `Co-Authored-By` line.
 
 ## How the app works
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.

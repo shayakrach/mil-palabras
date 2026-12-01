@@ -1,5 +1,6 @@
-// Offline support for Mil palabras. Bump VERSION when the app changes.
-const VERSION = 'mp-1';
+// Offline support for Mil palabras. VERSION is the cache name: keep it equal to
+// the app version in index.html (<title> and the .ver badge) and bump all three together.
+const VERSION = 'mp-v1.1.0';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
