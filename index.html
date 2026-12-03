@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.1.1</title>
+<title>Mil palabras v1.2.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a3122f">
 <link rel="icon" href="icon-192.png">
@@ -68,11 +68,12 @@ h2{font-size:18px;margin:0 0 8px}
 .note .speak{display:inline;min-height:0;padding:0 4px}
 .mini{min-height:32px;padding:0 8px;font-size:13px;border-radius:8px}
 #list tr.off td{opacity:.45}#list tr.off td:last-child{opacity:1}
+.field{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink);margin-top:8px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.1.1</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
+<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.2.0</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
 <main>
 <div class="card" id="card">
 <div class="rank" id="rank"></div><div class="box" id="boxl"></div>
@@ -104,6 +105,12 @@ h2{font-size:18px;margin:0 0 8px}
 <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
 <textarea id="bkText" rows="3" placeholder="…or paste a backup here" style="width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);padding:10px 12px;background:var(--card);color:var(--ink);font:14px/1.4 ui-monospace,monospace"></textarea>
 <button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button> <span id="bkMsg" class="hint"></span>
+<div id="drv" style="margin-top:22px"><h2 style="font-size:16px">Auto-backup to Google Drive</h2>
+<p class="hint" style="margin-top:0" id="drvState"></p>
+<input id="drvUrl" class="field" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Upload link" placeholder="Upload link (https://script.google.com/…/exec)">
+<input id="drvKey" class="field" type="password" autocomplete="off" aria-label="Upload key" placeholder="Key">
+<div class="chips" style="margin-top:8px"><button id="drvSave" type="button">Save and upload</button><button id="drvNow" type="button">Upload now</button><button id="drvOff" type="button">Turn off</button></div>
+<span id="drvMsg" class="hint" aria-live="polite"></span></div>
 <div style="margin-top:22px"><button id="reset" type="button">Reset my progress</button><span id="rmsg" class="hint"></span></div></section>
 </main>
 <script>
@@ -253,7 +260,8 @@ let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textCont
 
 /* Backup / restore. The backup also lists learned words in plain text, for the sentence skill. */
 const bkMsg=t=>{$('bkMsg').textContent=t};
-const backupText=()=>JSON.stringify({app:'milpalabras',v:2,at:new Date().toISOString(),
+const appVersion=()=>(document.querySelector('.ver')||{}).textContent||'';
+const backupText=()=>JSON.stringify({app:'milpalabras',v:2,appVersion:appVersion(),at:new Date().toISOString(),
  learned:W.filter(w=>status(w.i)==='learned').map(w=>w.es),
  learning:W.filter(w=>status(w.i)==='learning').map(w=>w.es),
  sentenceCount:getSL().length,st});
@@ -281,6 +289,45 @@ function addSentences(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){$
 $('snLoad').onclick=()=>$('snFile').click();
 $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSentences(await f.text())}catch(err){$('snMsg').textContent=' Could not read that file.'}e.target.value=''};
 $('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{restore(await f.text())}catch(err){bkMsg('Could not read that file.')}e.target.value=''};
+/* Auto-backup to Google Drive through Shay's own Apps Script tunnel (tools/drive-backup-tunnel.gs).
+   The link and key are kept on this device only: not in the repo and not in backup files.
+   A backup is sent when progress has changed since the last upload: on opening the app, every few
+   minutes while it is open, when it goes to the background, and when the phone comes back online. */
+const DKEY=KEY+'-drive';
+let drv={};try{drv=JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){}
+const saveDrv=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drv))}catch(e){}};
+const drvOn=()=>!!(drv.url&&drv.key);
+const drvMsg=t=>{$('drvMsg').textContent=t};
+const sig=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(Math.imul(h,33)^s.charCodeAt(i))>>>0;return h.toString(36)};
+function drvShow(){
+ $('drvState').textContent=!drvOn()?'Off. Paste your upload link and key once; after that your progress is uploaded to Drive by itself.'
+  :drv.err?'On. Last upload failed ('+drv.err+'); it will try again.'
+  :drv.last?'On. Last upload: '+new Date(drv.last).toLocaleString()+'.':'On. Nothing uploaded yet.';
+ show('drvNow',drvOn());show('drvOff',drvOn());$('drvSave').textContent=drvOn()?'Save changes':'Save and upload'}
+let drvBusy=false,drvAgain=false;
+async function drvUpload(manual){if(!drvOn())return;
+ if(drvBusy){if(manual){drvAgain=true;drvMsg(' Uploading…')}return}
+ const now=sig(JSON.stringify(st));if(!manual&&now===drv.sig)return;
+ if(!navigator.onLine){if(manual)drvMsg(' You are offline. It will upload when you are back online.');return}
+ drvBusy=true;if(manual)drvMsg(' Uploading…');
+ try{const name='mil-palabras-backup-'+today()+'.json';
+  const body=JSON.stringify({key:drv.key,name,content:backupText()});
+  const r=await fetch(drv.url,{method:'POST',body,keepalive:body.length<60000});
+  let d;try{d=await r.json()}catch(e){throw new Error('no answer from the upload link')}
+  if(!d||!d.ok)throw new Error(d&&d.error||'upload refused');
+  drv.last=Date.now();drv.sig=now;drv.err='';saveDrv();drvMsg(manual?' Uploaded '+name+' to Drive.':'')}
+ catch(e){drv.err=String(e&&e.message||e);saveDrv();if(manual)drvMsg(' Upload failed: '+drv.err+'.')}
+ finally{drvBusy=false;drvShow();if(drvAgain){drvAgain=false;drvUpload(true)}}}
+$('drvSave').onclick=()=>{const u=$('drvUrl').value.trim(),k=$('drvKey').value.trim();
+ if(!/^https:\/\/\S+$|^http:\/\/(localhost|127\.0\.0\.1)[:\/]\S*$/.test(u)){drvMsg(' Paste the upload link (it starts with https://).');$('drvUrl').focus();return}
+ if(!k){drvMsg(' Paste the key too.');$('drvKey').focus();return}
+ drv={url:u,key:k};saveDrv();drvShow();drvUpload(true)};
+$('drvNow').onclick=()=>drvUpload(true);
+$('drvOff').onclick=()=>{drv={};saveDrv();$('drvUrl').value='';$('drvKey').value='';drvShow();drvMsg(' Auto-backup is off. Nothing was removed from Drive.')};
+$('drvUrl').value=drv.url||'';$('drvKey').value=drv.key||'';drvShow();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')drvUpload(false)});
+addEventListener('online',()=>drvUpload(false));
+setTimeout(()=>drvUpload(false),3000);setInterval(()=>drvUpload(false),5*6e4);
 renderChips();stats();next();
 }
 </script>
