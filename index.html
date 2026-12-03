@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.3.0</title>
+<title>Mil palabras v1.4.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a3122f">
 <link rel="icon" href="icon-192.png">
@@ -47,11 +47,10 @@ button.pri{background:var(--band);color:#fff;border-color:transparent}
 .opts button.shown{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink);font-weight:600}
 .type{display:flex;gap:8px;width:100%;max-width:420px}
 .type input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
-.speak{border:0;background:none;color:var(--muted);font-size:14px;text-decoration:underline;min-height:32px}
 section{margin-top:22px}
 h2{font-size:18px;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{min-height:40px;padding:0 12px;font-size:14px}
+.chips button{min-height:44px;padding:0 14px;font-size:14px}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:transparent}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
@@ -71,19 +70,74 @@ h2{font-size:18px;margin:0 0 8px}
 .mini{min-height:32px;padding:0 8px;font-size:13px;border-radius:8px}
 #list tr.off td{opacity:.45}#list tr.off td:last-child{opacity:1}
 .field{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink);margin-top:8px}
+/* Text only for screen readers. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lbl{display:block;font-size:14px;font-weight:600;margin-top:12px}
+.lbl+.field{margin-top:4px}
+.field.area{min-height:88px;padding:10px 12px;font:14px/1.4 ui-monospace,monospace}
+.err{color:var(--bad);font-size:14px;margin:4px 0 0;min-height:0}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:var(--bad)!important;outline-color:var(--bad)}
+/* Every button: hover (mouse only), pressed and disabled looks. */
+button{transition:background-color .15s,border-color .15s,filter .15s,transform .08s}
+@media(hover:hover){button:hover:not(:disabled){border-color:var(--muted)}button.pri:hover:not(:disabled),.opts button.right:hover,.opts button.wrong:hover{filter:brightness(1.08)}}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.speak{display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font-size:14px;text-decoration:none;padding:0 14px}
+/* Header: title on the left, Menu on the right. */
+header .row{display:block}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.top>div{flex:1 1 12em}
+#prog{margin-top:6px}
+.menubtn{flex:none;display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35);color:#fff}
+@media(hover:hover){.menubtn:hover:not(:disabled){border-color:#fff;background:rgba(255,255,255,.2)}}
+/* The one-line practice summary that opens the menu. */
+.sumbtn{width:100%;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:8px 16px}
+.sumgo{color:var(--band);font-weight:600;flex:none}
+:root[data-theme=dark] .sumgo{color:var(--acc)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sumgo{color:var(--acc)}}
+/* Menu: a bottom sheet on phones, a centred panel on wider screens. */
+dialog#menu{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:100%;max-height:88vh;margin:auto 0 0;border-radius:18px 18px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
+dialog#menu::backdrop{background:rgba(20,6,10,.55)}
+@media(min-width:640px){dialog#menu{max-width:600px;margin:auto;border-radius:18px;max-height:85vh}}
+.mtop{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px 0;background:var(--bg)}
+.mhead h2{margin:0}
+.iconbtn{width:44px;padding:0;display:inline-grid;place-items:center}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.6em,1fr));gap:6px;padding:10px 16px}
+.tabs [role=tab]{border-radius:999px;font-size:14px;padding:0 8px}
+.tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--bg);border-color:transparent}
+.panel{padding:6px 16px 24px}
+.panel section{margin-top:16px}
+h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
+.block{margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.badbtn{color:var(--bad)}
+@media(prefers-reduced-motion:no-preference){
+ dialog#menu[open]{animation:sheetIn .22s ease-out}
+ dialog#menu.closing{animation:sheetOut .16s ease-in forwards}
+ dialog#menu[open]::backdrop{animation:fadeIn .22s ease-out}
+ .panel:not([hidden]){animation:fadeIn .18s ease-out}
+ .card.enter>*{animation:fadeIn .18s ease-out}
+}
+@keyframes sheetIn{from{transform:translateY(24px);opacity:0}}
+@keyframes sheetOut{to{transform:translateY(24px);opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.3.0</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
+<header><div class="row"><div class="top"><div><h1>Mil palabras <span class="ver">v1.4.0</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div>
+<button id="menuBtn" class="menubtn" type="button" aria-haspopup="dialog" aria-controls="menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button></div>
+<div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
 <main>
 <div class="card" id="card">
 <div class="rank" id="rank"></div><div class="box" id="boxl"></div>
 <div class="big" id="q">…</div>
-<div class="tools"><button class="speak" id="say" type="button">Hear it</button></div>
-<div class="ans" id="a"></div>
-<div class="opts hide" id="opts"></div>
-<form class="type hide" id="typef"><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the Spanish word"><button class="pri">Check</button></form>
+<div class="tools"><button class="speak" id="say" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Hear it</button></div>
+<div class="ans" id="a" aria-live="polite"></div>
+<div class="opts hide" id="opts" role="group" aria-label="Answer options"></div>
+<form class="type hide" id="typef" novalidate><label for="tin" class="sr">Your answer</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the Spanish word" aria-describedby="tinErr"><button class="pri">Check</button></form>
+<p class="err" id="tinErr" role="alert"></p>
 </div>
 <div class="note" id="note" aria-live="polite"></div>
 <div class="acts" id="acts">
@@ -97,24 +151,43 @@ h2{font-size:18px;margin:0 0 8px}
 </div>
 <div class="acts hide" id="after"><button id="nextb" class="pri" type="button">Next</button></div>
 <div class="stats" id="statsbox"><div><b id="sNew">0</b><span>new</span></div><div><b id="sLearn">0</b><span>learning</span></div><div><b id="sDone">0</b><span>learned</span></div></div>
-<section><h2>Mode</h2><div class="chips" id="modes"></div></section>
-<section><h2>Direction</h2><div class="chips" id="dirs"></div></section>
-<section><h2>Words</h2><div class="chips" id="decks"></div><p class="hint">Words are roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
-<section><h2>Word list</h2><input id="search" type="search" placeholder="Search Spanish or English" style="width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink)"><div class="chips" id="filters" style="margin-top:10px"></div><p class="hint" id="lcount"></p><table id="list"></table></section>
-<section><h2>Sentences</h2><p class="hint" style="margin-top:0">Pick a level for Sentences mode. Easy: only words you know. Medium: mostly known plus a few you are learning. Hard: more new words and longer sentences. Load a new sentences file to add more; your progress stays as it is.</p><div class="chips" id="slevels"></div><div class="chips" style="margin-top:10px"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><span id="snMsg" class="hint"></span></section>
-<section><h2>Backup</h2><p class="hint" style="margin-top:0">Your progress is saved only in this browser. Save a backup now and then so you never lose it.</p>
+<button id="sumBtn" class="sumbtn" type="button" aria-haspopup="dialog" aria-controls="menu"><span id="sumText"></span><span class="sumgo">Change</span></button>
+</main>
+<dialog id="menu" aria-labelledby="menuTitle">
+<div class="mtop"><div class="mhead"><h2 id="menuTitle">Menu</h2><button id="menuClose" class="iconbtn" type="button" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
+<div class="tabs" role="tablist" aria-label="Menu sections">
+<button role="tab" type="button" id="tab-practice" aria-controls="p-practice" aria-selected="true">Practice</button><button role="tab" type="button" id="tab-words" aria-controls="p-words" aria-selected="false" tabindex="-1">Words</button><button role="tab" type="button" id="tab-sentences" aria-controls="p-sentences" aria-selected="false" tabindex="-1">Sentences</button><button role="tab" type="button" id="tab-backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Backup</button>
+</div></div>
+<div class="panel" role="tabpanel" id="p-practice" aria-labelledby="tab-practice">
+<section><h3 id="hMode">Mode</h3><div class="chips" id="modes" role="group" aria-labelledby="hMode"></div></section>
+<section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div></section>
+<section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
+<section><h3 id="hLvl">Sentence level</h3><div class="chips" id="slevels" role="group" aria-labelledby="hLvl"></div><p class="hint">Easy: only words you know. Medium: a few you're learning. Hard: more new words, longer sentences.</p></section>
+</div>
+<div class="panel" role="tabpanel" id="p-words" aria-labelledby="tab-words" hidden>
+<label for="search" class="lbl">Search</label><input id="search" class="field" type="search" placeholder="Spanish or English">
+<div class="chips" id="filters" role="group" aria-label="Show" style="margin-top:10px"></div><p class="hint" id="lcount" aria-live="polite"></p><table id="list"></table>
+</div>
+<div class="panel" role="tabpanel" id="p-sentences" aria-labelledby="tab-sentences" hidden>
+<p class="hint" style="margin-top:0">New sentences arrive by themselves when Auto-backup to GitHub is on (Backup tab). You can also load a sentences file; your progress stays as it is.</p>
+<div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
+</div>
+<div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden>
+<p class="hint" style="margin-top:0">Your progress is saved only in this browser. Keep a backup so you never lose it.</p>
 <div class="chips"><button id="bkCopy" type="button">Copy backup</button><button id="bkSave" type="button">Save backup file</button><button id="bkLoad" type="button">Restore from file</button></div>
 <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
-<textarea id="bkText" rows="3" placeholder="…or paste a backup here" style="width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);padding:10px 12px;background:var(--card);color:var(--ink);font:14px/1.4 ui-monospace,monospace"></textarea>
-<button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button> <span id="bkMsg" class="hint"></span>
-<div id="gh" style="margin-top:22px"><h2 style="font-size:16px">Auto-backup to GitHub</h2>
+<label for="bkText" class="lbl">Or paste a backup</label>
+<textarea id="bkText" rows="3" class="field area" aria-describedby="bkMsg"></textarea>
+<button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button><p id="bkMsg" class="hint" role="status"></p>
+<div id="gh" class="block"><h3>Auto-backup to GitHub</h3>
 <p class="hint" style="margin-top:0" id="ghState"></p>
-<input id="ghRepo" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Progress repo" placeholder="owner/repo">
-<input id="ghToken" class="field" type="password" autocomplete="off" aria-label="GitHub access token" placeholder="Access token (github_pat_…)">
+<label for="ghRepo" class="lbl">Repo</label><input id="ghRepo" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo" aria-describedby="ghRepoErr"><p class="err" id="ghRepoErr"></p>
+<label for="ghToken" class="lbl">Access token</label><input id="ghToken" class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-describedby="ghTokenErr"><p class="err" id="ghTokenErr"></p>
 <div class="chips" style="margin-top:8px"><button id="ghSave" type="button">Save and upload</button><button id="ghNow" type="button">Upload now</button><button id="ghOff" type="button">Turn off</button></div>
-<span id="ghMsg" class="hint" aria-live="polite"></span></div>
-<div style="margin-top:22px"><button id="reset" type="button">Reset my progress</button><span id="rmsg" class="hint"></span></div></section>
-</main>
+<p id="ghMsg" class="hint" role="status"></p></div>
+<div class="block danger"><h3>Start over</h3><p class="hint" style="margin-top:0">Clears all progress on this phone. Save a backup first.</p><button id="reset" type="button" class="badbtn">Reset my progress</button><p id="rmsg" class="hint" role="status"></p></div>
+</div>
+</dialog>
 <script>
 {
 const RAW=["de|of, from", "la|the (fem.)", "que|that, which", "el|the (masc.)", "en|in, on", "y|and", "a|to, at", "los|the (masc. pl.)", "se|oneself (reflexive)", "del|of the", "las|the (fem. pl.)", "un|a, an (masc.)", "por|by, for, through", "con|with", "no|no, not", "una|a, an (fem.)", "su|his, her, their, your", "para|for, in order to", "es|is", "al|to the", "lo|it, the (neuter)", "como|like, as", "más|more", "o|or", "pero|but", "sus|his, her, their (pl.)", "le|to him, to her", "ha|has", "me|me", "si|if", "sin|without", "sobre|on, about", "este|this (masc.)", "ya|already", "entre|between", "cuando|when", "todo|all, everything", "esta|this (fem.)", "ser|to be (identity)", "son|they are", "dos|two", "también|also", "fue|was, went", "había|there was, had", "era|was", "muy|very", "años|years", "hasta|until", "desde|since, from", "está|is (location, state)", "mi|my", "porque|because", "qué|what?", "solo|only, alone", "han|they have", "yo|I", "hay|there is, there are", "vez|time (occurrence)", "puede|he/she can", "todos|all, everyone", "así|like this, so", "nos|us", "ni|nor, not even", "parte|part", "tiene|has", "él|he", "uno|one", "donde|where", "bien|well", "tiempo|time, weather", "mismo|same", "ese|that (masc.)", "ahora|now", "cada|each, every", "vida|life", "otro|other, another", "después|after, later", "te|you (object)", "otros|others", "aunque|although", "esa|that (fem.)", "eso|that (neuter)", "hace|does, makes; ago", "otra|other (fem.)", "gobierno|government", "tan|so, as", "durante|during", "siempre|always", "día|day", "tanto|so much", "ella|she", "tres|three", "sí|yes", "dijo|said", "sido|been", "gran|great, big", "país|country", "según|according to", "menos|less, fewer", "mundo|world", "año|year", "antes|before", "estado|state; been", "contra|against", "sino|but rather", "forma|form, way", "caso|case", "nada|nothing", "hacer|to do, to make", "general|general", "estaba|was (state)", "poco|little, few", "estos|these", "presidente|president", "mayor|bigger, older", "ante|before, in front of", "unos|some", "les|to them", "algo|something", "hacia|towards", "casa|house, home", "ellos|they", "ayer|yesterday", "hecho|done; fact", "primera|first (fem.)", "mucho|much, a lot", "mientras|while", "además|besides", "quien|who", "momento|moment", "millones|millions", "esto|this (neuter)", "hombre|man", "están|they are", "pues|well, then", "hoy|today", "lugar|place", "nacional|national", "trabajo|work, job", "otras|others (fem.)", "mejor|better, best", "nuevo|new", "decir|to say", "algunos|some", "entonces|then", "todas|all (fem.)", "días|days", "debe|must, should", "política|politics, policy", "cómo|how?", "casi|almost", "toda|all (fem.)", "tal|such", "luego|then, later", "pasado|past, last", "primer|first", "medio|half, middle, means", "va|goes", "estas|these (fem.)", "sea|be (subjunctive)", "tenía|had", "nunca|never", "poder|power; to be able", "aquí|here", "ver|to see", "veces|times", "embargo|sin embargo: however", "partido|match; political party", "personas|people", "grupo|group", "cuenta|account, bill", "pueden|they can", "tienen|they have", "misma|same (fem.)", "nueva|new (fem.)", "cual|which", "fueron|they were, went", "mujer|woman, wife", "frente|front, forehead", "tras|after, behind", "cosas|things", "fin|end", "ciudad|city", "he|I have (auxiliary)", "social|social", "manera|way, manner", "tener|to have", "sistema|system", "será|will be", "historia|history, story", "muchos|many", "tipo|type, guy", "cuatro|four", "dentro|inside", "nuestro|our", "punto|point", "dice|says", "cualquier|any", "noche|night", "aún|still, yet", "agua|water", "parece|seems", "haber|to have (auxiliary)", "situación|situation", "fuera|outside", "bajo|under, low, short", "grandes|big (pl.)", "nuestra|our (fem.)", "ejemplo|example", "acuerdo|agreement (de acuerdo: agreed)", "usted|you (formal)", "hizo|did, made", "nadie|nobody", "países|countries", "horas|hours", "posible|possible", "tarde|afternoon; late", "ley|law", "importante|important", "guerra|war", "desarrollo|development", "proceso|process", "realidad|reality", "sentido|sense, meaning", "lado|side", "mí|me (after preposition)", "tu|your (informal)", "cambio|change", "allí|there", "mano|hand", "eran|they were", "estar|to be (state, location)", "número|number", "sociedad|society", "unas|some (fem.)", "centro|center", "padre|father", "gente|people", "final|end; final", "relación|relationship", "cuerpo|body", "obra|work (of art), construction", "incluso|even, including", "través|a través de: through", "último|last", "madre|mother", "mis|my (pl.)", "modo|way, mode", "problema|problem", "cinco|five", "información|information", "ojos|eyes", "muerte|death", "nombre|name", "algunas|some (fem.)", "público|public", "siglo|century", "todavía|still, yet", "meses|months", "mañana|tomorrow; morning", "esos|those", "nosotros|we", "hora|hour", "muchas|many (fem.)", "pueblo|town, village; people", "alguna|some, any (fem.)", "dar|to give", "tú|you (informal)", "derecho|right, law; straight", "verdad|truth", "podría|could, might", "sería|would be", "junto|together, next to", "cabeza|head", "aquel|that (over there)", "cuanto|as much as", "tierra|land, earth", "equipo|team, equipment", "segundo|second", "dicho|said", "cierto|true, certain", "nivel|level", "podía|could (past)", "familia|family", "largo|long", "falta|lack", "llegar|to arrive", "propio|own", "cosa|thing", "primero|first", "seguridad|security, safety", "hemos|we have", "mal|bad, badly", "algún|some, any", "semana|week", "varios|several", "real|real, royal", "sé|I know", "voz|voice", "paso|step", "señor|sir, Mr.", "mil|thousand", "quienes|who (pl.)", "proyecto|project", "mercado|market", "mayoría|majority", "luz|light", "claro|clear; of course", "iba|was going", "orden|order", "español|Spanish", "quiere|wants", "programa|program", "palabras|words", "van|they go", "empresa|company", "ahí|there", "libro|book", "igual|equal, the same", "persona|person", "creo|I believe, I think", "tengo|I have", "dios|God", "fuerza|strength, force", "único|only, unique", "acción|action", "amor|love", "policía|police", "puerta|door", "pesar|a pesar de: despite", "zona|area, zone", "sabe|knows", "calle|street", "tampoco|neither, not either", "música|music", "ningún|no, not any", "vista|view, sight", "campo|field, countryside", "buen|good", "saber|to know (facts)", "razón|reason", "niños|children", "tema|topic, subject", "dinero|money", "servicio|service", "hijo|son", "estoy|I am", "hablar|to speak, to talk", "dio|gave", "minutos|minutes", "camino|path, way", "seis|six", "quién|who?", "fondo|bottom, background", "dirección|direction, address", "papel|paper, role", "demás|the rest, others", "idea|idea", "especial|special", "diferente|different", "base|base", "ambos|both", "libertad|freedom", "espacio|space", "ir|to go", "actual|current", "estudio|study", "salud|health", "principio|beginning, principle", "cultura|culture", "anterior|previous", "alto|tall, high", "mediante|by means of", "arte|art", "paz|peace", "imagen|image", "medida|measure", "datos|data", "consejo|advice, council", "personal|personal; staff", "interés|interest", "ninguna|no, none (fem.)", "cara|face", "edad|age", "movimiento|movement", "visto|seen", "bueno|good", "uso|use", "niño|child, boy", "difícil|difficult", "joven|young", "futuro|future", "mes|month", "pronto|soon", "soy|I am", "cerca|near", "resultado|result", "educación|education", "atención|attention", "capacidad|capacity, ability", "efecto|effect", "necesario|necessary", "valor|value, courage", "aire|air", "siguiente|next, following", "comunidad|community", "necesidad|need", "calidad|quality", "economía|economy", "jefe|boss, chief", "estamos|we are", "universidad|university", "diez|ten", "hijos|children, sons", "duda|doubt", "crisis|crisis", "próximo|next", "tenemos|we have", "decisión|decision", "apenas|barely, hardly", "época|era, period", "banco|bank, bench", "precio|price", "peor|worse, worst", "lejos|far", "negro|black", "blanco|white", "rojo|red", "verde|green", "azul|blue", "amarillo|yellow", "querer|to want, to love", "llevar|to carry, to wear", "dejar|to leave, to let", "seguir|to follow, to continue", "encontrar|to find", "llamar|to call", "venir|to come", "pensar|to think", "salir|to go out, to leave", "volver|to return", "tomar|to take, to drink", "conocer|to know (people, places)", "vivir|to live", "quedar|to stay, to remain", "creer|to believe", "mirar|to look at", "contar|to count, to tell", "empezar|to begin", "esperar|to wait, to hope", "buscar|to look for", "entrar|to enter", "trabajar|to work", "escribir|to write", "perder|to lose", "entender|to understand", "pedir|to ask for, to order", "recibir|to receive", "recordar|to remember", "terminar|to finish", "permitir|to allow", "aparecer|to appear", "conseguir|to get, to achieve", "servir|to serve", "sacar|to take out", "necesitar|to need", "mantener|to keep, to maintain", "leer|to read", "caer|to fall", "cambiar|to change", "presentar|to present, to introduce", "crear|to create", "abrir|to open", "oír|to hear", "acabar|to finish", "ganar|to win, to earn", "traer|to bring", "morir|to die", "aceptar|to accept", "explicar|to explain", "preguntar|to ask", "tocar|to touch, to play (music)", "reconocer|to recognize", "estudiar|to study", "alcanzar|to reach", "nacer|to be born", "correr|to run", "utilizar|to use", "pagar|to pay", "ayudar|to help", "gustar|to like", "jugar|to play", "escuchar|to listen", "ofrecer|to offer", "descubrir|to discover", "levantar|to lift, to raise", "intentar|to try", "usar|to use", "decidir|to decide", "repetir|to repeat", "olvidar|to forget", "comer|to eat", "mostrar|to show", "mover|to move", "continuar|to continue", "aprender|to learn", "comprar|to buy", "subir|to go up", "evitar|to avoid", "cerrar|to close", "bajar|to go down", "elegir|to choose", "preparar|to prepare", "enviar|to send", "beber|to drink", "dormir|to sleep", "viajar|to travel", "caminar|to walk", "vender|to sell", "enseñar|to teach, to show", "cocinar|to cook", "limpiar|to clean", "lavar|to wash", "nadar|to swim", "bailar|to dance", "cantar|to sing", "llorar|to cry", "reír|to laugh", "sonreír|to smile", "odiar|to hate", "amar|to love", "desear|to wish", "soñar|to dream", "despertar|to wake up", "contestar|to answer", "responder|to respond", "mandar|to send, to order", "invitar|to invite", "visitar|to visit", "celebrar|to celebrate", "compartir|to share", "conducir|to drive (Spain)", "manejar|to drive, to handle", "parar|to stop", "girar|to turn", "cruzar|to cross", "llenar|to fill", "romper|to break", "arreglar|to fix", "construir|to build", "cuidar|to take care of", "guardar|to keep, to save", "devolver|to give back", "prestar|to lend", "cobrar|to charge", "costar|to cost", "ahorrar|to save (money)", "gastar|to spend", "reservar|to book, to reserve", "alquilar|to rent", "llover|to rain", "nevar|to snow", "amigo|friend", "amiga|friend (fem.)", "hermano|brother", "hermana|sister", "abuelo|grandfather", "abuela|grandmother", "tío|uncle", "tía|aunt", "primo|cousin", "esposa|wife", "esposo|husband", "novia|girlfriend", "novio|boyfriend", "hija|daughter", "bebé|baby", "chico|boy, guy", "chica|girl", "perro|dog", "gato|cat", "comida|food, meal", "desayuno|breakfast", "almuerzo|lunch", "cena|dinner", "pan|bread", "leche|milk", "café|coffee", "té|tea", "vino|wine", "cerveza|beer", "carne|meat", "pollo|chicken", "pescado|fish (food)", "huevo|egg", "arroz|rice", "fruta|fruit", "manzana|apple", "naranja|orange", "queso|cheese", "sal|salt", "azúcar|sugar", "restaurante|restaurant", "mesa|table", "silla|chair", "cama|bed", "habitación|room, bedroom", "baño|bathroom", "cocina|kitchen", "ventana|window", "pared|wall", "piso|floor, apartment", "coche|car", "tren|train", "avión|plane", "autobús|bus", "aeropuerto|airport", "estación|station, season", "billete|ticket, banknote", "maleta|suitcase", "viaje|trip", "hotel|hotel", "playa|beach", "mar|sea", "río|river", "montaña|mountain", "árbol|tree", "flor|flower", "sol|sun", "luna|moon", "cielo|sky", "lluvia|rain", "nieve|snow", "frío|cold", "calor|heat", "tienda|shop", "ropa|clothes", "zapato|shoe", "camisa|shirt", "tarjeta|card", "teléfono|phone", "ordenador|computer (Spain)", "correo|mail, email", "mensaje|message", "reunión|meeting", "oficina|office", "escuela|school", "clase|class", "profesor|teacher", "estudiante|student", "médico|doctor", "hospital|hospital", "enfermo|sick", "dolor|pain", "fiesta|party", "regalo|gift", "cumpleaños|birthday", "canción|song", "película|movie", "juego|game", "deporte|sport", "fútbol|football, soccer", "pelota|ball", "lunes|Monday", "martes|Tuesday", "miércoles|Wednesday", "jueves|Thursday", "viernes|Friday", "sábado|Saturday", "domingo|Sunday", "enero|January", "febrero|February", "marzo|March", "abril|April", "mayo|May", "junio|June", "julio|July", "agosto|August", "septiembre|September", "octubre|October", "noviembre|November", "diciembre|December", "primavera|spring", "verano|summer", "otoño|autumn", "invierno|winter", "siete|seven", "ocho|eight", "nueve|nine", "once|eleven", "doce|twelve", "veinte|twenty", "treinta|thirty", "cien|one hundred", "millón|million", "mitad|half", "izquierda|left", "derecha|right (direction)", "arriba|up, above", "abajo|down, below", "delante|in front", "detrás|behind", "encima|on top", "debajo|underneath", "temprano|early", "anoche|last night", "jamás|never, ever", "quizás|maybe", "rápido|fast", "lento|slow", "fácil|easy", "caro|expensive", "barato|cheap", "grande|big", "pequeño|small", "viejo|old", "bonito|pretty", "feo|ugly", "malo|bad", "feliz|happy", "triste|sad", "cansado|tired", "contento|glad, pleased", "enojado|angry", "loco|crazy", "listo|ready; clever", "rico|rich; tasty", "pobre|poor", "lleno|full", "vacío|empty", "abierto|open", "cerrado|closed", "limpio|clean", "sucio|dirty", "caliente|hot", "fresco|fresh, cool", "seco|dry", "mojado|wet", "duro|hard", "blando|soft", "fuerte|strong", "débil|weak", "gordo|fat", "delgado|thin", "guapo|handsome, good-looking", "simpático|nice, friendly", "amable|kind", "inteligente|intelligent", "tonto|silly", "seguro|sure, safe", "peligroso|dangerous", "libre|free", "ocupado|busy", "hola|hello", "adiós|goodbye", "gracias|thank you", "favor|favor (por favor: please)", "perdón|sorry, excuse me", "bienvenido|welcome", "vale|OK (Spain)", "pregunta|question", "respuesta|answer", "palabra|word", "idioma|language", "lengua|tongue, language", "letra|letter; lyrics", "frase|sentence, phrase", "color|color", "tamaño|size", "peso|weight", "resto|rest", "lista|list", "error|mistake", "ayuda|help", "miedo|fear", "suerte|luck", "sueño|dream; sleepiness", "beso|kiss", "corazón|heart", "alma|soul", "mente|mind", "pelo|hair", "boca|mouth", "nariz|nose", "oreja|ear", "diente|tooth", "brazo|arm", "pierna|leg", "pie|foot", "dedo|finger", "espalda|back", "piel|skin", "sangre|blood", "fuego|fire", "piedra|stone", "madera|wood", "oro|gold", "plata|silver; money", "vaso|glass (for drinking)", "botella|bottle", "plato|plate, dish", "cuchillo|knife", "tenedor|fork", "cuchara|spoon", "caja|box", "bolsa|bag", "llave|key", "reloj|watch, clock", "foto|photo", "mapa|map", "puente|bridge", "plaza|square", "iglesia|church", "museo|museum", "parque|park", "jardín|garden", "edificio|building", "barrio|neighborhood", "isla|island", "lago|lake", "bosque|forest", "animal|animal", "pájaro|bird", "caballo|horse", "pez|fish (alive)", "minuto|minute", "fecha|date", "cita|appointment, date", "plan|plan", "vuelo|flight", "salida|exit, departure", "llegada|arrival", "entrada|entrance; ticket", "esquina|corner", "metro|subway; meter", "pasaporte|passport", "cuarto|room; quarter", "propina|tip", "camarero|waiter", "cliente|customer, client", "negocio|business", "contrato|contract", "sueldo|salary", "compañero|colleague, classmate", "tarea|task, homework", "meta|goal", "éxito|success", "esfuerzo|effort", "experiencia|experience", "conocimiento|knowledge", "oportunidad|opportunity", "ventaja|advantage", "riesgo|risk", "herramienta|tool", "máquina|machine", "red|network, net", "pantalla|screen", "archivo|file", "código|code", "nube|cloud", "aplicación|application, app", "usuario|user", "contraseña|password", "página|page", "noticia|news item", "periódico|newspaper", "bastante|quite, enough", "demasiado|too much", "alguien|someone", "ninguno|none, no one", "cuál|which?", "dónde|where?", "cuándo|when?", "cuánto|how much?", "realmente|really", "exactamente|exactly", "normalmente|normally", "probablemente|probably", "adelante|forward, ahead", "atrás|back, behind", "alrededor|around", "excepto|except", "eres|you are (informal)", "somos|we are", "estás|you are (state)", "tienes|you have", "quiero|I want", "puedo|I can", "voy|I go", "vamos|we go; let's go", "sabes|you know", "fui|I was, I went", "tuve|I had", "hice|I did, I made", "dije|I said", "quería|I/he wanted", "podemos|we can", "necesito|I need", "gusta|pleases (me gusta: I like)", "gusto|pleasure, taste", "mujeres|women", "hombres|men", "casos|cases", "manos|hands", "partir|a partir de: from; to leave", "ministro|minister", "trata|deals with", "respecto|regarding", "quiso|wanted (tried)", "puesto|position, job", "total|total", "española|Spanish (fem.)", "condiciones|conditions", "interior|inside, interior", "obras|works", "fuerzas|forces", "ciento|hundred (por ciento: percent)", "producción|production", "diferentes|different (pl.)", "capital|capital", "relaciones|relations", "medios|means; media", "población|population", "empresas|companies", "servicios|services", "haya|there may be (subjunctive)", "siendo|being", "media|half; average", "primeros|first (pl.)", "sector|sector", "miembros|members", "existe|exists", "actividad|activity", "hacía|was doing", "nuevos|new (pl.)", "nuestros|our (pl.)", "estaban|they were", "posibilidad|possibility", "sigue|continues, follows", "investigación|research", "figura|figure", "central|central", "organización|organization", "serie|series", "carácter|character", "prensa|press", "control|control", "militar|military", "congreso|congress", "justicia|justice", "mundial|worldwide", "recursos|resources", "varias|several (fem.)", "popular|popular", "tenido|had", "pantalón|trousers", "abrigo|coat", "sombrero|hat", "gafas|glasses", "paraguas|umbrella", "cartera|wallet", "bolígrafo|pen", "lápiz|pencil", "cuaderno|notebook", "mochila|backpack", "puerto|port", "barco|boat, ship", "bicicleta|bicycle", "camión|truck", "carretera|road", "fin de semana|weekend", "mediodía|noon", "medianoche|midnight", "pasado mañana|day after tomorrow", "vacaciones|vacation", "sentir|to feel", "parecer|to seem", "poner|to put", "pasar|to happen, to pass", "deber|must, should; to owe", "ganas|desire (tener ganas: to feel like)", "ojo|eye", "hambre|hunger", "sed|thirst", "cuello|neck", "estómago|stomach", "hombro|shoulder", "rodilla|knee", "vecino|neighbor", "pareja|couple, partner", "boda|wedding", "nieto|grandson", "sobrino|nephew", "chaqueta|jacket", "vestido|dress", "falda|skirt", "camiseta|T-shirt", "calcetín|sock", "sopa|soup", "ensalada|salad"];
@@ -160,13 +233,15 @@ const GAP=[0,6e4,3e5,36e5,864e5,2592e5];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 
-function chips(el,items,val,set,after){el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;set(b.dataset.k);after()}}
+function chips(el,items,val,set,after){el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const had=b===document.activeElement;set(k);after();const n=el.querySelector(`[data-k="${k}"]`);if(n&&had)n.focus()}}
 function renderChips(){
  const go=()=>{saveUI();renderChips();next()};
  chips($('modes'),modes,mode,k=>mode=k,go);chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>deck=+k,go);
  chips($('slevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k;mode='sent'},go);
- chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()})}
+ chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
+ const lab=(a,k)=>(a.find(x=>String(x[0])===String(k))||[,''])[1];
+ $('sumText').textContent=lab(modes,mode)+' · '+(dir==='es'?'ES → EN':'EN → ES')+' · '+(mode==='sent'?lab(LEVELS,slevel)+' sentences':deck?'Words '+decks[deck].n:'All words')}
 
 /* Spaced repetition pick: mostly due reviews, then new items in order, otherwise weak ones. */
 function pickGen(p,B,S){if(!p.length)return null;const now=Date.now();
@@ -182,7 +257,8 @@ function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(mode==='cards'
 
 function next(){clearTimeout(tmr);answered=false;const S=mode==='sent';
  cur=S?pickGen(sentPool(),st.sbox,st.sseen):pickGen(pool(),st.box,st.seen);
- $('note').textContent='';$('a').textContent='';$('a').className='ans';
+ $('note').textContent='';$('a').textContent='';$('a').className='ans';tinErr('');
+ const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
  show('opts',false);show('typef',false);show('grade',false);show('after',false);
  if(!cur){$('rank').textContent='';$('boxl').textContent='';
   $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
@@ -220,13 +296,13 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  rec(ok?2:0);showAnswer();show('acts',false);
  finish(ok?RIGHT_MS:WRONG_MS)};
 $('typef').onsubmit=e=>{e.preventDefault();if(answered){next();return}
- const v=norm($('tin').value);if(!v){$('tin').focus();return}
+ const v=norm($('tin').value);if(!v){tinErr('Type an answer first.');$('tin').focus();return}
  answered=true;const ok=v===norm(cur.es);rec(ok?2:0);
  showAnswer((ok?'<span style="color:var(--ok)">Correct: </span>':'<span style="color:var(--bad)">Answer: </span>')+esc(cur.es)+' = '+esc(cur.en));
  finish(ok?RIGHT_MS:WRONG_MS)};
 $('say').onclick=()=>{if(!cur)return;try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('say').textContent='Audio not available'}};
 
-document.addEventListener('keydown',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').open||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
  if(!$('after').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
  if(e.key==='0'){dontKnow();return}
  if(mode==='cards'||mode==='sent'){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
@@ -250,7 +326,7 @@ function score(w,q){const e=norm(w.es),n=norm(w.en);
  if(e.includes(q))return 5;
  if(n.includes(q))return 6;
  return -1}
-function list(){const q=norm($('search').value);
+function list(){if($('p-words').hidden)return;const q=norm($('search').value);
  let rows=W.filter(w=>filter==='all'||status(w.i)===filter);
  if(q){rows=rows.map(w=>[score(w,q),w]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i).map(x=>x[1])}
  const total=rows.length,cap=q||filter!=='all'?400:100;rows=rows.slice(0,cap);
@@ -279,7 +355,8 @@ function restore(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){bkMsg(
  const n=Object.keys(s.seen).length;
  if(Object.keys(st.seen).length&&!confirm('Replace your current progress with this backup ('+n+' words)?'))return;
  st=fix(s);save();stats();next();$('bkText').value='';bkMsg('Restored progress for '+n+' words.')}
-$('bkPaste').onclick=()=>{const t=$('bkText').value;if(!t.trim()){bkMsg('Paste a backup into the box first.');return}restore(t)};
+$('bkPaste').onclick=()=>{const t=$('bkText').value;if(!t.trim()){bkMsg('Paste a backup into the box first.');$('bkText').setAttribute('aria-invalid','true');$('bkText').focus();return}restore(t)};
+$('bkText').oninput=()=>$('bkText').removeAttribute('aria-invalid');
 $('bkLoad').onclick=()=>$('bkFile').click();
 function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch(e){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
  const arr=Array.isArray(d)?d:d&&Array.isArray(d.sentences)?d.sentences:null;
@@ -329,11 +406,11 @@ async function ghUpload(manual){if(!ghOn())return;
  if(ghBusy){if(manual){ghAgain=true;ghMsg(' Uploading…')}return}
  const now=sig(JSON.stringify(st));if(!manual&&now===gh.sig)return;
  if(!navigator.onLine){if(manual)ghMsg(' You are offline. It will upload when you are back online.');return}
- ghBusy=true;if(manual)ghMsg(' Uploading…');
+ ghBusy=true;$('ghSave').disabled=$('ghNow').disabled=true;if(manual)ghMsg('Uploading…');
  try{const d=await ghPut(backupText(),'Backup '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC ('+appVersion()+')');
   gh.sha=d&&d.content&&d.content.sha||'';gh.last=Date.now();gh.sig=now;gh.err='';saveGh();if(manual)ghMsg(' Saved to GitHub.')}
  catch(e){gh.err=String(e&&e.message||e);saveGh();if(manual)ghMsg(' Upload failed: '+gh.err+'.')}
- finally{ghBusy=false;ghShow();if(ghAgain){ghAgain=false;ghUpload(true)}}}
+ finally{ghBusy=false;$('ghSave').disabled=$('ghNow').disabled=false;ghShow();if(ghAgain){ghAgain=false;ghUpload(true)}}}
 /* Load sentence files from the repo's sentences/ folder that haven't been loaded yet (or changed since). */
 let ghSnBusy=false;
 async function ghSentences(){if(!ghOn()||ghSnBusy||!navigator.onLine)return;ghSnBusy=true;
@@ -346,8 +423,9 @@ async function ghSentences(){if(!ghOn()||ghSnBusy||!navigator.onLine)return;ghSn
  catch(e){/* quiet: the next check will try again */}
  finally{ghSnBusy=false}}
 $('ghSave').onclick=()=>{const r=$('ghRepo').value.trim(),t=$('ghToken').value.trim();
- if(!/^[\w.-]+\/[\w.-]+$/.test(r)){ghMsg(' Type the repo as owner/name, e.g. '+GH_DEFAULT_REPO+'.');$('ghRepo').focus();return}
- if(!t){ghMsg(' Paste the access token too.');$('ghToken').focus();return}
+ fieldErr('ghRepo','');fieldErr('ghToken','');
+ if(!/^[\w.-]+\/[\w.-]+$/.test(r)){fieldErr('ghRepo','Type the repo as owner/name, e.g. '+GH_DEFAULT_REPO+'.');$('ghRepo').focus();return}
+ if(!t){fieldErr('ghToken','Paste the access token.');$('ghToken').focus();return}
  const keep=gh.repo===r?{files:gh.files,sha:gh.sha}:{};gh={...keep,repo:r,token:t,api:gh.api};saveGh();ghShow();ghUpload(true).then(ghSentences)};
 $('ghNow').onclick=()=>{ghUpload(true);ghSentences()};
 $('ghOff').onclick=()=>{gh={};saveGh();$('ghToken').value='';$('ghRepo').value=GH_DEFAULT_REPO;ghShow();ghMsg(' Auto-backup is off. Nothing was removed from GitHub.')};
@@ -355,6 +433,25 @@ $('ghRepo').value=gh.repo||GH_DEFAULT_REPO;$('ghToken').value=gh.token||'';ghSho
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ghUpload(false)});
 addEventListener('online',()=>{ghUpload(false);ghSentences()});
 setTimeout(()=>{ghUpload(false);ghSentences()},3000);setInterval(()=>ghUpload(false),5*6e4);
+/* Field errors shown right under the field they belong to. */
+function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
+function tinErr(m){fieldErr('tin',m)}
+$('tin').addEventListener('input',()=>tinErr(''));
+['ghRepo','ghToken'].forEach(id=>$(id).addEventListener('input',()=>fieldErr(id,'')));
+/* Menu: a modal sheet with four tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
+const menu=$('menu'),tabEls=[...menu.querySelectorAll('[role=tab]')];let opener=null,curTab='practice';
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function selectTab(name,focus){curTab=name;for(const t of tabEls){const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()}
+ if(name==='words')list()}
+function openMenu(tab){opener=document.activeElement;selectTab(tab||curTab);if(!menu.open)menu.showModal();menu.querySelector('[aria-selected=true]').focus()}
+function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
+ const done=()=>{menu.classList.remove('closing');menu.close();if(opener&&opener.focus)opener.focus({preventScroll:true})};
+ if(reduced())return done();menu.classList.add('closing');setTimeout(done,160)}
+$('menuBtn').onclick=()=>openMenu();$('sumBtn').onclick=()=>openMenu('practice');$('menuClose').onclick=closeMenu;
+menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
+tabEls.forEach((t,i)=>{t.onclick=()=>selectTab(t.id.slice(4),true);
+ t.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabEls.length-1}[e.key];if(k===undefined)return;e.preventDefault();selectTab(tabEls[(k+tabEls.length)%tabEls.length].id.slice(4),true)}});
 renderChips();stats();next();
 }
 </script>
