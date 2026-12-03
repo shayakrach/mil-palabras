@@ -5,13 +5,13 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 ## Files
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline.
-- `tools/drive-backup-tunnel.gs` – Google Apps Script web app (runs in Shay's Google account, not part of the page) that saves backups from the app into Drive. Setup steps are in its header.
+- `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.2.1**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.2.1`
-2. `index.html` header badge – `<span class="ver">v1.2.1</span>`
-3. `sw.js` `VERSION` – `'mp-v1.2.1'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.3.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.3.0`
+2. `index.html` header badge – `<span class="ver">v1.3.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.3.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -41,13 +41,13 @@ Follow musiclingo:
 - Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned.
 - Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
 - Backup section: copy backup, save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists and `appVersion`), restore from file or pasted text.
-- Auto-backup to Google Drive (v1.2.0): the app POSTs `{key, name, content}` to the Apps Script tunnel, which writes `Mil palabras/Backups/mil-palabras-backup-YYYY-MM-DD.json` (one file per day; a later upload that day updates it; nothing is deleted) and also overwrites one always-current copy, `Mil palabras/mil-palabras-progress-current.json` – the place to read Shay's latest progress from. It is deliberately outside `Backups/` so it never counts as a backup. Sent only when progress changed since the last upload: on opening, every 5 min while open, when the app goes to the background, and when the phone comes back online. The link and key are stored only on the phone in `localStorage` key `milpalabras-v1-drive` – never put them in the repo (it's public) or in backup files.
+- Auto-backup to GitHub (v1.3.0, replaced the Drive tunnel of v1.2.0): the app writes `progress-current.json` into Shay's **private** repo `shayakrach/mil-palabras-progress` through the GitHub contents API, with a fine-grained token that can only read/write that repo. Each upload is a commit (author `Mil palabras app`, no-reply email), so the repo history keeps every older version. Sent only when progress changed since the last upload: on opening, every 5 min while open, when the app goes to the background, and when the phone comes back online. On a version clash (409/422) it re-reads the file's sha and retries once. The app also loads every new or changed `.json` in the repo's `sentences/` folder by itself (on opening and when back online), without jumping away from the current card. Repo name and token are stored only on the phone in `localStorage` key `milpalabras-v1-github` – never put the token in this public repo or in backup files. The token expires (max a year); renew it at github.com/settings/personal-access-tokens.
 
 ## Sentences
 - Three built-in sentences between the `SENTENCES START` / `SENTENCES END` markers.
 - New sentences come as a file loaded in the app (Sentences → Load sentences file); the HTML does not change for that. Format: `{"sentences":[{"es","en","level":"easy|medium|hard","words":[]}]}`. Duplicates (same `es`) are skipped. Sentence progress is keyed by the Spanish text.
 - Levels: easy = only learned words; medium = mostly learned + 1–2 learning words; hard = more learning words, at most one not-yet-started word, longer/richer grammar.
-- Sentence files are made by a separate Claude skill (`mil-palabras-sentences`) plus a weekly scheduled task, working from Google Drive: `05 Language Learning/Mil palabras/` with `Backups/` and `Sentences/` subfolders. That part does not need this repo.
+- Sentence files are made by the weekly scheduled task "Mil palabras – weekly sentences" (Sundays 9:00, on Shay's computer) using the `mil-palabras-sentences` skill: it reads `progress-current.json` from `shayakrach/mil-palabras-progress` and adds `sentences/sentences-YYYY-MM-DD.json` there with `gh`. If the repo has no progress yet it falls back to the old Drive backups in `05 Language Learning/Mil palabras/Backups/`. That part does not need this repo.
 
 ## Rules from Shay
 - Keep the app offline and a single page.

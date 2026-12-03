@@ -1,4 +1,7 @@
 /**
+ * NO LONGER USED since app v1.3.0: the app now backs up to the private GitHub repo
+ * shayakrach/mil-palabras-progress instead. Kept until Shay approves deleting it.
+ *
  * Mil palabras – Drive backup tunnel (Google Apps Script web app).
  *
  * The app on GitHub Pages cannot write to Google Drive by itself. This small
