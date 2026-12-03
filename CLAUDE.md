@@ -5,12 +5,13 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 ## Files
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` – make it installable (PWA) and offline.
+- `tools/drive-backup-tunnel.gs` – Google Apps Script web app (runs in Shay's Google account, not part of the page) that saves backups from the app into Drive. Setup steps are in its header.
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.1.1**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.1.1`
-2. `index.html` header badge – `<span class="ver">v1.1.1</span>`
-3. `sw.js` `VERSION` – `'mp-v1.1.1'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.2.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.2.0`
+2. `index.html` header badge – `<span class="ver">v1.2.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.2.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -38,7 +39,8 @@ Follow musiclingo:
 - No suspend feature (Shay asked to remove it).
 - Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned.
 - Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
-- Backup section: copy backup, save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists), restore from file or pasted text.
+- Backup section: copy backup, save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists and `appVersion`), restore from file or pasted text.
+- Auto-backup to Google Drive (v1.2.0): the app POSTs `{key, name, content}` to the Apps Script tunnel, which writes `Mil palabras/Backups/mil-palabras-backup-YYYY-MM-DD.json` (one file per day; a later upload that day updates it; nothing is deleted). Sent only when progress changed since the last upload: on opening, every 5 min while open, when the app goes to the background, and when the phone comes back online. The link and key are stored only on the phone in `localStorage` key `milpalabras-v1-drive` – never put them in the repo (it's public) or in backup files.
 
 ## Sentences
 - Three built-in sentences between the `SENTENCES START` / `SENTENCES END` markers.
