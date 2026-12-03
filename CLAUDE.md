@@ -8,10 +8,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – Google Apps Script web app (runs in Shay's Google account, not part of the page) that saves backups from the app into Drive. Setup steps are in its header.
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.2.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.2.0`
-2. `index.html` header badge – `<span class="ver">v1.2.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.2.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.2.1**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.2.1`
+2. `index.html` header badge – `<span class="ver">v1.2.1</span>`
+3. `sw.js` `VERSION` – `'mp-v1.2.1'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -35,6 +35,7 @@ Follow musiclingo:
 ## How the app works
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
+- Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
 - Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know": show the correct answer for 4 s, then auto-advance (Next skips the wait). Shay asked for exactly this.
 - No suspend feature (Shay asked to remove it).
 - Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned.

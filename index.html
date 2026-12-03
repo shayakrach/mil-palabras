@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.2.0</title>
+<title>Mil palabras v1.2.1</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a3122f">
 <link rel="icon" href="icon-192.png">
@@ -43,6 +43,8 @@ button.pri{background:var(--band);color:#fff;border-color:transparent}
 .opts button{min-height:56px;line-height:1.2;padding:8px}
 .opts button.right{background:var(--ok);color:#fff;border-color:transparent}
 .opts button.wrong{background:var(--bad);color:#fff;border-color:transparent}
+/* Don't know: point out the answer without the green that means "you got it right". */
+.opts button.shown{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink);font-weight:600}
 .type{display:flex;gap:8px;width:100%;max-width:420px}
 .type input{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
 .speak{border:0;background:none;color:var(--muted);font-size:14px;text-decoration:underline;min-height:32px}
@@ -73,7 +75,7 @@ h2{font-size:18px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.2.0</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
+<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.2.1</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
 <main>
 <div class="card" id="card">
 <div class="rank" id="rank"></div><div class="box" id="boxl"></div>
@@ -209,7 +211,7 @@ function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=
 function finish(ms){show('acts',false);show('grade',false);show('after',true);$('nextb').focus({preventScroll:true});clearTimeout(tmr);tmr=setTimeout(next,ms)}
 function reveal(){if(!cur||answered)return;showAnswer();show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
 function dontKnow(){if(!cur||answered)return;answered=true;rec(0);
- if(mode==='quiz'&&!cur.s){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('right')}
+ if(mode==='quiz'&&!cur.s){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
  showAnswer();finish(WRONG_MS)}
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;$('nextb').onclick=next;
 $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
