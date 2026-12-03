@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.2.1</title>
+<title>Mil palabras v1.3.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#a3122f">
 <link rel="icon" href="icon-192.png">
@@ -75,7 +75,7 @@ h2{font-size:18px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.2.1</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
+<header><div class="row"><div><h1>Mil palabras <span class="ver">v1.3.0</span></h1><div class="sub">About 1,000 of the most common Spanish words</div></div><div class="sub" id="prog">0 / 1000 learned</div></div><div class="meter"><i id="bar"></i></div></header>
 <main>
 <div class="card" id="card">
 <div class="rank" id="rank"></div><div class="box" id="boxl"></div>
@@ -107,12 +107,12 @@ h2{font-size:18px;margin:0 0 8px}
 <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
 <textarea id="bkText" rows="3" placeholder="…or paste a backup here" style="width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);padding:10px 12px;background:var(--card);color:var(--ink);font:14px/1.4 ui-monospace,monospace"></textarea>
 <button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button> <span id="bkMsg" class="hint"></span>
-<div id="drv" style="margin-top:22px"><h2 style="font-size:16px">Auto-backup to Google Drive</h2>
-<p class="hint" style="margin-top:0" id="drvState"></p>
-<input id="drvUrl" class="field" type="url" inputmode="url" autocomplete="off" spellcheck="false" aria-label="Upload link" placeholder="Upload link (https://script.google.com/…/exec)">
-<input id="drvKey" class="field" type="password" autocomplete="off" aria-label="Upload key" placeholder="Key">
-<div class="chips" style="margin-top:8px"><button id="drvSave" type="button">Save and upload</button><button id="drvNow" type="button">Upload now</button><button id="drvOff" type="button">Turn off</button></div>
-<span id="drvMsg" class="hint" aria-live="polite"></span></div>
+<div id="gh" style="margin-top:22px"><h2 style="font-size:16px">Auto-backup to GitHub</h2>
+<p class="hint" style="margin-top:0" id="ghState"></p>
+<input id="ghRepo" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Progress repo" placeholder="owner/repo">
+<input id="ghToken" class="field" type="password" autocomplete="off" aria-label="GitHub access token" placeholder="Access token (github_pat_…)">
+<div class="chips" style="margin-top:8px"><button id="ghSave" type="button">Save and upload</button><button id="ghNow" type="button">Upload now</button><button id="ghOff" type="button">Turn off</button></div>
+<span id="ghMsg" class="hint" aria-live="polite"></span></div>
 <div style="margin-top:22px"><button id="reset" type="button">Reset my progress</button><span id="rmsg" class="hint"></span></div></section>
 </main>
 <script>
@@ -281,55 +281,80 @@ function restore(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){bkMsg(
  st=fix(s);save();stats();next();$('bkText').value='';bkMsg('Restored progress for '+n+' words.')}
 $('bkPaste').onclick=()=>{const t=$('bkText').value;if(!t.trim()){bkMsg('Paste a backup into the box first.');return}restore(t)};
 $('bkLoad').onclick=()=>$('bkFile').click();
-function addSentences(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){$('snMsg').textContent=' That isn’t a sentences file.';return}
+function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch(e){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
  const arr=Array.isArray(d)?d:d&&Array.isArray(d.sentences)?d.sentences:null;
- if(!arr){$('snMsg').textContent=' That isn’t a sentences file.';return}
+ if(!arr){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
  const have=new Set(getSL().map(x=>x.es));let n=0;
  for(const x of arr){if(!x||typeof x.es!=='string'||typeof x.en!=='string'||!x.es.trim()||have.has(x.es))continue;
   st.sent.push({es:x.es.trim(),en:x.en.trim(),words:Array.isArray(x.words)?x.words:[],level:lvl(x)});have.add(x.es);n++}
- save();$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent')next()}
+ save();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
 $('snLoad').onclick=()=>$('snFile').click();
 $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSentences(await f.text())}catch(err){$('snMsg').textContent=' Could not read that file.'}e.target.value=''};
 $('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{restore(await f.text())}catch(err){bkMsg('Could not read that file.')}e.target.value=''};
-/* Auto-backup to Google Drive through Shay's own Apps Script tunnel (tools/drive-backup-tunnel.gs).
-   The link and key are kept on this device only: not in the repo and not in backup files.
-   A backup is sent when progress has changed since the last upload: on opening the app, every few
-   minutes while it is open, when it goes to the background, and when the phone comes back online. */
-const DKEY=KEY+'-drive';
-let drv={};try{drv=JSON.parse(localStorage.getItem(DKEY)||'{}')||{}}catch(e){}
-const saveDrv=()=>{try{localStorage.setItem(DKEY,JSON.stringify(drv))}catch(e){}};
-const drvOn=()=>!!(drv.url&&drv.key);
-const drvMsg=t=>{$('drvMsg').textContent=t};
+/* Auto-backup to GitHub. The app writes progress-current.json into Shay's private repo
+   (default shayakrach/mil-palabras-progress) with a fine-grained token that can only touch that repo.
+   Every upload is a commit, so the repo history keeps every older version. The repo name and token
+   are kept on this device only: not in this public repo and not in backup files.
+   Uploads happen when progress changed since the last upload: on opening, every 5 minutes while open,
+   when the app goes to the background, and when the phone comes back online.
+   New sentence files that the weekly task puts in the repo's sentences/ folder are loaded by themselves. */
+const GKEY=KEY+'-github',GH_DEFAULT_REPO='shayakrach/mil-palabras-progress',GH_FILE='/contents/progress-current.json';
+const GH_AUTHOR={name:'Mil palabras app',email:'44326706+shayakrach@users.noreply.github.com'};
+let gh={};try{gh=JSON.parse(localStorage.getItem(GKEY)||'{}')||{}}catch(e){}
+const saveGh=()=>{try{localStorage.setItem(GKEY,JSON.stringify(gh))}catch(e){}};
+const ghOn=()=>!!(gh.repo&&gh.token);
+const ghMsg=t=>{$('ghMsg').textContent=t};
 const sig=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(Math.imul(h,33)^s.charCodeAt(i))>>>0;return h.toString(36)};
-function drvShow(){
- $('drvState').textContent=!drvOn()?'Off. Paste your upload link and key once; after that your progress is uploaded to Drive by itself.'
-  :drv.err?'On. Last upload failed ('+drv.err+'); it will try again.'
-  :drv.last?'On. Last upload: '+new Date(drv.last).toLocaleString()+'.':'On. Nothing uploaded yet.';
- show('drvNow',drvOn());show('drvOff',drvOn());$('drvSave').textContent=drvOn()?'Save changes':'Save and upload'}
-let drvBusy=false,drvAgain=false;
-async function drvUpload(manual){if(!drvOn())return;
- if(drvBusy){if(manual){drvAgain=true;drvMsg(' Uploading…')}return}
- const now=sig(JSON.stringify(st));if(!manual&&now===drv.sig)return;
- if(!navigator.onLine){if(manual)drvMsg(' You are offline. It will upload when you are back online.');return}
- drvBusy=true;if(manual)drvMsg(' Uploading…');
- try{const name='mil-palabras-backup-'+today()+'.json';
-  const body=JSON.stringify({key:drv.key,name,content:backupText()});
-  const r=await fetch(drv.url,{method:'POST',body,keepalive:body.length<60000});
-  let d;try{d=await r.json()}catch(e){throw new Error('no answer from the upload link')}
-  if(!d||!d.ok)throw new Error(d&&d.error||'upload refused');
-  drv.last=Date.now();drv.sig=now;drv.err='';saveDrv();drvMsg(manual?' Uploaded '+name+' to Drive.':'')}
- catch(e){drv.err=String(e&&e.message||e);saveDrv();if(manual)drvMsg(' Upload failed: '+drv.err+'.')}
- finally{drvBusy=false;drvShow();if(drvAgain){drvAgain=false;drvUpload(true)}}}
-$('drvSave').onclick=()=>{const u=$('drvUrl').value.trim(),k=$('drvKey').value.trim();
- if(!/^https:\/\/\S+$|^http:\/\/(localhost|127\.0\.0\.1)[:\/]\S*$/.test(u)){drvMsg(' Paste the upload link (it starts with https://).');$('drvUrl').focus();return}
- if(!k){drvMsg(' Paste the key too.');$('drvKey').focus();return}
- drv={url:u,key:k};saveDrv();drvShow();drvUpload(true)};
-$('drvNow').onclick=()=>drvUpload(true);
-$('drvOff').onclick=()=>{drv={};saveDrv();$('drvUrl').value='';$('drvKey').value='';drvShow();drvMsg(' Auto-backup is off. Nothing was removed from Drive.')};
-$('drvUrl').value=drv.url||'';$('drvKey').value=drv.key||'';drvShow();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')drvUpload(false)});
-addEventListener('online',()=>drvUpload(false));
-setTimeout(()=>drvUpload(false),3000);setInterval(()=>drvUpload(false),5*6e4);
+const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=32768)x+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(x)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function ghReq(path,opt={}){
+ const r=await fetch((gh.api||'https://api.github.com')+'/repos/'+gh.repo+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
+ let d=null;try{d=await r.json()}catch(e){}
+ if(!r.ok){const e=new Error(r.status===401?'the token is wrong or has expired':r.status===403?'the token can’t write to this repo':r.status===404?'repo or file not found (check the repo name and the token’s access)':(d&&d.message)||'GitHub error '+r.status);e.status=r.status;throw e}
+ return d}
+async function ghPut(content,message){
+ const body=sha=>JSON.stringify({message,content:b64e(content),author:GH_AUTHOR,committer:GH_AUTHOR,...(sha?{sha}:{})});
+ try{return await ghReq(GH_FILE,{method:'PUT',body:body(gh.sha)})}
+ catch(e){if(![409,422,404].includes(e.status)||(e.status===404&&!gh.sha))throw e;
+  /* The saved file version is out of date (or missing): ask GitHub for the current one and try once more. */
+  let sha='';try{sha=(await ghReq(GH_FILE)).sha}catch(e2){if(e2.status!==404)throw e2}
+  return ghReq(GH_FILE,{method:'PUT',body:body(sha)})}}
+function ghShow(){
+ $('ghState').textContent=!ghOn()?'Off. Paste your repo and access token once; after that your progress is saved to GitHub by itself, and new sentences arrive by themselves.'
+  :gh.err?'On. Last try failed ('+gh.err+'); it will try again.'
+  :gh.last?'On. Last upload: '+new Date(gh.last).toLocaleString()+'.':'On. Nothing uploaded yet.';
+ show('ghNow',ghOn());show('ghOff',ghOn());$('ghSave').textContent=ghOn()?'Save changes':'Save and upload'}
+let ghBusy=false,ghAgain=false;
+async function ghUpload(manual){if(!ghOn())return;
+ if(ghBusy){if(manual){ghAgain=true;ghMsg(' Uploading…')}return}
+ const now=sig(JSON.stringify(st));if(!manual&&now===gh.sig)return;
+ if(!navigator.onLine){if(manual)ghMsg(' You are offline. It will upload when you are back online.');return}
+ ghBusy=true;if(manual)ghMsg(' Uploading…');
+ try{const d=await ghPut(backupText(),'Backup '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC ('+appVersion()+')');
+  gh.sha=d&&d.content&&d.content.sha||'';gh.last=Date.now();gh.sig=now;gh.err='';saveGh();if(manual)ghMsg(' Saved to GitHub.')}
+ catch(e){gh.err=String(e&&e.message||e);saveGh();if(manual)ghMsg(' Upload failed: '+gh.err+'.')}
+ finally{ghBusy=false;ghShow();if(ghAgain){ghAgain=false;ghUpload(true)}}}
+/* Load sentence files from the repo's sentences/ folder that haven't been loaded yet (or changed since). */
+let ghSnBusy=false;
+async function ghSentences(){if(!ghOn()||ghSnBusy||!navigator.onLine)return;ghSnBusy=true;
+ try{let list=[];try{list=await ghReq('/contents/sentences')}catch(e){if(e.status!==404)throw e}
+  gh.files=gh.files||{};let added=0;
+  for(const f of Array.isArray(list)?list:[]){if(f.type!=='file'||!/\.json$/i.test(f.name)||gh.files[f.name]===f.sha)continue;
+   const d=await ghReq('/contents/sentences/'+encodeURIComponent(f.name));
+   added+=addSentences(b64d(d.content),true)||0;gh.files[f.name]=f.sha;saveGh()}
+  if(added)ghMsg(' '+added+' new sentence'+(added>1?'s':'')+' arrived from GitHub.')}
+ catch(e){/* quiet: the next check will try again */}
+ finally{ghSnBusy=false}}
+$('ghSave').onclick=()=>{const r=$('ghRepo').value.trim(),t=$('ghToken').value.trim();
+ if(!/^[\w.-]+\/[\w.-]+$/.test(r)){ghMsg(' Type the repo as owner/name, e.g. '+GH_DEFAULT_REPO+'.');$('ghRepo').focus();return}
+ if(!t){ghMsg(' Paste the access token too.');$('ghToken').focus();return}
+ const keep=gh.repo===r?{files:gh.files,sha:gh.sha}:{};gh={...keep,repo:r,token:t,api:gh.api};saveGh();ghShow();ghUpload(true).then(ghSentences)};
+$('ghNow').onclick=()=>{ghUpload(true);ghSentences()};
+$('ghOff').onclick=()=>{gh={};saveGh();$('ghToken').value='';$('ghRepo').value=GH_DEFAULT_REPO;ghShow();ghMsg(' Auto-backup is off. Nothing was removed from GitHub.')};
+$('ghRepo').value=gh.repo||GH_DEFAULT_REPO;$('ghToken').value=gh.token||'';ghShow();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ghUpload(false)});
+addEventListener('online',()=>{ghUpload(false);ghSentences()});
+setTimeout(()=>{ghUpload(false);ghSentences()},3000);setInterval(()=>ghUpload(false),5*6e4);
 renderChips();stats();next();
 }
 </script>
