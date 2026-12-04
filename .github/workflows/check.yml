@@ -1,0 +1,30 @@
+# Runs tools/check.js on every pull request and on every push to main.
+# It fails when the word list, the three version numbers or the JavaScript are broken,
+# and (on pull requests) when app files change without a version bump.
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Word list, versions and scripts
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node tools/check.js --base "origin/${{ github.base_ref }}"
+          else
+            node tools/check.js
+          fi

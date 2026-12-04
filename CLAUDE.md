@@ -5,6 +5,7 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 ## Files
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` (round icon on a transparent background, purpose `any`), `icon-maskable-192.png`, `icon-maskable-512.png` (full-bleed peach, purpose `maskable`; Android crops it to a circle) – make it installable (PWA) and offline.
+- `tools/check.js` + `.github/workflows/check.yml` – the **Check** GitHub Action on every PR and push to `main`: fails if `RAW` isn't exactly 1,000 `spanish|english` entries or has duplicates, the three version numbers disagree, a PR changes app files without a version bump, the inline scripts or `sw.js` don't parse, or `manifest.json` isn't valid JSON. Run it locally with `node tools/check.js --base origin/main` before pushing.
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
