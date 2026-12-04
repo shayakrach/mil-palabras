@@ -8,10 +8,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.3.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.3.0`
-2. `index.html` header badge – `<span class="ver">v1.3.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.3.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.4.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.4.0`
+2. `index.html` header badge – `<span class="ver">v1.4.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.4.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -33,6 +33,7 @@ Follow musiclingo:
 - Body: what changed, why, and how it was checked (e.g. in the browser), then the `Co-Authored-By` line.
 
 ## How the app works
+- Layout (v1.4.0): the page is only the practice screen – header with a **Menu** button, the card, answer buttons, stats and a one-line summary (`Flashcards · ES → EN · Words 1–100  Change`). Everything else lives in the menu, a modal `<dialog>` (bottom sheet on phones, centred 600px panel from 640px wide) with four tabs: **Practice** (mode, direction, words, sentence level), **Words** (search + list, only rendered while that tab is open), **Sentences** (load a file), **Backup** (copy/save/restore, Auto-backup to GitHub, and Reset at the bottom under "Start over"). Esc, the close button or a tap outside closes it and focus returns to the button that opened it; arrow keys switch tabs; practice shortcuts are off while it is open.
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
@@ -42,6 +43,24 @@ Follow musiclingo:
 - Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
 - Backup section: copy backup, save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists and `appVersion`), restore from file or pasted text.
 - Auto-backup to GitHub (v1.3.0, replaced the Drive tunnel of v1.2.0): the app writes `progress-current.json` into Shay's **private** repo `shayakrach/mil-palabras-progress` through the GitHub contents API, with a fine-grained token that can only read/write that repo. Each upload is a commit (author `Mil palabras app`, no-reply email), so the repo history keeps every older version. Sent only when progress changed since the last upload: on opening, every 5 min while open, when the app goes to the background, and when the phone comes back online. On a version clash (409/422) it re-reads the file's sha and retries once. The app also loads every new or changed `.json` in the repo's `sentences/` folder by itself (on opening and when back online), without jumping away from the current card. Repo name and token are stored only on the phone in `localStorage` key `milpalabras-v1-github` – never put the token in this public repo or in backup files. The token expires (max a year); renew it at github.com/settings/personal-access-tokens.
+
+## Quality bar (Shay's checklist – check every change against it)
+On mobile
+- No sideways scrolling and nothing spilling off the screen, at 375px and with text at 200%.
+- The menu is the mobile navigation; keep the practice screen to about one phone screen.
+- Every button and field at least 44px tall.
+- The layout stays intact when the text is enlarged (check with 200% zoom at 375px).
+
+Every state
+- Loading, empty and error states each get a proper message (e.g. "No words here", "Uploading…", upload failures).
+- Every button has hover (mouse only), pressed and disabled looks; buttons are disabled while their action runs.
+- Form errors appear right under the field (`fieldErr(id,msg)` + `aria-invalid`), plus submitting, success and failure messages.
+- Modals, tab switches and the card change have short transitions, turned off for prefers-reduced-motion.
+
+Use it like a real user
+- Click through the core flows end to end: practise in every mode and direction, Don't know, restore a backup, load sentences, Auto-backup to GitHub, Reset.
+- No buttons that do nothing and no broken links.
+- Everything works with just a keyboard, with visible focus, and focus is never lost after an action.
 
 ## Sentences
 - Three built-in sentences between the `SENTENCES START` / `SENTENCES END` markers.
