@@ -11,10 +11,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.22.1**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.22.1`
-2. `index.html` header badge – `<span class="ver">v1.22.1</span>`
-3. `sw.js` `VERSION` – `'mp-v1.22.1'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.23.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.23.0`
+2. `index.html` header badge – `<span class="ver">v1.23.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.23.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -75,6 +75,8 @@ Use it like a real user
 - Everything works with just a keyboard, with visible focus, and focus is never lost after an action.
 
 ## Sentences
+- Forgiving lapses (v1.23.0, decided with Shay: "2 and step 2"): a miss (Missed it / Don't know / wrong) on a learned word (step ≥ 3) is a lapse, counted per word in `lapse` (per direction). Before the limit it stays learned at step 3 and is due again in about an hour; at the limit (`lapseX`, default 2, set in Settings → Forgive misses, 1–5, kept in UI state) it goes back to Learning at **step 2** (recall, no options) and the count resets. The count also resets after a right answer at step ≥ 4 (a gap of a day or more) made without a clue. Logged: answer rows get `extra.lapse` / `extra.demoted`, plus an event `demote` (item = word index, `extra.lapses`, `extra.limit`); `settings` rows include `lapseX`. Words only, not sentences.
+- The clue box shows only the sentence (no explanation text); the right-pick note with a clue is just "Right!".
 - The header shows what you are practising (v1.22.1, Shay: "I will feel blind"): with a batch of 100 words chosen in Settings the sub line reads `Only words 101–200 (batch 2 of 10)` and the count/meter are for that batch; with a sentence level it reads `Sentence practice · Easy · N sentences` and counts that level. The daily snapshots for the Progress charts still use all words.
 - Word clue (v1.22.0, Shay: "a question mark… it means I needed a clue"): words (not sentences) have a round **?** button next to the speaker (key H) that opens the word's example sentence from `EX` in a small box on the card (Spanish with the word in bold; the English translation only after the answer, and in English → Spanish the English sentence is the clue). Opening it **before** answering = a clue was used: the word's step can rise to 2 at most, never to learned (`rec()` caps it at `max(2, step before)`); a right option pick then skips the "I knew it" question and shows that it stays at its step; a clue counts in `stat[i].c`, the log row has `extra.hint:1`, and the first open logs event `hint` (item = word index, `fmt` options|recall). Opening it after the answer is free.
 - The three stat tiles (new / learning / learned) under the card were removed in v1.21.0 (Shay: they told him nothing the header didn't). The header now reads `41 / 1000 learned · 93 learning` (sentences in Sentences mode); the full numbers are in Progress.
