@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.6.0</title>
+<title>Mil palabras v1.7.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -66,6 +66,14 @@ h2{font-size:18px;margin:0 0 8px}
 #list td{padding:7px 6px;border-bottom:1px solid var(--line)}
 #list td:first-child{color:var(--muted);width:3.5em;text-align:right}
 #list td.w{font-weight:600}
+.wst{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+/* Multiple choice: "I knew it from memory" tick, pressed before picking an option. */
+.mem{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-size:14px;color:var(--muted);padding:0 14px 0 10px}
+.mem .tick{width:22px;height:22px;border-radius:50%;border:2px solid currentColor;display:inline-grid;place-items:center;flex:none}
+.mem .tick svg{opacity:0;transition:opacity .12s}
+.mem[aria-pressed=true]{background:var(--tint);border-color:var(--rust);color:var(--rust);font-weight:600}
+.mem[aria-pressed=true] .tick{background:var(--rust);border-color:var(--rust);color:var(--card)}
+.mem[aria-pressed=true] .tick svg{opacity:1}
 .lv{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
 .lv.l1,.lv.l2{background:var(--acc)}.lv.l3,.lv.l4,.lv.l5{background:var(--ok)}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
@@ -131,7 +139,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.6.0</span></h1></div>
+<header><div class="row"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.7.0</span></h1></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -140,6 +148,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <div class="big" id="q">…</div>
 <div class="tools"><button class="speak" id="say" type="button"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>Hear it</button></div>
 <div class="ans" id="a" aria-live="polite"></div>
+<button type="button" class="mem hide" id="mem" aria-pressed="false"><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I knew it from memory</button>
 <div class="opts hide" id="opts" role="group" aria-label="Answer options"></div>
 <form class="type hide" id="typef" novalidate><label for="tin" class="sr">Your answer</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the Spanish word" aria-describedby="tinErr"><button class="pri">Check</button></form>
 <p class="err" id="tinErr" role="alert"></p>
@@ -214,12 +223,12 @@ const lvl=x=>['easy','medium','hard'].includes(x.level)?x.level:'easy';
 const sentPool=()=>getSL().filter(x=>slevel==='all'||lvl(x)===slevel);
 const getSL=()=>{const m=new Map();for(const x of [...SENTENCES,...st.sent])if(x&&x.es&&!m.has(x.es))m.set(x.es,{...x,k:x.es,s:true});return [...m.values()]};
 const KEY='milpalabras-v1';
-const fix=s=>({box:s.box||{},seen:s.seen||{},sbox:s.sbox||{},sseen:s.sseen||{},sent:Array.isArray(s.sent)?s.sent:[]});
+const fix=s=>({box:s.box||{},seen:s.seen||{},sbox:s.sbox||{},sseen:s.sseen||{},sent:Array.isArray(s.sent)?s.sent:[],stat:s.stat&&typeof s.stat==='object'?s.stat:{}});
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false;
+let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,mem=false;
 const WRONG_MS=4000,RIGHT_MS=700;
 try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode||mode;dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel}))}catch(e){}};
@@ -231,7 +240,11 @@ if(!decks[deck])deck=0;
 const modes=[['cards','Flashcards'],['quiz','Multiple choice'],['type','Type it'],['sent','Sentences']];
 if(!modes.some(m=>m[0]===mode))mode='cards';
 const dirs=[['es','Spanish → English'],['en','English → Spanish']];
-const filters=[['all','All'],['new','New'],['learning','Learning'],['learned','Learned']];
+const filters=[['all','All'],['new','New'],['learning','Learning'],['learned','Learned'],['tricky','Tricky']];
+/* Answer counts per word: k = knew it (from memory), o = right but only from the four options, w = wrong, d = don't know. */
+const STATK=[['k','knew'],['o','from options'],['w','wrong'],['d',"didn't know"]];
+const wstat=i=>st.stat[i]||{};
+const tricky=i=>{const c=wstat(i);return (c.w||0)+(c.d||0)>=2&&(c.w||0)+(c.d||0)>(c.k||0)};
 const bx=i=>st.box[i]||0, sus=i=>false;
 const status=i=>sus(i)?'susp':!st.seen[i]?'new':bx(i)>=3?'learned':'learning';
 const pool=()=>W.slice(decks[deck].a,decks[deck].b).filter(w=>!sus(w.i));
@@ -265,7 +278,7 @@ function next(){clearTimeout(tmr);answered=false;const S=mode==='sent';
  cur=S?pickGen(sentPool(),st.sbox,st.sseen):pickGen(pool(),st.box,st.seen);
  $('note').textContent='';$('a').textContent='';$('a').className='ans';tinErr('');
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
- show('opts',false);$('opts').innerHTML='';show('typef',false);show('grade',false);show('after',false);
+ show('opts',false);$('opts').innerHTML='';mem=false;show('mem',false);$('mem').setAttribute('aria-pressed','false');$('mem').disabled=false;show('typef',false);show('grade',false);show('after',false);
  if(!cur){$('rank').textContent='';$('boxl').textContent='';
   $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
   $('a').textContent=S?'Sentences are added as you learn more words.':'This deck is empty.';
@@ -285,29 +298,35 @@ function next(){clearTimeout(tmr);answered=false;const S=mode==='sent';
   const o=[cur];const others=src.filter(x=>x.i!==cur.i&&aText(x)!==aText(cur));
   while(o.length<4&&others.length){const r=others.splice(Math.floor(Math.random()*others.length),1)[0];if(!o.some(x=>aText(x)===aText(r)))o.push(r)}
   o.sort(()=>Math.random()-.5);
-  $('opts').innerHTML=o.map(x=>`<button type="button" data-i="${x.i}">${esc(aText(x))}</button>`).join('');show('opts',true)}
+  $('opts').innerHTML=o.map(x=>`<button type="button" data-i="${x.i}">${esc(aText(x))}</button>`).join('');show('opts',true);show('mem',true);
+  $('note').textContent='Knew it before looking at the options? Tick ✓ first. A right pick without the tick won’t move the word forward.'}
  if(mode==='type'&&!S){show('typef',true);$('tin').value='';$('tin').focus({preventScroll:true})}
  if(mode==='cards'||S||recall)$('flip').focus({preventScroll:true})}
 
 /* Record a grade: 0 = again / don't know, 1 = hard, 2 = knew it. */
-function rec(g){const B=cur.s?st.sbox:st.box,Se=cur.s?st.sseen:st.seen;let b=B[cur.k]||0;
+function rec(g,kind){const B=cur.s?st.sbox:st.box,Se=cur.s?st.sseen:st.seen;let b=B[cur.k]||0;
+ if(!cur.s&&kind){const c=st.stat[cur.k]||(st.stat[cur.k]={});c[kind]=(c[kind]||0)+1}
  b=g===0?0:g===1?Math.max(1,b):Math.min(5,b+1);B[cur.k]=b;Se[cur.k]=Date.now();save();stats()}
-function grade(g){rec(g);next()}
+function grade(g){rec(g,g===0?'w':'k');next()}
 function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';show('say',!cur.s||dir==='es'||true)}
 function finish(ms){show('acts',false);show('grade',false);show('after',true);$('nextb').focus({preventScroll:true});clearTimeout(tmr);tmr=setTimeout(next,ms)}
 function reveal(){if(!cur||answered)return;showAnswer();show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
-function dontKnow(){if(!cur||answered)return;answered=true;rec(0);
+function dontKnow(){if(!cur||answered)return;answered=true;$('mem').disabled=true;rec(0,'d');
  if(mode==='quiz'&&!cur.s&&!recall){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
  showAnswer();finish(WRONG_MS)}
+$('mem').onclick=()=>{if(answered)return;mem=!mem;$('mem').setAttribute('aria-pressed',String(mem))};
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;$('nextb').onclick=next;
 $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=+b.dataset.i===cur.i;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
- rec(ok?2:0);showAnswer();show('acts',false);
+ $('mem').disabled=true;
+ /* From memory (ticked): counts as knowing it. Right only from the options: the word stays where it is. */
+ rec(ok?(mem?2:1):0,ok?(mem?'k':'o'):'w');showAnswer();show('acts',false);
+ $('note').textContent=ok?(mem?'From memory – nice.':'Right, from the options – it stays at this step.'):'';
  finish(ok?RIGHT_MS:WRONG_MS)};
 $('typef').onsubmit=e=>{e.preventDefault();if(answered){next();return}
  const v=norm($('tin').value);if(!v){tinErr('Type an answer first.');$('tin').focus();return}
- answered=true;const ok=v===norm(cur.es);rec(ok?2:0);
+ answered=true;const ok=v===norm(cur.es);rec(ok?2:0,ok?'k':'w');
  showAnswer((ok?'<span style="color:var(--ok)">Correct: </span>':'<span style="color:var(--bad)">Answer: </span>')+esc(cur.es)+' = '+esc(cur.en));
  finish(ok?RIGHT_MS:WRONG_MS)};
 $('say').onclick=()=>{if(!cur)return;try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('say').textContent='Audio not available'}};
@@ -316,6 +335,7 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').op
  if(!$('after').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
  if(e.key==='0'){dontKnow();return}
  if(mode==='cards'||mode==='sent'||recall){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
+ if(mode==='quiz'&&!recall&&(e.key==='m'||e.key==='M')){$('mem').click();return}
  if(mode==='quiz'&&!recall&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
 
 function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
@@ -336,12 +356,13 @@ function score(w,q){const e=norm(w.es),n=norm(w.en);
  if(e.includes(q))return 5;
  if(n.includes(q))return 6;
  return -1}
+function statLine(i){const c=wstat(i),p=STATK.filter(([k])=>c[k]).map(([k,t])=>c[k]+' '+t);return p.length?'<span class="wst">'+p.join(' · ')+'</span>':''}
 function list(){if($('p-words').hidden)return;const q=norm($('search').value);
- let rows=W.filter(w=>filter==='all'||status(w.i)===filter);
+ let rows=W.filter(w=>filter==='all'||(filter==='tricky'?tricky(w.i):status(w.i)===filter));
  if(q){rows=rows.map(w=>[score(w,q),w]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i).map(x=>x[1])}
  const total=rows.length,cap=q||filter!=='all'?400:100;rows=rows.slice(0,cap);
- $('lcount').textContent=q||filter!=='all'?(total?total+' word'+(total>1?'s':'')+(total>cap?' (showing '+cap+')':''):'No matches.'):'Showing the first 100. Search or pick a filter to see more.';
- $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
+ $('lcount').textContent=q||filter!=='all'?(total?total+' word'+(total>1?'s':'')+(total>cap?' (showing '+cap+')':''):filter==='tricky'&&!q?'No tricky words yet. Words you often get wrong or don’t know show up here.':'No matches.'):'Showing the first 100. Search or pick a filter to see more.';
+ $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
 $('search').oninput=list;
 
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}st=fix({});save();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};
