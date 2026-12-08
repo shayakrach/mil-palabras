@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.18.0</title>
+<title>Mil palabras v1.18.1</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -75,8 +75,6 @@ button.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;f
 .opts button.wrong{background:var(--bad);color:#fff;border-color:transparent}
 /* Don't know: point out the answer without the green that means "you got it right". */
 .opts button.shown{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink);font-weight:600}
-.type{display:flex;gap:8px;width:100%;max-width:420px}
-.type input{flex:1;min-height:48px;border-radius:14px;border:1px solid var(--line);padding:0 12px;background:var(--bg);color:var(--ink)}
 section{margin-top:22px}
 h2{font-size:18px;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -187,7 +185,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.18.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.18.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -199,8 +197,6 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <div class="ans" id="a" aria-live="polite"></div>
 
 <div class="opts hide" id="opts" role="group" aria-label="Answer options"></div>
-<form class="type hide" id="typef" novalidate><label for="tin" class="sr">Your answer</label><input id="tin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the Spanish word" aria-describedby="tinErr"><button class="pri">Check</button></form>
-<p class="err" id="tinErr" role="alert"></p>
 </div>
 <div class="note" id="note" aria-live="polite"></div>
 <div class="acts" id="acts">
@@ -285,14 +281,14 @@ st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 const WRONG_MS=4000,RIGHT_MS=700;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode||mode;dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto}catch(e){}
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=['cards','quiz','sent'].includes(p.mode)?p.mode:mode;dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const decks=[{n:'All',a:0,b:W.length}];for(let k=0;k<W.length;k+=100)decks.push({n:(k+1)+'–'+Math.min(k+100,W.length),a:k,b:Math.min(k+100,W.length)});
 if(!decks[deck])deck=0;
-const modes=[['cards','Flashcards'],['quiz','Multiple choice'],['type','Type it'],['sent','Sentences']];
+const modes=[['cards','Flashcards'],['quiz','Multiple choice'],['sent','Sentences']];
 if(!modes.some(m=>m[0]===mode))mode='cards';
 const dirs=[['es','Spanish → English'],['en','English → Spanish']];
 const filters=[['all','All'],['new','New'],['learning','Learning'],['learned','Learned'],['tricky','Tricky']];
@@ -332,9 +328,9 @@ function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(mode==='cards'
 
 function next(){clearTimeout(tmr);answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
  cur=S?pickGen(sentPool(),P().sbox,P().sseen):pickGen(pool(),P().box,P().seen);
- $('note').textContent='';$('a').textContent='';$('a').className='ans';tinErr('');
+ $('note').textContent='';$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
- show('opts',false);$('opts').innerHTML='';show('selfq',false);show('typef',false);show('grade',false);show('after',false);
+ show('opts',false);$('opts').innerHTML='';show('selfq',false);show('grade',false);show('after',false);
  if(!cur){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';
   $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
   $('a').textContent=S?'Sentences are added as you learn more words.':'This deck is empty.';
@@ -349,18 +345,17 @@ function next(){clearTimeout(tmr);answered=false;spoken=false;cardT=Date.now();a
  const stt=b>=3?'learned':Se[cur.k]?'learning':'new',bl=$('boxl');bl.className='box '+stt;
  if(stt==='learning'){bl.innerHTML='Learning <span class="pips" aria-hidden="true">'+[1,2,3].map(n=>'<b'+(b>=n?' class="on"':'')+'></b>').join('')+'</span>';bl.setAttribute('aria-label','Learning, '+b+' of 3 steps')}
  else{bl.textContent=stt==='learned'?'Learned':'New';bl.removeAttribute('aria-label')}
- $('q').textContent=S?(dir==='es'?cur.es:cur.en):mode==='type'?cur.en:qText(cur);
+ $('q').textContent=S?(dir==='es'?cur.es:cur.en):qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
  show('say',true);
  /* Auto-play: read the Spanish as soon as it is on screen (here when the question is in Spanish, otherwise with the answer). */
- if(auto&&dir==='es'&&mode!=='type')autoSay();
+ if(auto&&dir==='es')autoSay();
  if(recall)$('note').textContent='Last step before learned: no options this time. Think of the answer, then check.';
  if(mode==='quiz'&&!S&&!recall){let src=pool();if(src.length<4)src=W.filter(x=>!sus(x.i));
   const o=[cur];const others=src.filter(x=>x.i!==cur.i&&aText(x)!==aText(cur));
   while(o.length<4&&others.length){const r=others.splice(Math.floor(Math.random()*others.length),1)[0];if(!o.some(x=>aText(x)===aText(r)))o.push(r)}
   o.sort(()=>Math.random()-.5);
   $('opts').innerHTML=o.map(x=>`<button type="button" data-i="${x.i}">${esc(aText(x))}</button>`).join('');show('opts',true)}
- if(mode==='type'&&!S){show('typef',true);$('tin').value='';$('tin').focus({preventScroll:true})}
  if(mode==='cards'||S||recall)$('flip').focus({preventScroll:true})}
 
 /* Record a grade: 0 = again / don't know, 1 = hard, 2 = knew it. */
@@ -396,17 +391,12 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
 function selfRate(knew){if(!cur||$('selfq').classList.contains('hide'))return;show('selfq',false);
  rec(knew?2:1,knew?'k':'o',{selfRated:knew?'knew':'options'});next()}
 $('sqKnew').onclick=()=>selfRate(true);$('sqOpt').onclick=()=>selfRate(false);
-$('typef').onsubmit=e=>{e.preventDefault();if(answered){next();return}
- const v=norm($('tin').value);if(!v){tinErr('Type an answer first.');$('tin').focus();return}
- answered=true;const ok=v===norm(cur.es);rec(ok?2:0,ok?'k':'w',ok?{}:{typed:$('tin').value.trim().slice(0,60)});
- showAnswer((ok?'<span style="color:var(--ok)">Correct: </span>':'<span style="color:var(--bad)">Answer: </span>')+esc(cur.es)+' = '+esc(cur.en));
- finish(ok?RIGHT_MS:WRONG_MS)};
 function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i});save()}try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
 function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
 function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI();logSettings()}
 $('say').onclick=()=>say(true);
-$('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'&&mode!=='type'||$('a').classList.contains('show')))say()};
+$('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'||$('a').classList.contains('show')))say()};
 $('auto').setAttribute('aria-pressed',String(auto));
 
 document.addEventListener('visibilitychange',()=>{logEv(document.visibilityState==='hidden'?'hide':'show');save()});
@@ -528,8 +518,6 @@ $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSen
 $('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{restore(await f.text())}catch(err){bkMsg('Could not read that file.')}e.target.value=''};
 /* Field errors shown right under the field they belong to. */
 function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
-function tinErr(m){fieldErr('tin',m)}
-$('tin').addEventListener('input',()=>tinErr(''));
 /* Menu: a modal sheet with three tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
 const menu=$('menu'),tabEls=[...menu.querySelectorAll('[role=tab]')];let opener=null,curTab='practice';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
