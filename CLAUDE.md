@@ -4,16 +4,17 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 
 ## Files
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
+- `index.html` also holds `EX`, one simple example sentence per word (`"spanish|english"`, same order as `RAW`, written by Claude in v1.22.0; the Check validates 1,000 entries and that each contains its word).
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` (round icon on a transparent background, purpose `any`), `icon-maskable-192.png`, `icon-maskable-512.png` (full-bleed peach, purpose `maskable`; Android crops it to a circle) – make it installable (PWA) and offline.
 - `tools/check.js` + `.github/workflows/check.yml` – the **Check** GitHub Action on every PR and push to `main`: fails if `RAW` isn't exactly 1,000 `spanish|english` entries or has duplicates, the three version numbers disagree, a PR changes app files without a version bump, the inline scripts or `sw.js` don't parse, or `manifest.json` isn't valid JSON. Run it locally with `node tools/check.js --base origin/main` before pushing.
 - `sentences/` – the sentence files, kept apart from the app: `index.json` (`{"files":[...]}`) lists them, each file is `{"sentences":[...]}`. Adding a sentence file is not an app change: no version bump. `sentences/starter.json` holds the three starter sentences that used to be built into the HTML.
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.21.1**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.21.1`
-2. `index.html` header badge – `<span class="ver">v1.21.1</span>`
-3. `sw.js` `VERSION` – `'mp-v1.21.1'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.22.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.22.0`
+2. `index.html` header badge – `<span class="ver">v1.22.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.22.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -74,6 +75,7 @@ Use it like a real user
 - Everything works with just a keyboard, with visible focus, and focus is never lost after an action.
 
 ## Sentences
+- Word clue (v1.22.0, Shay: "a question mark… it means I needed a clue"): words (not sentences) have a round **?** button next to the speaker (key H) that opens the word's example sentence from `EX` in a small box on the card (Spanish with the word in bold; the English translation only after the answer, and in English → Spanish the English sentence is the clue). Opening it **before** answering = a clue was used: the word's step can rise to 2 at most, never to learned (`rec()` caps it at `max(2, step before)`); a right option pick then skips the "I knew it" question and shows that it stays at its step; a clue counts in `stat[i].c`, the log row has `extra.hint:1`, and the first open logs event `hint` (item = word index, `fmt` options|recall). Opening it after the answer is free.
 - The three stat tiles (new / learning / learned) under the card were removed in v1.21.0 (Shay: they told him nothing the header didn't). The header now reads `41 / 1000 learned · 93 learning` (sentences in Sentences mode); the full numbers are in Progress.
 - Review after a miss (v1.20.0, Shay is data driven): when a sentence is answered Don't know or Missed it, the answer shows and a panel asks "What tripped you up?" – tap the Spanish words (and/or "The structure"), then Save or Skip. Logged as event `sentence_review` (item = sentence ID, result `problem`/`none`/`skip`, extra `words`, `ids` = word indices found in the 1,000 list, `structure`), and counted per word in `sprob` (per direction; `*` = structure); the Progress tab's Sentences card lists the top 5.
 - Sentence IDs (v1.18.0): each sentence gets a fixed ID `S1`, `S2`, … when it arrives (stored in `st.sent[].id`; older ones numbered in order on load). The card corner shows `S12 · Easy`; log rows use the ID as `item`; answer counts per sentence are in `sstat` (by ID) and a daily sentence snapshot in `sdays`, both per direction.
