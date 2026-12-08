@@ -9,10 +9,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.7.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.7.0`
-2. `index.html` header badge – `<span class="ver">v1.7.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.7.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.8.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.8.0`
+2. `index.html` header badge – `<span class="ver">v1.8.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.8.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -35,13 +35,14 @@ Follow musiclingo:
 
 ## How the app works
 - Look (v1.5.0, inspired by the Bartender Club app Shay showed): cream page (espresso in dark mode) with a faint pattern of line icons, soft white cards with big rounded corners, peach primary buttons with dark text, outlined rust secondary buttons, Oswald uppercase wordmark next to the round app icon. Dark mode follows the phone setting.
-- Layout: the page is only the practice screen – logo + progress, the card, answer buttons, stats and a one-line summary (`Flashcards · ES → EN · Words 1–100  Change`) – plus a floating bottom bar (Cards / Words / Sentences / Backup; icons only below 340px wide). Cards scrolls back to the top; the other three open the menu on that tab. The menu is a modal `<dialog>` (bottom sheet on phones, centred 600px panel from 640px wide) with four tabs: **Practice** (mode, direction, words, sentence level; also opened by the summary's Change), **Words** (search + list, only rendered while that tab is open), **Sentences** (load a file), **Backup** (copy/save/restore, Auto-backup to GitHub, and Reset at the bottom under "Start over"). Esc, the close button or a tap outside closes it and focus returns to the button that opened it; arrow keys switch tabs; practice shortcuts are off while it is open.
+- Layout: the page is only the practice screen – logo + progress, the card, answer buttons, stats and a one-line summary (`Flashcards · ES → EN · Words 1–100  Change`) – plus a round menu button (≡) at the top right of the header (v1.8.0; Shay found the old floating bottom bar not nice), which opens the menu on the last tab used. The menu is a modal `<dialog>` (drops down from the top on phones, centred 600px panel from 640px wide) with four tabs: **Practice** (mode, direction, words, sentence level; also opened by the summary's Change), **Words** (search + list, only rendered while that tab is open), **Sentences** (load a file), **Backup** (copy/save/restore, Auto-backup to GitHub, and Reset at the bottom under "Start over"). Esc, the close button or a tap outside closes it and focus returns to the button that opened it; arrow keys switch tabs; practice shortcuts are off while it is open.
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
 - Multiple choice, last step before learned (v1.6.0): when a word is in box 2 (one right answer from learned), it is asked without the four options – Show answer, then Again / Hard / Knew it, like a flashcard, with a note saying why. Only Knew it makes it learned. Shay asked for this so recognising the answer among four options doesn't count as knowing it.
-- Multiple choice, "I knew it from memory" tick (v1.7.0): a round tick button above the options (key M). Tick it before picking if you recalled the answer without looking. Right + tick = knew it (word moves forward); right without the tick = "from options" (graded like Hard: the word stays at its step, or goes from new to learning). A note under the card explains this.
+- Multiple choice, "I needed the options" tick (v1.8.0, flipped from v1.7.0's "I knew it from memory" at Shay's request): a round tick button above the options (key O). Tick it before picking if the answer only came from seeing the options. Right without the tick = knew it (word moves forward); right + tick = "from options" (graded like Hard: the word stays at its step, or goes from new to learning). A note under the card explains this.
 - Answer counts per word (v1.7.0) in progress `stat`: `{index: {k: knew, o: from options, w: wrong, d: didn't know}}`. Flashcards/recall: Again = wrong, Hard/Knew it = knew; Type it: right = knew, wrong = wrong; Don't know = didn't know. Sentences aren't counted. Shown under each word in the Words tab; the **Tricky** filter lists words with wrong + didn't know ≥ 2 and more than knew.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
+- Hear it: a round speaker icon under the word (no text, `aria-label`), uses the phone's Spanish voice.
 - Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know": show the correct answer for 4 s, then auto-advance (Next skips the wait). Shay asked for exactly this.
 - No suspend feature (Shay asked to remove it).
 - Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned / Tricky.
