@@ -6,13 +6,14 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
 - `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` (round icon on a transparent background, purpose `any`), `icon-maskable-192.png`, `icon-maskable-512.png` (full-bleed peach, purpose `maskable`; Android crops it to a circle) – make it installable (PWA) and offline.
 - `tools/check.js` + `.github/workflows/check.yml` – the **Check** GitHub Action on every PR and push to `main`: fails if `RAW` isn't exactly 1,000 `spanish|english` entries or has duplicates, the three version numbers disagree, a PR changes app files without a version bump, the inline scripts or `sw.js` don't parse, or `manifest.json` isn't valid JSON. Run it locally with `node tools/check.js --base origin/main` before pushing.
-- `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
+- `sentences/` – the sentence files, kept apart from the app: `index.json` (`{"files":[...]}`) lists them, each file is `{"sentences":[...]}`. Adding a sentence file is not an app change: no version bump. `sentences/starter.json` holds the three starter sentences that used to be built into the HTML.
+- `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.10.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.10.0`
-2. `index.html` header badge – `<span class="ver">v1.10.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.10.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.11.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.11.0`
+2. `index.html` header badge – `<span class="ver">v1.11.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.11.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -47,8 +48,9 @@ Follow musiclingo:
 - No suspend feature (Shay asked to remove it).
 - Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned / Tricky.
 - Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent, stat}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
-- Backup section: save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists and `appVersion`), restore from file or pasted text.
-- Auto-backup to GitHub (v1.3.0, replaced the Drive tunnel of v1.2.0): the app writes `progress-current.json` into Shay's **private** repo `shayakrach/mil-palabras-progress` through the GitHub contents API, with a fine-grained token that can only read/write that repo. Each upload is a commit (author `Mil palabras app`, no-reply email), so the repo history keeps every older version. Sent only when progress changed since the last upload: on opening, every 5 min while open, when the app goes to the background, and when the phone comes back online. On a version clash (409/422) it re-reads the file's sha and retries once. The app also loads every new or changed `.json` in the repo's `sentences/` folder by itself (on opening and when back online), without jumping away from the current card. Repo name and token are stored only on the phone in `localStorage` key `milpalabras-v1-github` – never put the token in this public repo or in backup files. The token expires (max a year); renew it at github.com/settings/personal-access-tokens.
+- Backup tab (v1.11.0; Shay found GitHub too complicated, so the app no longer uses it): one status card – green/saffron dot, "Last backup 3 days ago" or "No backup yet", sentence count – and one **Back up** button. It opens Android's share sheet with `mil-palabras-backup-YYYY-MM-DD.txt` (JSON inside; .txt because Chrome won't share .json files) and Shay picks Drive → `05 Language Learning/Mil palabras/Backups/`; without file sharing it downloads the file. The time of the last backup is in `localStorage` key `milpalabras-v1-backup`. When there is progress and no backup for 7 days, a saffron reminder button shows on the practice screen and opens the Backup tab. "More options": restore from file or pasted text, load a sentences file, Reset. The backup includes plain `learned` / `learning` word lists and `appVersion`.
+- Auto-backup to GitHub (v1.3.0–v1.10.0) was removed in v1.11.0. Shay's private repo `shayakrach/mil-palabras-progress` and the token saved on his phone (`milpalabras-v1-github`) were left as they are (he chose to keep them); nothing reads or writes them any more except the weekly task's one-off fallback.
+- New sentences (v1.11.0): on opening and when back online the app fetches `sentences/index.json` and every listed file it hasn't loaded yet (names kept in `milpalabras-v1-sentfiles`), adds them to progress, and stays on the current card. After a restore or reset it loads them all again (duplicates skipped). `sw.js` never caches `sentences/`.
 
 ## Quality bar (Shay's checklist – check every change against it)
 On mobile
@@ -64,15 +66,15 @@ Every state
 - Modals, tab switches and the card change have short transitions, turned off for prefers-reduced-motion.
 
 Use it like a real user
-- Click through the core flows end to end: practise in every mode and direction, Don't know, restore a backup, load sentences, Auto-backup to GitHub, Reset.
+- Click through the core flows end to end: practise in every mode and direction, Don't know, restore a backup, load sentences, Back up (share to Drive), Reset.
 - No buttons that do nothing and no broken links.
 - Everything works with just a keyboard, with visible focus, and focus is never lost after an action.
 
 ## Sentences
-- Three built-in sentences between the `SENTENCES START` / `SENTENCES END` markers.
-- New sentences come as a file loaded in the app (Backup → More options → Load sentences file, or by themselves from GitHub); the HTML does not change for that. Format: `{"sentences":[{"es","en","level":"easy|medium|hard","words":[]}]}`. Duplicates (same `es`) are skipped. Sentence progress is keyed by the Spanish text.
+- No sentences are built into the HTML any more (since v1.11.0); they all come from `sentences/`.
+- New sentences arrive by themselves once a sentence file is on `main` (or Backup → More options → Load sentences file). Format: `{"sentences":[{"es","en","level":"easy|medium|hard","words":[]}]}`. Duplicates (same `es`) are skipped. Sentence progress is keyed by the Spanish text.
 - Levels: easy = only learned words; medium = mostly learned + 1–2 learning words; hard = more learning words, at most one not-yet-started word, longer/richer grammar.
-- Sentence files are made by the weekly scheduled task "Mil palabras – weekly sentences" (Sundays 9:00, on Shay's computer) using the `mil-palabras-sentences` skill: it reads `progress-current.json` from `shayakrach/mil-palabras-progress` and adds `sentences/sentences-YYYY-MM-DD.json` there with `gh`. If the repo has no progress yet it falls back to the old Drive backups in `05 Language Learning/Mil palabras/Backups/`. That part does not need this repo.
+- Sentence files are made by the weekly scheduled task "Mil palabras – weekly sentences" (Sundays 9:00, on Shay's computer) using the `mil-palabras-sentences` skill: it reads Shay's newest backup in Drive `05 Language Learning/Mil palabras/Backups/`, writes `sentences/sentences-YYYY-MM-DD.json`, adds it to `sentences/index.json` on a `claude/sentences-YYYY-MM-DD` branch (in a separate git worktree) and opens a pull request; Shay merges it.
 
 ## Rules from Shay
 - Keep the app offline and a single page.

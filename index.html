@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.10.0</title>
+<title>Mil palabras v1.11.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -131,6 +131,8 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 .dot{width:14px;height:14px;border-radius:50%;flex:none;margin-top:4px;background:var(--line)}
 .dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.off{background:var(--acc)}
 .wide{width:100%;margin-top:14px;min-height:48px}
+/* Reminder on the practice screen when the last backup is a week old (or there is none yet). */
+.nudge{width:100%;margin-top:14px;min-height:48px;border:2px solid var(--acc);border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));text-align:left;font-size:15px}
 .more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
 .more summary::-webkit-details-marker{display:none}
 .more summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
@@ -153,7 +155,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.10.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.11.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -179,6 +181,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 </div>
 <div class="acts hide" id="after"><button id="nextb" class="pri" type="button">Next</button></div>
 <div class="stats" id="statsbox"><div><b id="sNew">0</b><span>new</span></div><div><b id="sLearn">0</b><span>learning</span></div><div><b id="sDone">0</b><span>learned</span></div></div>
+<button id="nudge" class="nudge hide" type="button" aria-haspopup="dialog" aria-controls="menu"></button>
 <button id="sumBtn" class="sumbtn" type="button" aria-haspopup="dialog" aria-controls="menu"><span id="sumText"></span><span class="sumgo">Change</span></button>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
@@ -197,20 +200,16 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <div class="chips" id="filters" role="group" aria-label="Show" style="margin-top:10px"></div><p class="hint" id="lcount" aria-live="polite"></p><table id="list"></table>
 </div></div>
 <div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden>
-<div class="pcard"><div class="sync"><span class="dot" id="ghDot" aria-hidden="true"></span><div><h3 id="ghTitle"></h3><p class="hint" id="ghState"></p></div></div>
-<button id="ghNow" type="button" class="pri wide">Back up now</button><button id="ghSetup" type="button" class="pri wide">Turn on auto-backup</button>
-<div id="ghForm" hidden><p class="hint">Paste your repo and access token once. After that your progress is backed up by itself, and new sentences arrive by themselves.</p>
-<label for="ghRepo" class="lbl">Repo</label><input id="ghRepo" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo" aria-describedby="ghRepoErr"><p class="err" id="ghRepoErr"></p>
-<label for="ghToken" class="lbl">Access token</label><input id="ghToken" class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-describedby="ghTokenErr"><p class="err" id="ghTokenErr"></p>
-<button id="ghSave" type="button" class="pri wide">Save and back up</button></div>
-<p id="ghMsg" class="hint" role="status"></p></div>
+<div class="pcard"><div class="sync"><span class="dot" id="bkDot" aria-hidden="true"></span><div><h3 id="bkTitle"></h3><p class="hint" id="bkState"></p></div></div>
+<button id="bkNow" type="button" class="pri wide">Back up</button>
+<p class="hint">Choose <b>Drive</b> and save it in <b>Mil palabras › Backups</b>. The weekly sentences are made from your latest backup there.</p>
+<p id="bkNowMsg" class="hint" role="status"></p></div>
 <details class="pcard more"><summary>More options</summary>
-<h3>Backup file</h3><div class="chips"><button id="bkSave" type="button">Save backup file</button><button id="bkLoad" type="button">Restore from file</button></div>
+<h3>Restore a backup</h3><div class="chips"><button id="bkLoad" type="button">Restore from file</button></div>
 <input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
 <label for="bkText" class="lbl">Or paste a backup</label><textarea id="bkText" rows="2" class="field area" aria-describedby="bkMsg"></textarea>
 <button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button><p id="bkMsg" class="hint" role="status"></p>
-<h3>Sentences file</h3><div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
-<h3 id="ghMoreH">Auto-backup</h3><div class="chips" id="ghMore"><button id="ghEdit" type="button">Change repo or token</button><button id="ghOff" type="button">Turn off</button></div>
+<h3>Sentences file</h3><p class="hint" style="margin-top:0">New sentences arrive by themselves. You can also load a file.</p><div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
 <h3>Start over</h3><p class="hint" style="margin-top:0">Clears all progress on this phone.</p><button id="reset" type="button" class="badbtn">Reset my progress</button><p id="rmsg" class="hint" role="status"></p>
 </details>
 </div>
@@ -218,22 +217,12 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <script>
 {
 const RAW=["de|of, from", "la|the (fem.)", "que|that, which", "el|the (masc.)", "en|in, on", "y|and", "a|to, at", "los|the (masc. pl.)", "se|oneself (reflexive)", "del|of the", "las|the (fem. pl.)", "un|a, an (masc.)", "por|by, for, through", "con|with", "no|no, not", "una|a, an (fem.)", "su|his, her, their, your", "para|for, in order to", "es|is", "al|to the", "lo|it, the (neuter)", "como|like, as", "más|more", "o|or", "pero|but", "sus|his, her, their (pl.)", "le|to him, to her", "ha|has", "me|me", "si|if", "sin|without", "sobre|on, about", "este|this (masc.)", "ya|already", "entre|between", "cuando|when", "todo|all, everything", "esta|this (fem.)", "ser|to be (identity)", "son|they are", "dos|two", "también|also", "fue|was, went", "había|there was, had", "era|was", "muy|very", "años|years", "hasta|until", "desde|since, from", "está|is (location, state)", "mi|my", "porque|because", "qué|what?", "solo|only, alone", "han|they have", "yo|I", "hay|there is, there are", "vez|time (occurrence)", "puede|he/she can", "todos|all, everyone", "así|like this, so", "nos|us", "ni|nor, not even", "parte|part", "tiene|has", "él|he", "uno|one", "donde|where", "bien|well", "tiempo|time, weather", "mismo|same", "ese|that (masc.)", "ahora|now", "cada|each, every", "vida|life", "otro|other, another", "después|after, later", "te|you (object)", "otros|others", "aunque|although", "esa|that (fem.)", "eso|that (neuter)", "hace|does, makes; ago", "otra|other (fem.)", "gobierno|government", "tan|so, as", "durante|during", "siempre|always", "día|day", "tanto|so much", "ella|she", "tres|three", "sí|yes", "dijo|said", "sido|been", "gran|great, big", "país|country", "según|according to", "menos|less, fewer", "mundo|world", "año|year", "antes|before", "estado|state; been", "contra|against", "sino|but rather", "forma|form, way", "caso|case", "nada|nothing", "hacer|to do, to make", "general|general", "estaba|was (state)", "poco|little, few", "estos|these", "presidente|president", "mayor|bigger, older", "ante|before, in front of", "unos|some", "les|to them", "algo|something", "hacia|towards", "casa|house, home", "ellos|they", "ayer|yesterday", "hecho|done; fact", "primera|first (fem.)", "mucho|much, a lot", "mientras|while", "además|besides", "quien|who", "momento|moment", "millones|millions", "esto|this (neuter)", "hombre|man", "están|they are", "pues|well, then", "hoy|today", "lugar|place", "nacional|national", "trabajo|work, job", "otras|others (fem.)", "mejor|better, best", "nuevo|new", "decir|to say", "algunos|some", "entonces|then", "todas|all (fem.)", "días|days", "debe|must, should", "política|politics, policy", "cómo|how?", "casi|almost", "toda|all (fem.)", "tal|such", "luego|then, later", "pasado|past, last", "primer|first", "medio|half, middle, means", "va|goes", "estas|these (fem.)", "sea|be (subjunctive)", "tenía|had", "nunca|never", "poder|power; to be able", "aquí|here", "ver|to see", "veces|times", "embargo|sin embargo: however", "partido|match; political party", "personas|people", "grupo|group", "cuenta|account, bill", "pueden|they can", "tienen|they have", "misma|same (fem.)", "nueva|new (fem.)", "cual|which", "fueron|they were, went", "mujer|woman, wife", "frente|front, forehead", "tras|after, behind", "cosas|things", "fin|end", "ciudad|city", "he|I have (auxiliary)", "social|social", "manera|way, manner", "tener|to have", "sistema|system", "será|will be", "historia|history, story", "muchos|many", "tipo|type, guy", "cuatro|four", "dentro|inside", "nuestro|our", "punto|point", "dice|says", "cualquier|any", "noche|night", "aún|still, yet", "agua|water", "parece|seems", "haber|to have (auxiliary)", "situación|situation", "fuera|outside", "bajo|under, low, short", "grandes|big (pl.)", "nuestra|our (fem.)", "ejemplo|example", "acuerdo|agreement (de acuerdo: agreed)", "usted|you (formal)", "hizo|did, made", "nadie|nobody", "países|countries", "horas|hours", "posible|possible", "tarde|afternoon; late", "ley|law", "importante|important", "guerra|war", "desarrollo|development", "proceso|process", "realidad|reality", "sentido|sense, meaning", "lado|side", "mí|me (after preposition)", "tu|your (informal)", "cambio|change", "allí|there", "mano|hand", "eran|they were", "estar|to be (state, location)", "número|number", "sociedad|society", "unas|some (fem.)", "centro|center", "padre|father", "gente|people", "final|end; final", "relación|relationship", "cuerpo|body", "obra|work (of art), construction", "incluso|even, including", "través|a través de: through", "último|last", "madre|mother", "mis|my (pl.)", "modo|way, mode", "problema|problem", "cinco|five", "información|information", "ojos|eyes", "muerte|death", "nombre|name", "algunas|some (fem.)", "público|public", "siglo|century", "todavía|still, yet", "meses|months", "mañana|tomorrow; morning", "esos|those", "nosotros|we", "hora|hour", "muchas|many (fem.)", "pueblo|town, village; people", "alguna|some, any (fem.)", "dar|to give", "tú|you (informal)", "derecho|right, law; straight", "verdad|truth", "podría|could, might", "sería|would be", "junto|together, next to", "cabeza|head", "aquel|that (over there)", "cuanto|as much as", "tierra|land, earth", "equipo|team, equipment", "segundo|second", "dicho|said", "cierto|true, certain", "nivel|level", "podía|could (past)", "familia|family", "largo|long", "falta|lack", "llegar|to arrive", "propio|own", "cosa|thing", "primero|first", "seguridad|security, safety", "hemos|we have", "mal|bad, badly", "algún|some, any", "semana|week", "varios|several", "real|real, royal", "sé|I know", "voz|voice", "paso|step", "señor|sir, Mr.", "mil|thousand", "quienes|who (pl.)", "proyecto|project", "mercado|market", "mayoría|majority", "luz|light", "claro|clear; of course", "iba|was going", "orden|order", "español|Spanish", "quiere|wants", "programa|program", "palabras|words", "van|they go", "empresa|company", "ahí|there", "libro|book", "igual|equal, the same", "persona|person", "creo|I believe, I think", "tengo|I have", "dios|God", "fuerza|strength, force", "único|only, unique", "acción|action", "amor|love", "policía|police", "puerta|door", "pesar|a pesar de: despite", "zona|area, zone", "sabe|knows", "calle|street", "tampoco|neither, not either", "música|music", "ningún|no, not any", "vista|view, sight", "campo|field, countryside", "buen|good", "saber|to know (facts)", "razón|reason", "niños|children", "tema|topic, subject", "dinero|money", "servicio|service", "hijo|son", "estoy|I am", "hablar|to speak, to talk", "dio|gave", "minutos|minutes", "camino|path, way", "seis|six", "quién|who?", "fondo|bottom, background", "dirección|direction, address", "papel|paper, role", "demás|the rest, others", "idea|idea", "especial|special", "diferente|different", "base|base", "ambos|both", "libertad|freedom", "espacio|space", "ir|to go", "actual|current", "estudio|study", "salud|health", "principio|beginning, principle", "cultura|culture", "anterior|previous", "alto|tall, high", "mediante|by means of", "arte|art", "paz|peace", "imagen|image", "medida|measure", "datos|data", "consejo|advice, council", "personal|personal; staff", "interés|interest", "ninguna|no, none (fem.)", "cara|face", "edad|age", "movimiento|movement", "visto|seen", "bueno|good", "uso|use", "niño|child, boy", "difícil|difficult", "joven|young", "futuro|future", "mes|month", "pronto|soon", "soy|I am", "cerca|near", "resultado|result", "educación|education", "atención|attention", "capacidad|capacity, ability", "efecto|effect", "necesario|necessary", "valor|value, courage", "aire|air", "siguiente|next, following", "comunidad|community", "necesidad|need", "calidad|quality", "economía|economy", "jefe|boss, chief", "estamos|we are", "universidad|university", "diez|ten", "hijos|children, sons", "duda|doubt", "crisis|crisis", "próximo|next", "tenemos|we have", "decisión|decision", "apenas|barely, hardly", "época|era, period", "banco|bank, bench", "precio|price", "peor|worse, worst", "lejos|far", "negro|black", "blanco|white", "rojo|red", "verde|green", "azul|blue", "amarillo|yellow", "querer|to want, to love", "llevar|to carry, to wear", "dejar|to leave, to let", "seguir|to follow, to continue", "encontrar|to find", "llamar|to call", "venir|to come", "pensar|to think", "salir|to go out, to leave", "volver|to return", "tomar|to take, to drink", "conocer|to know (people, places)", "vivir|to live", "quedar|to stay, to remain", "creer|to believe", "mirar|to look at", "contar|to count, to tell", "empezar|to begin", "esperar|to wait, to hope", "buscar|to look for", "entrar|to enter", "trabajar|to work", "escribir|to write", "perder|to lose", "entender|to understand", "pedir|to ask for, to order", "recibir|to receive", "recordar|to remember", "terminar|to finish", "permitir|to allow", "aparecer|to appear", "conseguir|to get, to achieve", "servir|to serve", "sacar|to take out", "necesitar|to need", "mantener|to keep, to maintain", "leer|to read", "caer|to fall", "cambiar|to change", "presentar|to present, to introduce", "crear|to create", "abrir|to open", "oír|to hear", "acabar|to finish", "ganar|to win, to earn", "traer|to bring", "morir|to die", "aceptar|to accept", "explicar|to explain", "preguntar|to ask", "tocar|to touch, to play (music)", "reconocer|to recognize", "estudiar|to study", "alcanzar|to reach", "nacer|to be born", "correr|to run", "utilizar|to use", "pagar|to pay", "ayudar|to help", "gustar|to like", "jugar|to play", "escuchar|to listen", "ofrecer|to offer", "descubrir|to discover", "levantar|to lift, to raise", "intentar|to try", "usar|to use", "decidir|to decide", "repetir|to repeat", "olvidar|to forget", "comer|to eat", "mostrar|to show", "mover|to move", "continuar|to continue", "aprender|to learn", "comprar|to buy", "subir|to go up", "evitar|to avoid", "cerrar|to close", "bajar|to go down", "elegir|to choose", "preparar|to prepare", "enviar|to send", "beber|to drink", "dormir|to sleep", "viajar|to travel", "caminar|to walk", "vender|to sell", "enseñar|to teach, to show", "cocinar|to cook", "limpiar|to clean", "lavar|to wash", "nadar|to swim", "bailar|to dance", "cantar|to sing", "llorar|to cry", "reír|to laugh", "sonreír|to smile", "odiar|to hate", "amar|to love", "desear|to wish", "soñar|to dream", "despertar|to wake up", "contestar|to answer", "responder|to respond", "mandar|to send, to order", "invitar|to invite", "visitar|to visit", "celebrar|to celebrate", "compartir|to share", "conducir|to drive (Spain)", "manejar|to drive, to handle", "parar|to stop", "girar|to turn", "cruzar|to cross", "llenar|to fill", "romper|to break", "arreglar|to fix", "construir|to build", "cuidar|to take care of", "guardar|to keep, to save", "devolver|to give back", "prestar|to lend", "cobrar|to charge", "costar|to cost", "ahorrar|to save (money)", "gastar|to spend", "reservar|to book, to reserve", "alquilar|to rent", "llover|to rain", "nevar|to snow", "amigo|friend", "amiga|friend (fem.)", "hermano|brother", "hermana|sister", "abuelo|grandfather", "abuela|grandmother", "tío|uncle", "tía|aunt", "primo|cousin", "esposa|wife", "esposo|husband", "novia|girlfriend", "novio|boyfriend", "hija|daughter", "bebé|baby", "chico|boy, guy", "chica|girl", "perro|dog", "gato|cat", "comida|food, meal", "desayuno|breakfast", "almuerzo|lunch", "cena|dinner", "pan|bread", "leche|milk", "café|coffee", "té|tea", "vino|wine", "cerveza|beer", "carne|meat", "pollo|chicken", "pescado|fish (food)", "huevo|egg", "arroz|rice", "fruta|fruit", "manzana|apple", "naranja|orange", "queso|cheese", "sal|salt", "azúcar|sugar", "restaurante|restaurant", "mesa|table", "silla|chair", "cama|bed", "habitación|room, bedroom", "baño|bathroom", "cocina|kitchen", "ventana|window", "pared|wall", "piso|floor, apartment", "coche|car", "tren|train", "avión|plane", "autobús|bus", "aeropuerto|airport", "estación|station, season", "billete|ticket, banknote", "maleta|suitcase", "viaje|trip", "hotel|hotel", "playa|beach", "mar|sea", "río|river", "montaña|mountain", "árbol|tree", "flor|flower", "sol|sun", "luna|moon", "cielo|sky", "lluvia|rain", "nieve|snow", "frío|cold", "calor|heat", "tienda|shop", "ropa|clothes", "zapato|shoe", "camisa|shirt", "tarjeta|card", "teléfono|phone", "ordenador|computer (Spain)", "correo|mail, email", "mensaje|message", "reunión|meeting", "oficina|office", "escuela|school", "clase|class", "profesor|teacher", "estudiante|student", "médico|doctor", "hospital|hospital", "enfermo|sick", "dolor|pain", "fiesta|party", "regalo|gift", "cumpleaños|birthday", "canción|song", "película|movie", "juego|game", "deporte|sport", "fútbol|football, soccer", "pelota|ball", "lunes|Monday", "martes|Tuesday", "miércoles|Wednesday", "jueves|Thursday", "viernes|Friday", "sábado|Saturday", "domingo|Sunday", "enero|January", "febrero|February", "marzo|March", "abril|April", "mayo|May", "junio|June", "julio|July", "agosto|August", "septiembre|September", "octubre|October", "noviembre|November", "diciembre|December", "primavera|spring", "verano|summer", "otoño|autumn", "invierno|winter", "siete|seven", "ocho|eight", "nueve|nine", "once|eleven", "doce|twelve", "veinte|twenty", "treinta|thirty", "cien|one hundred", "millón|million", "mitad|half", "izquierda|left", "derecha|right (direction)", "arriba|up, above", "abajo|down, below", "delante|in front", "detrás|behind", "encima|on top", "debajo|underneath", "temprano|early", "anoche|last night", "jamás|never, ever", "quizás|maybe", "rápido|fast", "lento|slow", "fácil|easy", "caro|expensive", "barato|cheap", "grande|big", "pequeño|small", "viejo|old", "bonito|pretty", "feo|ugly", "malo|bad", "feliz|happy", "triste|sad", "cansado|tired", "contento|glad, pleased", "enojado|angry", "loco|crazy", "listo|ready; clever", "rico|rich; tasty", "pobre|poor", "lleno|full", "vacío|empty", "abierto|open", "cerrado|closed", "limpio|clean", "sucio|dirty", "caliente|hot", "fresco|fresh, cool", "seco|dry", "mojado|wet", "duro|hard", "blando|soft", "fuerte|strong", "débil|weak", "gordo|fat", "delgado|thin", "guapo|handsome, good-looking", "simpático|nice, friendly", "amable|kind", "inteligente|intelligent", "tonto|silly", "seguro|sure, safe", "peligroso|dangerous", "libre|free", "ocupado|busy", "hola|hello", "adiós|goodbye", "gracias|thank you", "favor|favor (por favor: please)", "perdón|sorry, excuse me", "bienvenido|welcome", "vale|OK (Spain)", "pregunta|question", "respuesta|answer", "palabra|word", "idioma|language", "lengua|tongue, language", "letra|letter; lyrics", "frase|sentence, phrase", "color|color", "tamaño|size", "peso|weight", "resto|rest", "lista|list", "error|mistake", "ayuda|help", "miedo|fear", "suerte|luck", "sueño|dream; sleepiness", "beso|kiss", "corazón|heart", "alma|soul", "mente|mind", "pelo|hair", "boca|mouth", "nariz|nose", "oreja|ear", "diente|tooth", "brazo|arm", "pierna|leg", "pie|foot", "dedo|finger", "espalda|back", "piel|skin", "sangre|blood", "fuego|fire", "piedra|stone", "madera|wood", "oro|gold", "plata|silver; money", "vaso|glass (for drinking)", "botella|bottle", "plato|plate, dish", "cuchillo|knife", "tenedor|fork", "cuchara|spoon", "caja|box", "bolsa|bag", "llave|key", "reloj|watch, clock", "foto|photo", "mapa|map", "puente|bridge", "plaza|square", "iglesia|church", "museo|museum", "parque|park", "jardín|garden", "edificio|building", "barrio|neighborhood", "isla|island", "lago|lake", "bosque|forest", "animal|animal", "pájaro|bird", "caballo|horse", "pez|fish (alive)", "minuto|minute", "fecha|date", "cita|appointment, date", "plan|plan", "vuelo|flight", "salida|exit, departure", "llegada|arrival", "entrada|entrance; ticket", "esquina|corner", "metro|subway; meter", "pasaporte|passport", "cuarto|room; quarter", "propina|tip", "camarero|waiter", "cliente|customer, client", "negocio|business", "contrato|contract", "sueldo|salary", "compañero|colleague, classmate", "tarea|task, homework", "meta|goal", "éxito|success", "esfuerzo|effort", "experiencia|experience", "conocimiento|knowledge", "oportunidad|opportunity", "ventaja|advantage", "riesgo|risk", "herramienta|tool", "máquina|machine", "red|network, net", "pantalla|screen", "archivo|file", "código|code", "nube|cloud", "aplicación|application, app", "usuario|user", "contraseña|password", "página|page", "noticia|news item", "periódico|newspaper", "bastante|quite, enough", "demasiado|too much", "alguien|someone", "ninguno|none, no one", "cuál|which?", "dónde|where?", "cuándo|when?", "cuánto|how much?", "realmente|really", "exactamente|exactly", "normalmente|normally", "probablemente|probably", "adelante|forward, ahead", "atrás|back, behind", "alrededor|around", "excepto|except", "eres|you are (informal)", "somos|we are", "estás|you are (state)", "tienes|you have", "quiero|I want", "puedo|I can", "voy|I go", "vamos|we go; let's go", "sabes|you know", "fui|I was, I went", "tuve|I had", "hice|I did, I made", "dije|I said", "quería|I/he wanted", "podemos|we can", "necesito|I need", "gusta|pleases (me gusta: I like)", "gusto|pleasure, taste", "mujeres|women", "hombres|men", "casos|cases", "manos|hands", "partir|a partir de: from; to leave", "ministro|minister", "trata|deals with", "respecto|regarding", "quiso|wanted (tried)", "puesto|position, job", "total|total", "española|Spanish (fem.)", "condiciones|conditions", "interior|inside, interior", "obras|works", "fuerzas|forces", "ciento|hundred (por ciento: percent)", "producción|production", "diferentes|different (pl.)", "capital|capital", "relaciones|relations", "medios|means; media", "población|population", "empresas|companies", "servicios|services", "haya|there may be (subjunctive)", "siendo|being", "media|half; average", "primeros|first (pl.)", "sector|sector", "miembros|members", "existe|exists", "actividad|activity", "hacía|was doing", "nuevos|new (pl.)", "nuestros|our (pl.)", "estaban|they were", "posibilidad|possibility", "sigue|continues, follows", "investigación|research", "figura|figure", "central|central", "organización|organization", "serie|series", "carácter|character", "prensa|press", "control|control", "militar|military", "congreso|congress", "justicia|justice", "mundial|worldwide", "recursos|resources", "varias|several (fem.)", "popular|popular", "tenido|had", "pantalón|trousers", "abrigo|coat", "sombrero|hat", "gafas|glasses", "paraguas|umbrella", "cartera|wallet", "bolígrafo|pen", "lápiz|pencil", "cuaderno|notebook", "mochila|backpack", "puerto|port", "barco|boat, ship", "bicicleta|bicycle", "camión|truck", "carretera|road", "fin de semana|weekend", "mediodía|noon", "medianoche|midnight", "pasado mañana|day after tomorrow", "vacaciones|vacation", "sentir|to feel", "parecer|to seem", "poner|to put", "pasar|to happen, to pass", "deber|must, should; to owe", "ganas|desire (tener ganas: to feel like)", "ojo|eye", "hambre|hunger", "sed|thirst", "cuello|neck", "estómago|stomach", "hombro|shoulder", "rodilla|knee", "vecino|neighbor", "pareja|couple, partner", "boda|wedding", "nieto|grandson", "sobrino|nephew", "chaqueta|jacket", "vestido|dress", "falda|skirt", "camiseta|T-shirt", "calcetín|sock", "sopa|soup", "ensalada|salad"];
-/* ==== SENTENCES START ====
-   Added by hand (or by the progress skill) using words already learned.
-   Format: {es:"Spanish sentence", en:"English translation", level:"easy"|"medium"|"hard", words:["word","word",...]}
-   Progress is keyed by the Spanish text, so adding, removing or reordering sentences is safe. */
-const SENTENCES=[
- {es:"No es muy bueno.", en:"It isn't very good.", words:["no","es","muy","bueno"], level:"easy"},
- {es:"Ella está en casa.", en:"She is at home.", words:["ella","está","en","casa"], level:"easy"},
- {es:"Yo quiero agua, por favor.", en:"I want water, please.", words:["yo","quiero","agua","por","favor"], level:"easy"},
-];
-/* ==== SENTENCES END ==== */
 const W=RAW.map((s,i)=>{const p=s.split('|');return{i,k:i,es:p[0],en:p[1]}});
-/* Built-in sentences plus any loaded from a sentences file (kept in progress, so backups carry them). */
+/* Sentences come from the files in the sentences/ folder next to the app (kept in progress, so backups carry them). */
 const LEVELS=[['all','All levels'],['easy','Easy'],['medium','Medium'],['hard','Hard']];
 const lvl=x=>['easy','medium','hard'].includes(x.level)?x.level:'easy';
 const sentPool=()=>getSL().filter(x=>slevel==='all'||lvl(x)===slevel);
-const getSL=()=>{const m=new Map();for(const x of [...SENTENCES,...st.sent])if(x&&x.es&&!m.has(x.es))m.set(x.es,{...x,k:x.es,s:true});return [...m.values()]};
+const getSL=()=>{const m=new Map();for(const x of st.sent)if(x&&x.es&&!m.has(x.es))m.set(x.es,{...x,k:x.es,s:true});return [...m.values()]};
 const KEY='milpalabras-v1';
 const fix=s=>({box:s.box||{},seen:s.seen||{},sbox:s.sbox||{},sseen:s.sseen||{},sent:Array.isArray(s.sent)?s.sent:[],stat:s.stat&&typeof s.stat==='object'?s.stat:{}});
 let st={};
@@ -363,7 +352,7 @@ function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c=
  const tot=W.length-s;
  $('sNew').textContent=n;$('sLearn').textContent=l;$('sDone').textContent=d;
  $('prog').textContent=d+' / '+tot+' learned';$('bar').style.width=(tot?d/tot*100:0)+'%';
- list()}
+ list();bkShow()}
 
 /* Search: ranks exact matches first, then whole-word matches, then partial ones. Accents are ignored. */
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -386,7 +375,7 @@ function list(){if($('p-words').hidden)return;const q=norm($('search').value);
  $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
 $('search').oninput=list;
 
-let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}st=fix({});save();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}st=fix({});save();reloadSentences();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};
 
 /* Backup / restore. The backup also lists learned words in plain text, for the sentence skill. */
 const bkMsg=t=>{$('bkMsg').textContent=t};
@@ -396,13 +385,32 @@ const backupText=()=>JSON.stringify({app:'milpalabras',v:2,appVersion:appVersion
  learning:W.filter(w=>status(w.i)==='learning').map(w=>w.es),
  sentenceCount:getSL().length,st});
 const today=()=>new Date().toISOString().slice(0,10);
-$('bkSave').onclick=()=>{try{const b=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mil-palabras-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);bkMsg('Backup file saved to Downloads.')}catch(e){bkMsg('Could not save a file here. Try Restore pasted backup on the other device instead.')}};
+/* Back up: Android's share sheet (pick Drive), or a download where sharing files isn't possible.
+   The file is .txt because Chrome won't share .json files; the content is the same JSON. */
+const BKEY=KEY+'-backup';let bk={};try{bk=JSON.parse(localStorage.getItem(BKEY)||'{}')||{}}catch(e){}
+const DAY=864e5;
+function bkShow(){const n=getSL().length,days=bk.last?Math.floor((Date.now()-bk.last)/DAY):0,has=Object.keys(st.seen).length>0;
+ const when=!bk.last?'':days<1?'today':days===1?'yesterday':days+' days ago';
+ $('bkTitle').textContent=bk.last?'Last backup '+when:'No backup yet';
+ $('bkState').textContent=(bk.last?'':'Your progress is only on this phone. ')+n+' sentence'+(n===1?'':'s')+' · new ones arrive by themselves.';
+ const due=has&&(!bk.last||days>=7);$('bkDot').className='dot '+(due?'off':'ok');
+ $('nudge').textContent=bk.last?'Time for a backup – the last one was '+when+'.':'Back up your progress – tap to save it to Drive.';show('nudge',due)}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('bkNow').onclick=async()=>{const b=$('bkNow'),m=t=>{$('bkNowMsg').textContent=t};b.disabled=true;m('Preparing the backup…');
+ const name='mil-palabras-backup-'+today()+'.txt',f=new File([backupText()],name,{type:'text/plain'});
+ const ok=t=>{bk.last=Date.now();try{localStorage.setItem(BKEY,JSON.stringify(bk))}catch(e){}bkShow();m(t)};
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});ok('Backed up.')}
+  else{download(f,name);ok('Saved to Downloads as '+name+'. Move it to Drive › Mil palabras › Backups.')}}
+ catch(e){if(e&&e.name==='AbortError')m('Not backed up – you closed the share menu.');
+  else{try{download(f,name);ok('Saved to Downloads as '+name+'.')}catch(e2){m('Could not back up on this device.')}}}
+ finally{b.disabled=false}};
+$('nudge').onclick=()=>openMenu('backup');
 function restore(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){bkMsg('That doesn’t look like a backup.');return}
  const s=d&&d.st?d.st:d;
  if(!s||typeof s.box!=='object'||typeof s.seen!=='object'||!s.box||!s.seen){bkMsg('That doesn’t look like a backup.');return}
  const n=Object.keys(s.seen).length;
  if(Object.keys(st.seen).length&&!confirm('Replace your current progress with this backup ('+n+' words)?'))return;
- st=fix(s);save();stats();next();$('bkText').value='';bkMsg('Restored progress for '+n+' words.')}
+ st=fix(s);save();stats();next();bkShow();reloadSentences();$('bkText').value='';bkMsg('Restored progress for '+n+' words.')}
 $('bkPaste').onclick=()=>{const t=$('bkText').value;if(!t.trim()){bkMsg('Paste a backup into the box first.');$('bkText').setAttribute('aria-invalid','true');$('bkText').focus();return}restore(t)};
 $('bkText').oninput=()=>$('bkText').removeAttribute('aria-invalid');
 $('bkLoad').onclick=()=>$('bkFile').click();
@@ -412,84 +420,29 @@ function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch
  const have=new Set(getSL().map(x=>x.es));let n=0;
  for(const x of arr){if(!x||typeof x.es!=='string'||typeof x.en!=='string'||!x.es.trim()||have.has(x.es))continue;
   st.sent.push({es:x.es.trim(),en:x.en.trim(),words:Array.isArray(x.words)?x.words:[],level:lvl(x)});have.add(x.es);n++}
- save();ghShow();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
+ save();bkShow();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
 $('snLoad').onclick=()=>$('snFile').click();
+/* New sentences: sentences/index.json (next to the app) lists the sentence files. Files not loaded
+   yet are added on opening and when the phone comes back online, without leaving the current card. */
+const SFKEY=KEY+'-sentfiles';let sf={};try{sf=JSON.parse(localStorage.getItem(SFKEY)||'{}')||{}}catch(e){}
+let snBusy=false;
+/* After a restore or reset the progress may lack sentences from the files: load them all again (duplicates are skipped). */
+function reloadSentences(){sf={};try{localStorage.removeItem(SFKEY)}catch(e){}loadSentences()}
+async function loadSentences(){if(snBusy||!navigator.onLine)return;snBusy=true;
+ try{const r=await fetch('sentences/index.json',{cache:'no-cache'});if(!r.ok)return;const idx=await r.json();let added=0;
+  for(const e of Array.isArray(idx.files)?idx.files:[]){const name=String(e&&e.name||e);if(!/^[\w.-]+\.json$/.test(name)||sf[name])continue;
+   const f=await fetch('sentences/'+name,{cache:'no-cache'});if(!f.ok)continue;
+   added+=addSentences(await f.text(),true)||0;sf[name]=1;try{localStorage.setItem(SFKEY,JSON.stringify(sf))}catch(e){}}
+  if(added)$('snMsg').textContent=added+' new sentence'+(added>1?'s':'')+' arrived.'}
+ catch(e){/* offline or not there yet: the next check will try again */}
+ finally{snBusy=false}}
+addEventListener('online',loadSentences);setTimeout(loadSentences,1500);
 $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSentences(await f.text())}catch(err){$('snMsg').textContent=' Could not read that file.'}e.target.value=''};
 $('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{restore(await f.text())}catch(err){bkMsg('Could not read that file.')}e.target.value=''};
-/* Auto-backup to GitHub. The app writes progress-current.json into Shay's private repo
-   (default shayakrach/mil-palabras-progress) with a fine-grained token that can only touch that repo.
-   Every upload is a commit, so the repo history keeps every older version. The repo name and token
-   are kept on this device only: not in this public repo and not in backup files.
-   Uploads happen when progress changed since the last upload: on opening, every 5 minutes while open,
-   when the app goes to the background, and when the phone comes back online.
-   New sentence files that the weekly task puts in the repo's sentences/ folder are loaded by themselves. */
-const GKEY=KEY+'-github',GH_DEFAULT_REPO='shayakrach/mil-palabras-progress',GH_FILE='/contents/progress-current.json';
-const GH_AUTHOR={name:'Mil palabras app',email:'44326706+shayakrach@users.noreply.github.com'};
-let gh={};try{gh=JSON.parse(localStorage.getItem(GKEY)||'{}')||{}}catch(e){}
-const saveGh=()=>{try{localStorage.setItem(GKEY,JSON.stringify(gh))}catch(e){}};
-const ghOn=()=>!!(gh.repo&&gh.token);
-const ghMsg=t=>{$('ghMsg').textContent=t};
-const sig=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(Math.imul(h,33)^s.charCodeAt(i))>>>0;return h.toString(36)};
-const b64e=s=>{const b=new TextEncoder().encode(s);let x='';for(let i=0;i<b.length;i+=32768)x+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(x)};
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
-async function ghReq(path,opt={}){
- const r=await fetch((gh.api||'https://api.github.com')+'/repos/'+gh.repo+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+gh.token,Accept:'application/vnd.github+json',...(opt.body?{'Content-Type':'application/json'}:{})}});
- let d=null;try{d=await r.json()}catch(e){}
- if(!r.ok){const e=new Error(r.status===401?'the token is wrong or has expired':r.status===403?'the token can’t write to this repo':r.status===404?'repo or file not found (check the repo name and the token’s access)':(d&&d.message)||'GitHub error '+r.status);e.status=r.status;throw e}
- return d}
-async function ghPut(content,message){
- const body=sha=>JSON.stringify({message,content:b64e(content),author:GH_AUTHOR,committer:GH_AUTHOR,...(sha?{sha}:{})});
- try{return await ghReq(GH_FILE,{method:'PUT',body:body(gh.sha)})}
- catch(e){if(![409,422,404].includes(e.status)||(e.status===404&&!gh.sha))throw e;
-  /* The saved file version is out of date (or missing): ask GitHub for the current one and try once more. */
-  let sha='';try{sha=(await ghReq(GH_FILE)).sha}catch(e2){if(e2.status!==404)throw e2}
-  return ghReq(GH_FILE,{method:'PUT',body:body(sha)})}}
-function ghShow(){const on=ghOn(),n=getSL().length,sn=n+' sentence'+(n===1?'':'s');
- const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
- $('ghTitle').textContent=!on?'Not backed up':gh.err?'Backup didn’t work':gh.last?'Backed up':'Auto-backup is on';
- $('ghState').textContent=!on?'Your progress is only on this phone.':gh.err?'Last try: '+gh.err+'. It will try again by itself.':(gh.last?'Last backup '+ago(gh.last)+'. ':'')+'Saves by itself · '+sn+'.';
- $('ghDot').className='dot '+(!on?'off':gh.err?'bad':'ok');
- show('ghNow',on);show('ghSetup',!on&&$('ghForm').hidden);show('ghMore',on);show('ghMoreH',on);
- $('ghSave').textContent=on?'Save changes':'Save and back up'}
-let ghBusy=false,ghAgain=false;
-async function ghUpload(manual){if(!ghOn())return;
- if(ghBusy){if(manual){ghAgain=true;ghMsg('Backing up…')}return}
- const now=sig(JSON.stringify(st));if(!manual&&now===gh.sig)return;
- if(!navigator.onLine){if(manual)ghMsg('You’re offline. It will back up when you’re online again.');return}
- ghBusy=true;$('ghSave').disabled=$('ghNow').disabled=true;if(manual)ghMsg('Backing up…');
- try{const d=await ghPut(backupText(),'Backup '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC ('+appVersion()+')');
-  gh.sha=d&&d.content&&d.content.sha||'';gh.last=Date.now();gh.sig=now;gh.err='';saveGh();if(manual)ghMsg('')}
- catch(e){gh.err=e instanceof TypeError?'couldn’t reach GitHub':String(e&&e.message||e);saveGh();if(manual)ghMsg('')}
- finally{ghBusy=false;$('ghSave').disabled=$('ghNow').disabled=false;ghShow();if(ghAgain){ghAgain=false;ghUpload(true)}}}
-/* Load sentence files from the repo's sentences/ folder that haven't been loaded yet (or changed since). */
-let ghSnBusy=false;
-async function ghSentences(){if(!ghOn()||ghSnBusy||!navigator.onLine)return;ghSnBusy=true;
- try{let list=[];try{list=await ghReq('/contents/sentences')}catch(e){if(e.status!==404)throw e}
-  gh.files=gh.files||{};let added=0;
-  for(const f of Array.isArray(list)?list:[]){if(f.type!=='file'||!/\.json$/i.test(f.name)||gh.files[f.name]===f.sha)continue;
-   const d=await ghReq('/contents/sentences/'+encodeURIComponent(f.name));
-   added+=addSentences(b64d(d.content),true)||0;gh.files[f.name]=f.sha;saveGh()}
-  if(added){ghMsg(added+' new sentence'+(added>1?'s':'')+' arrived.');ghShow()}}
- catch(e){/* quiet: the next check will try again */}
- finally{ghSnBusy=false}}
-$('ghSave').onclick=()=>{const r=$('ghRepo').value.trim(),t=$('ghToken').value.trim();
- fieldErr('ghRepo','');fieldErr('ghToken','');
- if(!/^[\w.-]+\/[\w.-]+$/.test(r)){fieldErr('ghRepo','Type the repo as owner/name, e.g. '+GH_DEFAULT_REPO+'.');$('ghRepo').focus();return}
- if(!t){fieldErr('ghToken','Paste the access token.');$('ghToken').focus();return}
- const keep=gh.repo===r?{files:gh.files,sha:gh.sha}:{};gh={...keep,repo:r,token:t,api:gh.api};saveGh();$('ghForm').hidden=true;ghShow();$('ghNow').focus();ghUpload(true).then(ghSentences)};
-$('ghSetup').onclick=()=>{$('ghForm').hidden=false;ghShow();$('ghRepo').focus()};
-$('ghEdit').onclick=()=>{$('ghForm').hidden=false;ghShow();$('ghRepo').focus()};
-$('ghNow').onclick=()=>{ghUpload(true);ghSentences()};
-$('ghOff').onclick=()=>{gh={};saveGh();$('ghToken').value='';$('ghRepo').value=GH_DEFAULT_REPO;$('ghForm').hidden=true;ghShow();$('ghSetup').focus();ghMsg('Auto-backup is off. Nothing was removed from GitHub.')};
-$('ghRepo').value=gh.repo||GH_DEFAULT_REPO;$('ghToken').value=gh.token||'';ghShow();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ghUpload(false)});
-addEventListener('online',()=>{ghUpload(false);ghSentences()});
-setTimeout(()=>{ghUpload(false);ghSentences()},3000);setInterval(()=>ghUpload(false),5*6e4);
 /* Field errors shown right under the field they belong to. */
 function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
 function tinErr(m){fieldErr('tin',m)}
 $('tin').addEventListener('input',()=>tinErr(''));
-['ghRepo','ghToken'].forEach(id=>$(id).addEventListener('input',()=>fieldErr(id,'')));
 /* Menu: a modal sheet with three tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
 const menu=$('menu'),tabEls=[...menu.querySelectorAll('[role=tab]')];let opener=null,curTab='practice';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -504,7 +457,7 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 tabEls.forEach((t,i)=>{t.onclick=()=>selectTab(t.id.slice(4),true);
  t.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabEls.length-1}[e.key];if(k===undefined)return;e.preventDefault();selectTab(tabEls[(k+tabEls.length)%tabEls.length].id.slice(4),true)}});
-renderChips();stats();next();
+renderChips();stats();next();bkShow();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>

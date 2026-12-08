@@ -1,6 +1,6 @@
 // Offline support for Mil palabras. VERSION is the cache name: keep it equal to
 // the app version in index.html (<title> and the .ver badge) and bump all three together.
-const VERSION = 'mp-v1.10.0';
+const VERSION = 'mp-v1.11.0';
 const CORE = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
@@ -11,6 +11,9 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // Sentence files (sentences/) always come from the network: the app stores what it loads,
+  // and a saved copy would hide new files.
+  if (new URL(req.url).pathname.includes('/sentences/')) return;
   // The page itself: try the network first so updates arrive, fall back to the saved copy offline.
   // cache:'no-cache' makes the browser check with GitHub Pages every time instead of reusing
   // its own copy for up to 10 minutes (Pages sends max-age=600), so a new version shows at once.
