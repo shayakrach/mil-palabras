@@ -47,6 +47,24 @@ else {
   }
 }
 
+// 1b. One example sentence per word (EX), same order as RAW, each "spanish|english" and containing its word.
+const exLine = html.match(/const EX=(\[.*?\]);/);
+if (!exLine) fail('index.html: could not find the example sentences (const EX=[...];).');
+else {
+  let ex, raw2;
+  try { ex = JSON.parse(exLine[1]); raw2 = JSON.parse(rawLine[1]); } catch (e) { fail('index.html: EX or RAW is not a plain list of strings: ' + e.message); }
+  if (ex && raw2) {
+    if (ex.length !== raw2.length) fail(`index.html: EX has ${ex.length} sentences, it must have one per word (${raw2.length}).`);
+    const toks = t => ' ' + t.toLowerCase().replace(/[¿?¡!.,;:"()]/g, ' ').split(/\s+/).filter(Boolean).join(' ') + ' ';
+    ex.forEach((line, i) => {
+      const p = typeof line === 'string' ? line.split('|') : [];
+      if (p.length !== 2 || !p[0].trim() || !p[1].trim()) { fail(`index.html: EX entry ${i + 1} is not "spanish|english": ${JSON.stringify(line)}`); return; }
+      const w = raw2[i].split('|')[0].toLowerCase();
+      if (!toks(p[0]).includes(' ' + w + ' ')) fail(`index.html: EX entry ${i + 1} ("${p[0]}") does not contain its word "${w}".`);
+    });
+  }
+}
+
 // 2. The three version numbers agree.
 const v = versions(html, sw);
 if (!v.title) fail('index.html: <title> must be "Mil palabras vX.Y.Z".');
