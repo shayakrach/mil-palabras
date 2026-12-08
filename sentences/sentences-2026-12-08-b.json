@@ -1,0 +1,517 @@
+{
+ "sentences": [
+  {
+   "es": "La mesa es para el restaurante.",
+   "en": "The table is for the restaurant.",
+   "level": "easy",
+   "words": [
+    "la",
+    "mesa",
+    "es",
+    "para",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Es un vino como el otro.",
+   "en": "It's a wine like the other one.",
+   "level": "easy",
+   "words": [
+    "es",
+    "un",
+    "vino",
+    "como",
+    "el",
+    "otro"
+   ]
+  },
+  {
+   "es": "Ya es más frío que el vino.",
+   "en": "It's already colder than the wine.",
+   "level": "easy",
+   "words": [
+    "ya",
+    "es",
+    "más",
+    "frío",
+    "que",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Es muy frío, como el vino.",
+   "en": "It's very cold, like the wine.",
+   "level": "easy",
+   "words": [
+    "es",
+    "muy",
+    "frío",
+    "como",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Es el otro restaurante.",
+   "en": "It's the other restaurant.",
+   "level": "easy",
+   "words": [
+    "es",
+    "el",
+    "otro",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Es parte de la mesa.",
+   "en": "It's part of the table.",
+   "level": "easy",
+   "words": [
+    "es",
+    "parte",
+    "de",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Uno es para el restaurante y otro para la mesa.",
+   "en": "One is for the restaurant and the other for the table.",
+   "level": "easy",
+   "words": [
+    "uno",
+    "es",
+    "para",
+    "el",
+    "restaurante",
+    "y",
+    "otro",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "La silla es para la mesa.",
+   "en": "The chair is for the table.",
+   "level": "easy",
+   "words": [
+    "la",
+    "silla",
+    "es",
+    "para",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Ya es muy frío para el vino.",
+   "en": "It's already very cold for the wine.",
+   "level": "easy",
+   "words": [
+    "ya",
+    "es",
+    "muy",
+    "frío",
+    "para",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Hay vino en la mesa.",
+   "en": "There's wine on the table.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "vino",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "El vino está frío.",
+   "en": "The wine is cold.",
+   "level": "medium",
+   "words": [
+    "el",
+    "vino",
+    "está",
+    "frío"
+   ]
+  },
+  {
+   "es": "La sal está sobre la mesa.",
+   "en": "The salt is on the table.",
+   "level": "medium",
+   "words": [
+    "la",
+    "sal",
+    "está",
+    "sobre",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Siempre es el mismo vino.",
+   "en": "It's always the same wine.",
+   "level": "medium",
+   "words": [
+    "siempre",
+    "es",
+    "el",
+    "mismo",
+    "vino"
+   ]
+  },
+  {
+   "es": "Hoy es un día frío.",
+   "en": "Today is a cold day.",
+   "level": "medium",
+   "words": [
+    "hoy",
+    "es",
+    "un",
+    "día",
+    "frío"
+   ]
+  },
+  {
+   "es": "Ella ya es parte del deporte.",
+   "en": "She is already part of the sport.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "ya",
+    "es",
+    "parte",
+    "del",
+    "deporte"
+   ]
+  },
+  {
+   "es": "No es solo un deporte.",
+   "en": "It's not just a sport.",
+   "level": "medium",
+   "words": [
+    "no",
+    "es",
+    "solo",
+    "un",
+    "deporte"
+   ]
+  },
+  {
+   "es": "El vino es para todos.",
+   "en": "The wine is for everyone.",
+   "level": "medium",
+   "words": [
+    "el",
+    "vino",
+    "es",
+    "para",
+    "todos"
+   ]
+  },
+  {
+   "es": "Ya no hay azúcar.",
+   "en": "There's no more sugar.",
+   "level": "medium",
+   "words": [
+    "ya",
+    "no",
+    "hay",
+    "azúcar"
+   ]
+  },
+  {
+   "es": "Cada mesa es para uno.",
+   "en": "Each table is for one person.",
+   "level": "medium",
+   "words": [
+    "cada",
+    "mesa",
+    "es",
+    "para",
+    "uno"
+   ]
+  },
+  {
+   "es": "Todo es más frío ahora.",
+   "en": "Everything is colder now.",
+   "level": "medium",
+   "words": [
+    "todo",
+    "es",
+    "más",
+    "frío",
+    "ahora"
+   ]
+  },
+  {
+   "es": "Aunque es frío, es un deporte.",
+   "en": "Although it's cold, it's a sport.",
+   "level": "medium",
+   "words": [
+    "aunque",
+    "es",
+    "frío",
+    "un",
+    "deporte"
+   ]
+  },
+  {
+   "es": "Es tiempo para el vino.",
+   "en": "It's time for wine.",
+   "level": "medium",
+   "words": [
+    "es",
+    "tiempo",
+    "para",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "El deporte ya es parte de la vida.",
+   "en": "Sport is already part of life.",
+   "level": "medium",
+   "words": [
+    "el",
+    "deporte",
+    "ya",
+    "es",
+    "parte",
+    "de",
+    "la",
+    "vida"
+   ]
+  },
+  {
+   "es": "Anoche el gobierno dijo que el país estaba en crisis.",
+   "en": "Last night the government said the country was in crisis.",
+   "level": "hard",
+   "words": [
+    "anoche",
+    "el",
+    "gobierno",
+    "dijo",
+    "que",
+    "país",
+    "estaba",
+    "en",
+    "crisis"
+   ]
+  },
+  {
+   "es": "Según la prensa, el presidente dijo que no hay obras.",
+   "en": "According to the press, the president said there are no roadworks.",
+   "level": "hard",
+   "words": [
+    "según",
+    "la",
+    "prensa",
+    "el",
+    "presidente",
+    "dijo",
+    "que",
+    "no",
+    "hay",
+    "obras"
+   ]
+  },
+  {
+   "es": "Durante años, la gente ha sido parte de la comunidad.",
+   "en": "For years, the people have been part of the community.",
+   "level": "hard",
+   "words": [
+    "durante",
+    "años",
+    "la",
+    "gente",
+    "ha",
+    "sido",
+    "parte",
+    "de",
+    "comunidad"
+   ]
+  },
+  {
+   "es": "¿Puede costar tanto el vino?",
+   "en": "Can the wine cost so much?",
+   "level": "hard",
+   "words": [
+    "puede",
+    "costar",
+    "tanto",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Aunque había poco vino, el restaurante estaba abierto.",
+   "en": "Although there was little wine, the restaurant was open.",
+   "level": "hard",
+   "words": [
+    "aunque",
+    "había",
+    "poco",
+    "vino",
+    "el",
+    "restaurante",
+    "estaba",
+    "abierto"
+   ]
+  },
+  {
+   "es": "Es bastante difícil construir un país sin gente.",
+   "en": "It's quite hard to build a country without people.",
+   "level": "hard",
+   "words": [
+    "es",
+    "bastante",
+    "difícil",
+    "construir",
+    "un",
+    "país",
+    "sin",
+    "gente"
+   ]
+  },
+  {
+   "es": "El presidente no puede hacer nada contra la prensa.",
+   "en": "The president can't do anything against the press.",
+   "level": "hard",
+   "words": [
+    "el",
+    "presidente",
+    "no",
+    "puede",
+    "hacer",
+    "nada",
+    "contra",
+    "la",
+    "prensa"
+   ]
+  },
+  {
+   "es": "¿Qué dijo el gobierno sobre las obras?",
+   "en": "What did the government say about the roadworks?",
+   "level": "hard",
+   "words": [
+    "qué",
+    "dijo",
+    "el",
+    "gobierno",
+    "sobre",
+    "las",
+    "obras"
+   ]
+  },
+  {
+   "es": "Ella dijo que no era el mismo vino de anoche.",
+   "en": "She said it wasn't the same wine as last night.",
+   "level": "hard",
+   "words": [
+    "ella",
+    "dijo",
+    "que",
+    "no",
+    "era",
+    "el",
+    "mismo",
+    "vino",
+    "de",
+    "anoche"
+   ]
+  },
+  {
+   "es": "Hoy el mundo es más grande de lo que era antes.",
+   "en": "Today the world is bigger than it was before.",
+   "level": "hard",
+   "words": [
+    "hoy",
+    "el",
+    "mundo",
+    "es",
+    "más",
+    "grande",
+    "de",
+    "lo",
+    "que",
+    "era",
+    "antes"
+   ]
+  },
+  {
+   "es": "Siempre hay bastante gente en el restaurante, pero anoche no había nadie.",
+   "en": "There are always quite a few people in the restaurant, but last night there was nobody.",
+   "level": "hard",
+   "words": [
+    "siempre",
+    "hay",
+    "bastante",
+    "gente",
+    "en",
+    "el",
+    "restaurante",
+    "pero",
+    "anoche",
+    "no",
+    "había",
+    "nadie"
+   ]
+  },
+  {
+   "es": "Según el presidente, cada país tiene su forma de dar voz a la gente.",
+   "en": "According to the president, every country has its own way of giving a voice to the people.",
+   "level": "hard",
+   "words": [
+    "según",
+    "el",
+    "presidente",
+    "cada",
+    "país",
+    "tiene",
+    "su",
+    "forma",
+    "de",
+    "dar",
+    "voz",
+    "a",
+    "la",
+    "gente"
+   ]
+  },
+  {
+   "es": "Antes, el país no tenía un gobierno.",
+   "en": "Before, the country didn't have a government.",
+   "level": "hard",
+   "words": [
+    "antes",
+    "el",
+    "país",
+    "no",
+    "tenía",
+    "un",
+    "gobierno"
+   ]
+  },
+  {
+   "es": "¿Por qué no hay agua en la comunidad?",
+   "en": "Why is there no water in the community?",
+   "level": "hard",
+   "words": [
+    "por",
+    "qué",
+    "no",
+    "hay",
+    "agua",
+    "en",
+    "la",
+    "comunidad"
+   ]
+  }
+ ]
+}
