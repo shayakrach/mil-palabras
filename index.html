@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.25.0</title>
+<title>Mil palabras v1.26.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -139,9 +139,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pills button{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-size:14px;font-weight:600;padding:0 11px;color:var(--rust);border-color:var(--line);box-shadow:0 2px 8px var(--shadow)}
 .pills svg{flex:none;opacity:.8}
 .pills{position:relative}
-.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow)}
+.seg{display:inline-grid;grid-template-columns:repeat(3,auto);gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow)}
 .seg{max-width:100%}
-.pills .seg button{justify-content:center;border:0;box-shadow:none;background:none;min-width:112px;padding:0 18px}
+.pills .seg button{justify-content:center;border:0;box-shadow:none;background:none;min-width:0;padding:0 11px}
+.pills .seg button:disabled{opacity:.45;cursor:default}
+body.revmode .card{border:2px solid var(--rust)}body.revmode .meter i{background:var(--rust)}
+body.revmode .pills .seg button[aria-pressed=true]{background:color-mix(in srgb,var(--rust) 22%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 2px var(--rust)}
+body.revmode #progSub{color:var(--ink);font-weight:600}
 @media(max-width:340px){.seg{grid-template-columns:1fr;border-radius:24px;width:100%}.pills .seg button{min-width:0}}
 .pills .seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 /* After a missed sentence: which words tripped you up? */
@@ -199,11 +203,11 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.25.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.26.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow" id="goalLine"></div></div></header>
 <main>
-<div class="pills"><div class="seg" role="group" aria-label="What to practise"><button type="button" id="mWords" aria-pressed="true">Words</button><button type="button" id="mSent" aria-pressed="false">Sentences</button></div><button type="button" id="revBtn" class="hide"></button></div>
+<div class="pills"><div class="seg" role="group" aria-label="What to practise"><button type="button" id="mWords" aria-pressed="true">Words</button><button type="button" id="mSent" aria-pressed="false">Sentences</button><button type="button" id="mRev" aria-pressed="false">Mistakes</button></div></div>
 <div class="card" id="card">
 <div class="meta"><span class="rank" id="rank"></span><span class="box" id="boxl"></span></div><button class="auto" id="auto" type="button" aria-pressed="false" title="Auto-play: read every Spanish word aloud by itself (key A)" aria-label="Auto-play"><span class="sw" aria-hidden="true"></span>Auto</button>
 <div class="big" id="q">…</div>
@@ -341,7 +345,7 @@ function renderChips(){
  syncW();renderPickInfo();
  chips($('slevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k;mode='sent'},go);
  chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
- $('mWords').setAttribute('aria-pressed',String(mode!=='sent'));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
+ $('mWords').setAttribute('aria-pressed',String(mode!=='sent'&&!revQ));$('mRev').setAttribute('aria-pressed',String(!!revQ));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
 
 /* Spaced repetition pick: mostly due reviews, then new items in order, otherwise weak ones. */
 /* Card choice: three kinds of card – due reviews, new items (in order), learning items (seen, below learned, not due) –
@@ -382,13 +386,13 @@ function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.co
  if(open&&!answerShown()&&!hinted){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall'}});save()}
  show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
 $('hint').onclick=toggleHint;
-$('revBtn').onclick=()=>{if(revQ){revQ=null;revBtn();next();return}const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);logEv('review',{extra:{n:q.length}});save();revBtn();next()};
+$('mRev').onclick=()=>{if(revQ)return;const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
 $('hintbox').addEventListener('click',e=>{if(e.target.closest('.hsay')&&cur&&!cur.s){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(EXS[cur.i].es)}});
 let msgDone=0;
 function next(){clearTimeout(tmr);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
- if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;revBtn();msgDone=1}
+ if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
  cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:pickGen(pool(),P().box,P().seen,true);
- $('note').textContent=msgDone?'Review done. Back to normal practice.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
+ $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
  show('opts',false);$('opts').innerHTML='';show('selfq',false);show('grade',false);show('after',false);
  if(!cur){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';
@@ -510,18 +514,18 @@ function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goa
 function missedWords(){const t=new Date();t.setHours(0,0,0,0);const from=t.getTime()-864e5,last={};
  for(const r of st.log)if(r[2]==='answer'&&r[3]===dir&&typeof r[6]==='number'&&r[0]>=from)last[r[6]]=r[7];
  return Object.keys(last).filter(i=>(last[i]==='w'||last[i]==='d')&&W[i]&&!sus(+i)).map(Number)}
-function revBtn(){const b=$('revBtn');if(mode==='sent'){revQ=null;b.classList.add('hide');return}
- if(revQ){b.textContent='Reviewing · '+revQ.length+' left · Exit';b.classList.remove('hide');return}
- const n=missedWords().length;b.textContent='Review '+n+' missed word'+(n===1?'':'s');b.classList.toggle('hide',!n)}
+function revBtn(){const b=$('mRev'),n=missedWords().length;
+ b.textContent=revQ?'Mistakes':n?'Mistakes ('+n+')':'Mistakes';b.disabled=!revQ&&!n;
+ b.title=revQ?'Reviewing your mistakes. Tap Words or Sentences to leave.':n?'Practise the words you missed since yesterday':'No mistakes to review since yesterday'}
 function stats(){goalLine();revBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
- document.body.classList.toggle('sentmode',S);
+ document.body.classList.toggle('sentmode',S);document.body.classList.toggle('revmode',!!revQ);
  /* The header counts what you are practising: the chosen batch of 100 words, or the chosen sentence level. */
  let bn=0,bl=0,bd=0;if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
  const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
  const v=S?scs:deck?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:deck?decks[deck].b-decks[deck].a:tot;
- $('progSub').textContent=S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
+ $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
  $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
@@ -680,7 +684,7 @@ function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS
  if(name==='words')list();if(name==='progress')renderProgress();
  if(focus){if(name==='home'){const r=menu.querySelector('[data-sec="'+from+'"]');(r||menu.querySelector('.mrow')).focus()}else $('menuTitle').focus()}}
 function openMenu(tab){opener=document.activeElement;selectTab(tab||'home');if(!menu.open)menu.showModal();if(tab)$('menuTitle').focus();else menu.querySelector('.mrow').focus()}
-function setMode(m){if(mode===m)return;mode=m;logSettings();saveUI();renderChips();stats();next()}
+function setMode(m){if(mode===m&&!revQ)return;revQ=null;mode=m;logSettings();saveUI();renderChips();stats();next()}
 function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
  const done=()=>{menu.classList.remove('closing');menu.close();if(opener&&opener.focus)opener.focus({preventScroll:true})};
  if(reduced())return done();menu.classList.add('closing');setTimeout(done,160)}
