@@ -10,10 +10,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.17.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.17.0`
-2. `index.html` header badge – `<span class="ver">v1.17.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.17.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.18.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.18.0`
+2. `index.html` header badge – `<span class="ver">v1.18.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.18.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -74,6 +74,8 @@ Use it like a real user
 - Everything works with just a keyboard, with visible focus, and focus is never lost after an action.
 
 ## Sentences
+- Sentence IDs (v1.18.0): each sentence gets a fixed ID `S1`, `S2`, … when it arrives (stored in `st.sent[].id`; older ones numbered in order on load). The card corner shows `S12 · Easy`; log rows use the ID as `item`; answer counts per sentence are in `sstat` (by ID) and a daily sentence snapshot in `sdays`, both per direction.
+- Sentences mode looks different (v1.18.0, Shay asked to be aware he's in sentences): aqua card border, meter and mode pill, the header reads "Sentence practice · N sentences" and "x / N sentences learned", and the three stats count sentences. The Progress tab has a Sentences card (learned / learning per level and the knew / wrong / didn't-know totals).
 - No sentences are built into the HTML any more (since v1.11.0); they all come from `sentences/`.
 - New sentences arrive by themselves once a sentence file is on `main` (or Backup → More options → Load sentences file). Format: `{"sentences":[{"es","en","level":"easy|medium|hard","words":[]}]}`. Duplicates (same `es`) are skipped. Sentence progress is keyed by the Spanish text.
 - Levels: easy = only learned words; medium = mostly learned + 1–2 learning words; hard = more learning words, at most one not-yet-started word, longer/richer grammar.
