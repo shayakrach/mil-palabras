@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.18.1</title>
+<title>Mil palabras v1.19.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -141,18 +141,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(hover:hover){.pop button:hover:not([aria-checked=true]){background:color-mix(in srgb,var(--tint) 60%,transparent)}}
 @media(prefers-reduced-motion:no-preference){.pop:not(.hide){animation:popIn .14s ease-out}}
 @keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
-/* Menu: drops down from the top on phones, a centred panel on wider screens. */
-dialog#menu{border:0;padding:0;background:var(--bg) var(--pat);color:var(--ink);width:100%;max-width:100%;max-height:88vh;margin:0 0 auto;border-radius:0 0 24px 24px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
+/* Menu: full screen on phones (dvh, so Chrome's address bar never hides the bottom), a centred panel on wider screens. */
+dialog#menu{border:0;padding:0;background:var(--bg) var(--pat);color:var(--ink);width:100%;max-width:100%;height:100%;max-height:100%;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
 dialog#menu::backdrop{background:rgba(42,26,20,.5)}
-@media(min-width:640px){dialog#menu{max-width:600px;margin:auto;border-radius:24px;max-height:85vh}}
+@media(min-width:640px){dialog#menu{max-width:600px;margin:auto;border-radius:24px;height:auto;max-height:85vh;max-height:85dvh}}
 .mtop{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
-.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 0;background:var(--bg)}
+.mhead{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:var(--bg)}
+.mhead h2{flex:1;min-width:0}
+.mhead #menuBack:not(.hide)+h2{margin-left:-4px}
 .mhead h2{margin:0;font:600 22px/1.2 Oswald,Rubik,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding-bottom:4px;border-bottom:3px solid var(--pri)}
 .iconbtn{width:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6em,1fr));gap:6px;padding:10px 16px}
-.tabs [role=tab]{border-radius:999px;font-size:14px;padding:0 6px}
-.tabs [role=tab][aria-selected=true]{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600}
-.panel{padding:6px 16px 24px}
+.mhead h2{border-bottom:0;padding-bottom:0}
+/* Menu home: one row per section (icon, name, what's inside); a row opens its section, Back returns here. */
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:10px;margin-top:12px}
+.mrow{width:100%;min-height:72px;display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;padding:12px 14px}
+.mrow .mic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--rust)}
+.mrow .mtx{flex:1;min-width:0;display:grid;gap:2px}.mrow b{font-size:16px}.mrow small{color:var(--mute);font-size:13px;line-height:1.3}
+.mrow .chev{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-right:4px;opacity:.6}
+.panel{padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:300px){.mrow .mic{display:none}.mrow{gap:10px}}
 .panel section,.panel>.block,.panel>.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
 h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 .block{margin-top:12px}
@@ -185,7 +192,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.18.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.19.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -214,21 +221,20 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <button id="nudge" class="nudge hide" type="button" aria-haspopup="dialog" aria-controls="menu"></button>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
-<div class="mtop"><div class="mhead"><h2 id="menuTitle">Menu</h2><button id="menuClose" class="iconbtn" type="button" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
-<div class="tabs" role="tablist" aria-label="Menu sections">
-<button role="tab" type="button" id="tab-practice" aria-controls="p-practice" aria-selected="true">Practice</button><button role="tab" type="button" id="tab-words" aria-controls="p-words" aria-selected="false" tabindex="-1">Words</button><button role="tab" type="button" id="tab-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" type="button" id="tab-backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Backup</button>
+<div class="mtop"><div class="mhead"><button id="menuBack" class="iconbtn hide" type="button" aria-label="Back to menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="menuTitle" tabindex="-1">Menu</h2><button id="menuClose" class="iconbtn" type="button" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></div>
-<div class="panel" role="tabpanel" id="p-practice" aria-labelledby="tab-practice">
+<div class="panel" id="p-home"><ul class="mlist" aria-label="Menu sections"><li><button type="button" class="mrow" data-sec="practice"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></span><span class="mtx"><b>Practice</b><small>Mode, direction, words, sentence level</small></span><span class="chev" aria-hidden="true"></span></button></li><li><button type="button" class="mrow" data-sec="words"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="mtx"><b>Words</b><small>Search all 1,000 words and see how each is going</small></span><span class="chev" aria-hidden="true"></span></button></li><li><button type="button" class="mrow" data-sec="progress"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mtx"><b>Progress</b><small>Charts of what you have learned</small></span><span class="chev" aria-hidden="true"></span></button></li><li><button type="button" class="mrow" data-sec="backup"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 15v4h14v-4"/></svg></span><span class="mtx"><b>Backup</b><small><span id="rowBk">Save your progress to Drive</span></small></span><span class="chev" aria-hidden="true"></span></button></li></ul></div>
+<div class="panel" id="p-practice" hidden>
 <section><h3 id="hMode">Mode</h3><div class="chips" id="modes" role="group" aria-labelledby="hMode"></div></section>
 <section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div><p class="hint">Each direction keeps its own progress. Switching starts the other direction from its own start.</p></section>
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
 <section><h3 id="hLvl">Sentence level</h3><div class="chips" id="slevels" role="group" aria-labelledby="hLvl"></div><p class="hint">Easy: only words you know. Medium: a few you're learning. Hard: more new words, longer sentences.</p></section>
 </div>
-<div class="panel" role="tabpanel" id="p-words" aria-labelledby="tab-words" hidden><div class="pcard">
+<div class="panel" id="p-words" hidden><div class="pcard">
 <label for="search" class="lbl">Search</label><input id="search" class="field" type="search" placeholder="Spanish or English">
 <div class="chips" id="filters" role="group" aria-label="Show" style="margin-top:10px"></div><p class="hint" id="lcount" aria-live="polite"></p><table id="list"></table>
 </div></div>
-<div class="panel" role="tabpanel" id="p-progress" aria-labelledby="tab-progress" hidden>
+<div class="panel" id="p-progress" hidden>
 <p class="hint" style="text-align:center;margin-top:10px">Progress for <b id="progDir"></b> · change direction in Practice</p>
 <div class="kpis"><div class="kpi"><b id="kLearned">0</b><span>learned</span></div><div class="kpi"><b id="kLearning">0</b><span>learning</span></div><div class="kpi"><b id="kNew">0</b><span>new</span></div></div>
 <p class="hint" id="kLine" style="text-align:center"></p>
@@ -237,17 +243,13 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <div class="pcard" id="sentCard"><div class="chead"><h3>Sentences</h3><span class="hint" id="sentTot" style="margin:0"></span></div><div class="legend"><span><i style="background:var(--c3)"></i>learned</span><span><i style="background:var(--c3s)"></i>learning</span></div><div id="sentBox"></div><p class="hint" id="sentNote"></p></div>
 <div class="pcard"><div class="chead"><h3>By deck</h3></div><div class="legend"><span><i style="background:var(--c1)"></i>learned</span><span><i style="background:var(--c1s)"></i>learning</span></div><div id="decksBox"></div></div>
 </div>
-<div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden>
+<div class="panel" id="p-backup" hidden>
 <div class="pcard"><div class="sync"><span class="dot" id="bkDot" aria-hidden="true"></span><div><h3 id="bkTitle"></h3><p class="hint" id="bkState"></p></div></div>
 <button id="bkNow" type="button" class="pri wide">Back up</button>
 <p class="hint">Choose <b>Drive</b> and save it in <b>Mil palabras › Backups</b>. The weekly sentences are made from your latest backup there.</p>
 <p id="bkNowMsg" class="hint" role="status"></p></div>
 <details class="pcard more"><summary>More options</summary>
-<h3>Restore a backup</h3><div class="chips"><button id="bkLoad" type="button">Restore from file</button></div>
-<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
-<label for="bkText" class="lbl">Or paste a backup</label><textarea id="bkText" rows="2" class="field area" aria-describedby="bkMsg"></textarea>
-<button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button><p id="bkMsg" class="hint" role="status"></p>
-<h3>Sentences file</h3><p class="hint" style="margin-top:0">New sentences arrive by themselves. You can also load a file.</p><div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
+<h3 style="margin-top:8px">Sentences file</h3><p class="hint" style="margin-top:0">New sentences arrive by themselves. You can also load a file.</p><div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
 <h3>Start over</h3><p class="hint" style="margin-top:0">Clears all progress on this phone.</p><button id="reset" type="button" class="badbtn">Reset my progress</button><p id="rmsg" class="hint" role="status"></p>
 </details>
 </div>
@@ -363,7 +365,7 @@ function next(){clearTimeout(tmr);answered=false;spoken=false;cardT=Date.now();a
    compact rows that are easy to load into a table later. P().days keeps a daily snapshot [learned, learning]. */
 /* Every behaviour is logged with a timestamp: answers (with response time, time since the item was last seen,
    audio plays, reveal time, the wrong option picked or the wrong text typed), audio taps, early Next, setting
-   changes, app opened / hidden / shown, backup, restore and reset. */
+   changes, app opened / hidden / shown, backup and reset (restore rows only in older logs). */
 const SESSION=Date.now().toString(36);let cardT=0,audioN=0,revealMs=null,lastSet='';
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
 function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
@@ -446,8 +448,7 @@ $('search').oninput=list;
 
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}{const keep=st.log,sent=st.sent;st=fix({});st.log=keep;st.sent=sent;logEv('reset');}save();reloadSentences();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};
 
-/* Backup / restore. The backup also lists learned words in plain text, for the sentence skill. */
-const bkMsg=t=>{$('bkMsg').textContent=t};
+/* Backup. Restoring is done outside the app (Claude reads the backup). The backup also lists learned words in plain text, for the sentence skill. */
 const appVersion=()=>(document.querySelector('.ver')||{}).textContent||'';
 const dayKey=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 /* v3 adds st.log (every word answer) and P().days (daily learned/learning snapshot); logFields names the log columns. */
@@ -466,7 +467,7 @@ const BKEY=KEY+'-backup';let bk={};try{bk=JSON.parse(localStorage.getItem(BKEY)|
 const DAY=864e5;
 function bkShow(){const n=getSL().length,days=bk.last?Math.floor((Date.now()-bk.last)/DAY):0,has=hasProgress();
  const when=!bk.last?'':days<1?'today':days===1?'yesterday':days+' days ago';
- $('bkTitle').textContent=bk.last?'Last backup '+when:'No backup yet';
+ $('bkTitle').textContent=bk.last?'Last backup '+when:'No backup yet';$('rowBk').textContent=bk.last?'Last backup '+when+' · save to Drive':'No backup yet · save to Drive';
  $('bkState').textContent=(bk.last?'':'Your progress is only on this phone. ')+n+' sentence'+(n===1?'':'s')+' · new ones arrive by themselves.';
  const due=has&&(!bk.last||days>=7);$('bkDot').className='dot '+(due?'off':'ok');
  $('nudge').textContent=bk.last?'Time for a backup – the last one was '+when+'.':'Back up your progress – tap to save it to Drive.';show('nudge',due)}
@@ -480,17 +481,6 @@ $('bkNow').onclick=async()=>{const b=$('bkNow'),m=t=>{$('bkNowMsg').textContent=
   else{try{download(f,name);ok('Saved to Downloads as '+name+'.')}catch(e2){m('Could not back up on this device.')}}}
  finally{b.disabled=false}};
 $('nudge').onclick=()=>openMenu('backup');
-function restore(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){bkMsg('That doesn’t look like a backup.');return}
- const s=d&&d.st?d.st:d;
- if(!s||!(s.dirs||(s.box&&s.seen&&typeof s.box==='object'&&typeof s.seen==='object'))){bkMsg('That doesn’t look like a backup.');return}
- const f=fix(s),n=Object.keys(f.dirs.es.seen).length+Object.keys(f.dirs.en.seen).length;
- if(hasProgress()&&!confirm('Replace your current progress with this backup ('+n+' words)?'))return;
- /* Keep the history: merge this phone's log with the backup's (same person, so no conflicts), oldest first. */
- {const seen=new Set(f.log.map(r=>r[0]+r[1]+r[2]));for(const r of st.log)if(!seen.has(r[0]+r[1]+r[2]))f.log.push(r);f.log.sort((x,y)=>x[0]-y[0])}
- st=f;logEv('restore',{extra:{words:n}});save();stats();next();bkShow();reloadSentences();$('bkText').value='';bkMsg('Restored progress for '+n+' words.')}
-$('bkPaste').onclick=()=>{const t=$('bkText').value;if(!t.trim()){bkMsg('Paste a backup into the box first.');$('bkText').setAttribute('aria-invalid','true');$('bkText').focus();return}restore(t)};
-$('bkText').oninput=()=>$('bkText').removeAttribute('aria-invalid');
-$('bkLoad').onclick=()=>$('bkFile').click();
 function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch(e){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
  const arr=Array.isArray(d)?d:d&&Array.isArray(d.sentences)?d.sentences:null;
  if(!arr){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
@@ -503,7 +493,7 @@ $('snLoad').onclick=()=>$('snFile').click();
    yet are added on opening and when the phone comes back online, without leaving the current card. */
 const SFKEY=KEY+'-sentfiles';let sf={};try{sf=JSON.parse(localStorage.getItem(SFKEY)||'{}')||{}}catch(e){}
 let snBusy=false;
-/* After a restore or reset the progress may lack sentences from the files: load them all again (duplicates are skipped). */
+/* After a reset the progress may lack sentences from the files: load them all again (duplicates are skipped). */
 function reloadSentences(){sf={};try{localStorage.removeItem(SFKEY)}catch(e){}loadSentences()}
 async function loadSentences(){if(snBusy||!navigator.onLine)return;snBusy=true;
  try{const r=await fetch('sentences/index.json',{cache:'no-cache'});if(!r.ok)return;const idx=await r.json();let added=0;
@@ -515,11 +505,11 @@ async function loadSentences(){if(snBusy||!navigator.onLine)return;snBusy=true;
  finally{snBusy=false}}
 addEventListener('online',loadSentences);setTimeout(loadSentences,1500);
 $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSentences(await f.text())}catch(err){$('snMsg').textContent=' Could not read that file.'}e.target.value=''};
-$('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{restore(await f.text())}catch(err){bkMsg('Could not read that file.')}e.target.value=''};
 /* Field errors shown right under the field they belong to. */
 function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
-/* Menu: a modal sheet with three tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
-const menu=$('menu'),tabEls=[...menu.querySelectorAll('[role=tab]')];let opener=null,curTab='practice';
+/* Menu: a modal with a home list of sections; a row opens its section, Back returns to the list.
+   Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
+const menu=$('menu'),SECS={home:'Menu',practice:'Practice',words:'Words',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Progress tab: three tiles, learned over time, answers per day, and a bar per deck.
    Until there are 3 days of real history the two charts show clearly labelled sample data. */
@@ -584,17 +574,19 @@ function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);
   $('sentNote').textContent=A.length?A.length+' sentence answers: '+k+' knew, '+w+' wrong, '+dd+' didn’t know.':'No sentence answers yet.'}
  $('decksBox').innerHTML=decks.slice(1).map(dk=>{let a=0,b=0;for(let i=dk.a;i<dk.b;i++){const c=status(i);if(c==='learned')a++;else if(c==='learning')b++}const N=dk.b-dk.a;
   return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
-function selectTab(name,focus){curTab=name;for(const t of tabEls){const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()}
- if(name==='words')list();if(name==='progress')renderProgress()}
-function openMenu(tab){opener=document.activeElement;selectTab(tab||curTab);if(!menu.open)menu.showModal();menu.querySelector('[aria-selected=true]').focus()}
+function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS)$('p-'+k).hidden=k!==name;
+ $('menuTitle').textContent=SECS[name];show('menuBack',name!=='home');menu.scrollTop=0;
+ if(name==='words')list();if(name==='progress')renderProgress();
+ if(focus){if(name==='home'){const r=menu.querySelector('[data-sec="'+from+'"]');(r||menu.querySelector('.mrow')).focus()}else $('menuTitle').focus()}}
+function openMenu(tab){opener=document.activeElement;selectTab(tab||'home');if(!menu.open)menu.showModal();if(tab)$('menuTitle').focus();else menu.querySelector('.mrow').focus()}
 function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
  const done=()=>{menu.classList.remove('closing');menu.close();if(opener&&opener.focus)opener.focus({preventScroll:true})};
  if(reduced())return done();menu.classList.add('closing');setTimeout(done,160)}
 $('menuBtn').onclick=()=>openMenu();$('pMode').onclick=()=>openPop($('pMode'));$('pDeck').onclick=()=>openPop($('pDeck'));$('menuClose').onclick=closeMenu;
 menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
-tabEls.forEach((t,i)=>{t.onclick=()=>selectTab(t.id.slice(4),true);
- t.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabEls.length-1}[e.key];if(k===undefined)return;e.preventDefault();selectTab(tabEls[(k+tabEls.length)%tabEls.length].id.slice(4),true)}});
+menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
+$('menuBack').onclick=()=>selectTab('home',true);
 /* Mode and words pills: a small list right under the pill instead of the whole menu.
    Arrow keys move, Esc or a tap outside closes it, and focus goes back to the pill. */
 let popFor=null;
