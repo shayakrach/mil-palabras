@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.22.1</title>
+<title>Mil palabras v1.23.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -197,7 +197,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.22.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.23.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -233,6 +233,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <div class="panel" id="p-practice" hidden>
 <section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div><p class="hint">Each direction keeps its own progress. Switching starts the other direction from its own start.</p></section>
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
+<section><h3 id="hLapse">Forgive misses</h3><div class="chips" id="lapses" role="group" aria-labelledby="hLapse"></div><p class="hint">A word you already know goes back to Learning only after this many misses (it comes back at step 2). Before that it stays learned and returns in about an hour. 1 = right after the first miss.</p></section>
 <section><h3 id="hLvl">Sentence level</h3><div class="chips" id="slevels" role="group" aria-labelledby="hLvl"></div><p class="hint">Easy: only words you know. Medium: a few you're learning. Hard: more new words, longer sentences.</p></section>
 </div>
 <div class="panel" id="p-words" hidden><div class="pcard">
@@ -276,7 +277,7 @@ const KEY='milpalabras-v1';
 /* Progress is kept separately for each direction (Spanish → English and English → Spanish): switching direction
    starts that direction from its own progress. Older progress (one shared set) becomes Spanish → English. */
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-const fixDir=d=>{d=obj(d);return{box:obj(d.box),seen:obj(d.seen),sbox:obj(d.sbox),sseen:obj(d.sseen),stat:obj(d.stat),sstat:obj(d.sstat),days:obj(d.days),sdays:obj(d.sdays),sprob:obj(d.sprob)}};
+const fixDir=d=>{d=obj(d);return{box:obj(d.box),seen:obj(d.seen),sbox:obj(d.sbox),sseen:obj(d.sseen),stat:obj(d.stat),sstat:obj(d.sstat),days:obj(d.days),sdays:obj(d.sdays),sprob:obj(d.sprob),lapse:obj(d.lapse)}};
 const withIds=a=>{let n=Math.max(0,...a.map(x=>+String(x&&x.id||'').slice(1)||0));return a.map(x=>x&&!x.id?{...x,id:'S'+(++n)}:x)};
 /* Log columns. One row per event, so the whole history can be loaded into a table or database later. */
 const LOGF=['time','session','event','dir','mode','deck','item','result','stepBefore','stepAfter','responseMs','sinceLastMs','audioPlays','extra'];
@@ -288,10 +289,10 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let mode='words',qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
+let mode='words',lapseX=2,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=6000;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -315,6 +316,7 @@ function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
  chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
+ chips($('lapses'),[1,2,3,4,5].map(n=>[n,String(n)]),lapseX,k=>lapseX=+k,()=>{logSettings();saveUI();renderChips()});
  chips($('slevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k;mode='sent'},go);
  chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
  $('mWords').setAttribute('aria-pressed',String(mode!=='sent'));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
@@ -341,7 +343,6 @@ function hintHTML(){const e=cur&&!cur.s&&EXS[cur.i];if(!e)return'';
  const full=answerShown();let h;
  if(dir==='es')h=hi(e.es)+(full?'<small>'+esc(e.en)+'</small>':'');
  else h=esc(e.en)+(full?'<small>'+hi(e.es)+'</small>':'');
- if(!full)h+='<small>Using a clue: this word can’t become learned this time.</small>';
  return h}
 function renderHint(){if($('hintbox').classList.contains('hide'))return;$('hintbox').innerHTML=hintHTML()}
 function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.contains('hide');
@@ -388,15 +389,19 @@ function next(){clearTimeout(tmr);hinted=false;show('hintbox',false);$('hint').s
    changes, app opened / hidden / shown, backup and reset (restore rows only in older logs). */
 const SESSION=Date.now().toString(36);let cardT=0,audioN=0,revealMs=null,lastSet='';
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
-function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
+function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
 function rec(g,kind,extra){const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P().seen;let b=B[cur.k]||0;const b0=b;const since=Se[cur.k]?Date.now()-Se[cur.k]:null;
  /* Answer counts per word (stat, by number) and per sentence (sstat, by ID). */
  if(kind){const T=cur.s?P().sstat:P().stat,key=cur.s?cur.id:cur.k;const c=T[key]||(T[key]={});c[kind]=(c[kind]||0)+1}
  b=g===0?0:g===1?Math.max(1,b):Math.min(5,b+1);
+ /* A miss on a learned word is a lapse: forgiven (stays learned, back in about an hour) until lapseX misses, then it returns to Learning at step 2. */
+ let lapseX2=null;
+ if(!cur.s&&b0>=3){const L=P().lapse,k=cur.k;if(g===0){const n=(L[k]||0)+1;if(n>=lapseX){b=2;L[k]=0;lapseX2={lapse:n,demoted:1}}else{b=3;L[k]=n;lapseX2={lapse:n}}}else if(g===2&&b0>=4&&!hinted)L[k]=0}
  /* A clue was used before the answer: the word may reach step 2 at most (never "learned" because of this answer). */
  if(hinted&&!cur.s){if(b>Math.max(2,b0))b=Math.max(2,b0);const c=P().stat[cur.k]||(P().stat[cur.k]={});c.c=(c.c||0)+1}
  B[cur.k]=b;Se[cur.k]=Date.now();
- logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(cur.s?{}:{fmt:qz?'options':'recall'}),...(extra||{})}});
+ logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(cur.s?{}:{fmt:qz?'options':'recall'}),...(lapseX2||{}),...(extra||{})}});
+ if(lapseX2&&lapseX2.demoted)logEv('demote',{item:cur.i,b0,b,extra:{lapses:lapseX2.lapse,limit:lapseX}});
  stats();save()}
 function grade(g){rec(g,g===0?'w':'k');if(g===0&&cur.s)startReview();else next()}
 /* Review after a missed sentence: tap the words (or the structure) that tripped you up. Logged as `sentence_review`
@@ -416,7 +421,7 @@ $('revChips').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute
 $('revDone').onclick=()=>endReview(true);$('revSkip').onclick=()=>endReview(false);
 function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';renderHint();show('say',true);if(auto)autoSay()}
 function finish(ms){show('acts',false);show('grade',false);show('after',true);$('nextb').focus({preventScroll:true});clearTimeout(tmr);tmr=setTimeout(next,ms)}
-function reveal(){if(!cur||answered)return;revealMs=Date.now()-cardT;showAnswer();$('note').textContent=hinted?'You used the clue, so this word stays at its step.':'How did you do?';show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
+function reveal(){if(!cur||answered)return;revealMs=Date.now()-cardT;showAnswer();$('note').textContent='How did you do?';show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
 function dontKnow(){if(!cur||answered)return;answered=true;rec(0,'d');
  if(qz){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
  showAnswer();if(cur.s)startReview();else finish(WRONG_MS)}
@@ -426,7 +431,7 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
  showAnswer();show('acts',false);
  if(!ok){rec(0,'w',{picked:+b.dataset.i});finish(WRONG_MS);return}
- if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='Right! You used the clue, so this word stays at its step.';finish(2500);return}
+ if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='Right!';finish(2500);return}
  /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
     countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */
  $('note').textContent='Right! Tap “I knew it” only if you knew it without the options. Otherwise it moves on by itself.';show('selfq',true);$('sqKnew').focus({preventScroll:true});
@@ -631,7 +636,7 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX});save();
 renderChips();stats();next();bkShow();
 }
 </script>
