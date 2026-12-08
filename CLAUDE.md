@@ -10,10 +10,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.16.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.16.0`
-2. `index.html` header badge – `<span class="ver">v1.16.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.16.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.17.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.17.0`
+2. `index.html` header badge – `<span class="ver">v1.17.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.17.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -40,7 +40,7 @@ Follow musiclingo:
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
 - Multiple choice, last step before learned (v1.6.0): when a word is in box 2 (one right answer from learned), it is asked without the four options – Show answer, then Again / Hard / Knew it, like a flashcard, with a note saying why. Only Knew it makes it learned. Shay asked for this so recognising the answer among four options doesn't count as knowing it.
-- Multiple choice, "I needed the options" tick (v1.8.0, flipped from v1.7.0's "I knew it from memory" at Shay's request): a round tick button above the options (key O). Tick it before picking if the answer only came from seeing the options. Right without the tick = knew it (word moves forward); right + tick = "from options" (graded like Hard: the word stays at its step, or goes from new to learning). A note under the card explains this. Since v1.12.0 it is a small checkbox-style line, not a big button.
+- Multiple choice, after a right pick (v1.17.0, replaced the "I needed the options" tick of v1.7.0–v1.16.0, which Shay found unclear): the card stays and asks "Right! Did you know it before you saw the options?" with **Yes, I knew it** (word moves forward, counts as knew; key K/1) and **No, from options** (graded like Hard: the word stays at its step, or goes from new to learning; counts as "from options"; key O/2). The choice is logged as `selfRated`. Wrong picks still auto-advance after 4 s.
 - Answer counts per word (v1.7.0) in progress `stat`: `{index: {k: knew, o: from options, w: wrong, d: didn't know}}`. Flashcards/recall: Again = wrong, Hard/Knew it = knew; Type it: right = knew, wrong = wrong; Don't know = didn't know. Sentences aren't counted. Shown under each word in the Words tab; the **Tricky** filter lists words with wrong + didn't know ≥ 2 and more than knew.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
 - Hear it: a round speaker icon under the word, shown on every card in every mode and direction (v1.13.0, Shay asked) (no text, `aria-label`), uses the phone's Spanish voice. In the card's top-right corner a small **Auto** switch (v1.9.0, compact since v1.12.0; the card's top-left shows the word number and a coloured status badge (v1.14.0): New (peach), Learning with 3 dots for the steps to learned (saffron), Learned (green); key A, saved in UI state as `auto`): on = each card's Spanish is read aloud once by itself – when the card appears if the question is Spanish, otherwise when the answer shows; off = only when you tap the speaker. Turning it on also reads the current word if its Spanish is on screen.
