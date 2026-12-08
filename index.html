@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.5.0</title>
+<title>Mil palabras v1.6.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -131,7 +131,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.5.0</span></h1></div>
+<header><div class="row"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.6.0</span></h1></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -219,7 +219,7 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0;
+let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false;
 const WRONG_MS=4000,RIGHT_MS=700;
 try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode||mode;dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel}))}catch(e){}};
@@ -259,31 +259,35 @@ function pickGen(p,B,S){if(!p.length)return null;const now=Date.now();
  const weak=p.filter(x=>(B[x.k]||0)<3);return rnd(notCur(weak.length?weak:p))}
 
 const qText=w=>dir==='es'?w.es:w.en, aText=w=>dir==='es'?w.en:w.es;
-function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(mode==='cards')return aText(cur);return cur.es+' = '+cur.en}
+function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(mode==='cards'||recall)return aText(cur);return cur.es+' = '+cur.en}
 
 function next(){clearTimeout(tmr);answered=false;const S=mode==='sent';
  cur=S?pickGen(sentPool(),st.sbox,st.sseen):pickGen(pool(),st.box,st.seen);
  $('note').textContent='';$('a').textContent='';$('a').className='ans';tinErr('');
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
- show('opts',false);show('typef',false);show('grade',false);show('after',false);
+ show('opts',false);$('opts').innerHTML='';show('typef',false);show('grade',false);show('after',false);
  if(!cur){$('rank').textContent='';$('boxl').textContent='';
   $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
   $('a').textContent=S?'Sentences are added as you learn more words.':'This deck is empty.';
   show('acts',false);show('say',false);return}
- show('acts',true);show('flip',mode==='cards'||S);show('dk',true);
  const B=S?st.sbox:st.box,Se=S?st.sseen:st.seen;const b=B[cur.k]||0;
+ /* Multiple choice: one right pick away from "learned" (box 2), the word is asked without options,
+    so it only counts as learned if you can recall it, not just recognise it among four. */
+ recall=mode==='quiz'&&!S&&b===2;
+ show('acts',true);show('flip',mode==='cards'||S||recall);show('dk',true);
  $('rank').textContent=S?lvl(cur)[0].toUpperCase()+lvl(cur).slice(1)+' sentence':'#'+(cur.i+1);
  $('boxl').textContent=b>=3?'learned':Se[cur.k]?'learning':'new';
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):mode==='type'?cur.en:qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
  show('say',dir==='es'&&mode!=='type');
- if(mode==='quiz'&&!S){let src=pool();if(src.length<4)src=W.filter(x=>!sus(x.i));
+ if(recall)$('note').textContent='Last step before learned: no options this time. Think of the answer, then check.';
+ if(mode==='quiz'&&!S&&!recall){let src=pool();if(src.length<4)src=W.filter(x=>!sus(x.i));
   const o=[cur];const others=src.filter(x=>x.i!==cur.i&&aText(x)!==aText(cur));
   while(o.length<4&&others.length){const r=others.splice(Math.floor(Math.random()*others.length),1)[0];if(!o.some(x=>aText(x)===aText(r)))o.push(r)}
   o.sort(()=>Math.random()-.5);
   $('opts').innerHTML=o.map(x=>`<button type="button" data-i="${x.i}">${esc(aText(x))}</button>`).join('');show('opts',true)}
  if(mode==='type'&&!S){show('typef',true);$('tin').value='';$('tin').focus({preventScroll:true})}
- if(mode==='cards'||S)$('flip').focus({preventScroll:true})}
+ if(mode==='cards'||S||recall)$('flip').focus({preventScroll:true})}
 
 /* Record a grade: 0 = again / don't know, 1 = hard, 2 = knew it. */
 function rec(g){const B=cur.s?st.sbox:st.box,Se=cur.s?st.sseen:st.seen;let b=B[cur.k]||0;
@@ -293,7 +297,7 @@ function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=
 function finish(ms){show('acts',false);show('grade',false);show('after',true);$('nextb').focus({preventScroll:true});clearTimeout(tmr);tmr=setTimeout(next,ms)}
 function reveal(){if(!cur||answered)return;showAnswer();show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
 function dontKnow(){if(!cur||answered)return;answered=true;rec(0);
- if(mode==='quiz'&&!cur.s){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
+ if(mode==='quiz'&&!cur.s&&!recall){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
  showAnswer();finish(WRONG_MS)}
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;$('nextb').onclick=next;
 $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
@@ -311,8 +315,8 @@ $('say').onclick=()=>{if(!cur)return;try{const u=new SpeechSynthesisUtterance(cu
 document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').open||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
  if(!$('after').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
  if(e.key==='0'){dontKnow();return}
- if(mode==='cards'||mode==='sent'){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
- if(mode==='quiz'&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
+ if(mode==='cards'||mode==='sent'||recall){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
+ if(mode==='quiz'&&!recall&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
 
 function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s;

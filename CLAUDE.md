@@ -8,10 +8,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.5.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.5.0`
-2. `index.html` header badge – `<span class="ver">v1.5.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.5.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.6.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.6.0`
+2. `index.html` header badge – `<span class="ver">v1.6.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.6.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -37,6 +37,7 @@ Follow musiclingo:
 - Layout: the page is only the practice screen – logo + progress, the card, answer buttons, stats and a one-line summary (`Flashcards · ES → EN · Words 1–100  Change`) – plus a floating bottom bar (Cards / Words / Sentences / Backup; icons only below 340px wide). Cards scrolls back to the top; the other three open the menu on that tab. The menu is a modal `<dialog>` (bottom sheet on phones, centred 600px panel from 640px wide) with four tabs: **Practice** (mode, direction, words, sentence level; also opened by the summary's Change), **Words** (search + list, only rendered while that tab is open), **Sentences** (load a file), **Backup** (copy/save/restore, Auto-backup to GitHub, and Reset at the bottom under "Start over"). Esc, the close button or a tap outside closes it and focus returns to the button that opened it; arrow keys switch tabs; practice shortcuts are off while it is open.
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
+- Multiple choice, last step before learned (v1.6.0): when a word is in box 2 (one right answer from learned), it is asked without the four options – Show answer, then Again / Hard / Knew it, like a flashcard, with a note saying why. Only Knew it makes it learned. Shay asked for this so recognising the answer among four options doesn't count as knowing it.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
 - Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know": show the correct answer for 4 s, then auto-advance (Next skips the wait). Shay asked for exactly this.
 - No suspend feature (Shay asked to remove it).
