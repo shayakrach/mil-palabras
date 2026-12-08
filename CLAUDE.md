@@ -9,10 +9,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0** (the app backs up to GitHub instead). The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.6.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.6.0`
-2. `index.html` header badge – `<span class="ver">v1.6.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.6.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.7.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.7.0`
+2. `index.html` header badge – `<span class="ver">v1.7.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.7.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -39,11 +39,13 @@ Follow musiclingo:
 - Modes: Flashcards, Multiple choice, Type it, Sentences. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
 - Multiple choice, last step before learned (v1.6.0): when a word is in box 2 (one right answer from learned), it is asked without the four options – Show answer, then Again / Hard / Knew it, like a flashcard, with a note saying why. Only Knew it makes it learned. Shay asked for this so recognising the answer among four options doesn't count as knowing it.
+- Multiple choice, "I knew it from memory" tick (v1.7.0): a round tick button above the options (key M). Tick it before picking if you recalled the answer without looking. Right + tick = knew it (word moves forward); right without the tick = "from options" (graded like Hard: the word stays at its step, or goes from new to learning). A note under the card explains this.
+- Answer counts per word (v1.7.0) in progress `stat`: `{index: {k: knew, o: from options, w: wrong, d: didn't know}}`. Flashcards/recall: Again = wrong, Hard/Knew it = knew; Type it: right = knew, wrong = wrong; Don't know = didn't know. Sentences aren't counted. Shown under each word in the Words tab; the **Tricky** filter lists words with wrong + didn't know ≥ 2 and more than knew.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
 - Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know": show the correct answer for 4 s, then auto-advance (Next skips the wait). Shay asked for exactly this.
 - No suspend feature (Shay asked to remove it).
-- Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned.
-- Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
+- Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned / Tricky.
+- Progress in `localStorage` key `milpalabras-v1`: `{box, seen, sbox, sseen, sent, stat}` (`sent` = sentences loaded from files). UI state in `milpalabras-v1-ui`.
 - Backup section: copy backup, save backup file (`mil-palabras-backup-YYYY-MM-DD.json`, includes plain `learned` / `learning` word lists and `appVersion`), restore from file or pasted text.
 - Auto-backup to GitHub (v1.3.0, replaced the Drive tunnel of v1.2.0): the app writes `progress-current.json` into Shay's **private** repo `shayakrach/mil-palabras-progress` through the GitHub contents API, with a fine-grained token that can only read/write that repo. Each upload is a commit (author `Mil palabras app`, no-reply email), so the repo history keeps every older version. Sent only when progress changed since the last upload: on opening, every 5 min while open, when the app goes to the background, and when the phone comes back online. On a version clash (409/422) it re-reads the file's sha and retries once. The app also loads every new or changed `.json` in the repo's `sentences/` folder by itself (on opening and when back online), without jumping away from the current card. Repo name and token are stored only on the phone in `localStorage` key `milpalabras-v1-github` – never put the token in this public repo or in backup files. The token expires (max a year); renew it at github.com/settings/personal-access-tokens.
 
