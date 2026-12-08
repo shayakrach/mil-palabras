@@ -11,10 +11,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.24.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.24.0`
-2. `index.html` header badge – `<span class="ver">v1.24.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.24.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.25.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.25.0`
+2. `index.html` header badge – `<span class="ver">v1.25.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.25.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -75,6 +75,9 @@ Use it like a real user
 - Everything works with just a keyboard, with visible focus, and focus is never lost after an action.
 
 ## Sentences
+- Daily goal and streak (v1.25.0, Shay: "make it super simple"): Settings → Daily goal (Off/10/20/50/100 answers, default 20, UI state `goalN`). A line under the progress bar reads `Today 12 / 20 answers · 3-day streak` (`✓ goal reached` when done). The streak counts consecutive days with at least the goal in answers (any answer if Off); today not yet reached doesn't break it. Computed from `st.log` by `dayInfo()`; the Progress tab line uses the same numbers.
+- Review missed words (v1.25.0, "keep it super simple"): when words were answered wrong or Don't know since the start of yesterday (this direction) and not right since, a **Review N missed words** pill appears next to the Words/Sentences switch. It drains a queue (`revQ`) of those words with the normal cards; a right answer removes the word, a miss sends it to the end; the pill reads `Reviewing · N left · Exit` and the note says "Review done" at the end. Switching to Sentences ends it. Logged as event `review` (extra `n`).
+- Clue speaker (v1.25.0): the clue box has a speaker button that reads the example sentence (`speakText`, logged as `audio` with `extra.clue`). Sentence cards already had the main speaker (it reads the sentence).
 - How cards are chosen (v1.24.0, Shay: "transparency with the user… the weights and also maybe the cap… default shouldn't be with a cap"): Settings → "How cards are chosen" has three sliders for the share of **due reviews / new words / learning words** (default 60/25/15, UI state `pickW`; only non-empty kinds are drawn, so the weights are relative), an optional **soft brake** on new words (`brakeN` Off/10/20/30: new weight shrinks as words at step 0–1 pile up, down to 10% of itself at that number) and an optional **hard daily cap** (`capN` Off/5/10/20/30/50: no new word is started after that many today; counted per direction in `newday` = `{d,n}`). Both are Off by default. A live "Right now…" line shows the counts, the odds of the next card and new words started today. Sentences use the same picker with the weights but no brake or cap. Before v1.24.0 it was fixed at about 70% due, 80% new, else learning.
 - Forgiving lapses (v1.23.0, decided with Shay: "2 and step 2"): a miss (Missed it / Don't know / wrong) on a learned word (step ≥ 3) is a lapse, counted per word in `lapse` (per direction). Before the limit it stays learned at step 3 and is due again in about an hour; at the limit (`lapseX`, default 2, set in Settings → Forgive misses, 1–5, kept in UI state) it goes back to Learning at **step 2** (recall, no options) and the count resets. The count also resets after a right answer at step ≥ 4 (a gap of a day or more) made without a clue. Logged: answer rows get `extra.lapse` / `extra.demoted`, plus an event `demote` (item = word index, `extra.lapses`, `extra.limit`); `settings` rows include `lapseX`. Words only, not sentences.
 - The clue box shows only the sentence (no explanation text); the right-pick note with a clue is just "Right!".
