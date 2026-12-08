@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.23.1</title>
+<title>Mil palabras v1.24.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -128,6 +128,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .auto[aria-pressed=true] .sw{background:var(--rust)}
 .auto[aria-pressed=true] .sw::after{transform:translateX(11px)}
 @media(prefers-reduced-motion:reduce){.auto .sw,.auto .sw::after{transition:none}}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin-top:8px}.wrow output{font-weight:600}.wrow input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--pri)}
 .hintbox{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--tint);font-size:16px;line-height:1.35}
 .hintbox b{color:var(--rust)}.hintbox small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
 #hint[aria-expanded=true]{background:var(--pri);color:var(--pri-ink)}
@@ -197,7 +198,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.23.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.24.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -234,6 +235,14 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div><p class="hint">Each direction keeps its own progress. Switching starts the other direction from its own start.</p></section>
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
 <section><h3 id="hLapse">Forgive misses</h3><div class="chips" id="lapses" role="group" aria-labelledby="hLapse"></div><p class="hint">A word you already know goes back to Learning only after this many misses (it comes back at step 2). Before that it stays learned and returns in about an hour. 1 = right after the first miss.</p></section>
+<section><h3 id="hPick">How cards are chosen</h3><p class="hint">Each card is drawn at random. These weights set how likely each kind is; a kind with nothing available is skipped. Words only.</p>
+<div class="wrow"><label for="wDue">Due reviews</label><output id="wDueV" for="wDue"></output><input id="wDue" type="range" min="0" max="100" step="5"></div>
+<div class="wrow"><label for="wNew">New words</label><output id="wNewV" for="wNew"></output><input id="wNew" type="range" min="0" max="100" step="5"></div>
+<div class="wrow"><label for="wLearn">Learning words</label><output id="wLearnV" for="wLearn"></output><input id="wLearn" type="range" min="0" max="100" step="5"></div>
+<button id="wReset" type="button" style="margin-top:8px">Reset weights</button>
+<h3 id="hBrake" style="font-size:14px;margin-top:16px">Soft brake on new words</h3><div class="chips" id="brakes" role="group" aria-labelledby="hBrake"></div><p class="hint">Off by default. When on, new words become rarer as unfinished words (step 0–1) pile up, down to 10% of their weight at the number you pick.</p>
+<h3 id="hCap" style="font-size:14px;margin-top:16px">Daily cap on new words</h3><div class="chips" id="caps" role="group" aria-labelledby="hCap"></div><p class="hint">Off by default. When on, no new word is started after this many today (reviews continue).</p>
+<p class="hint" id="pickInfo" aria-live="polite" style="font-weight:600"></p></section>
 <section><h3 id="hLvl">Sentence level</h3><div class="chips" id="slevels" role="group" aria-labelledby="hLvl"></div><p class="hint">Easy: only words you know. Medium: a few you're learning. Hard: more new words, longer sentences.</p></section>
 </div>
 <div class="panel" id="p-words" hidden><div class="pcard">
@@ -277,7 +286,7 @@ const KEY='milpalabras-v1';
 /* Progress is kept separately for each direction (Spanish → English and English → Spanish): switching direction
    starts that direction from its own progress. Older progress (one shared set) becomes Spanish → English. */
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-const fixDir=d=>{d=obj(d);return{box:obj(d.box),seen:obj(d.seen),sbox:obj(d.sbox),sseen:obj(d.sseen),stat:obj(d.stat),sstat:obj(d.sstat),days:obj(d.days),sdays:obj(d.sdays),sprob:obj(d.sprob),lapse:obj(d.lapse)}};
+const fixDir=d=>{d=obj(d);return{box:obj(d.box),seen:obj(d.seen),sbox:obj(d.sbox),sseen:obj(d.sseen),stat:obj(d.stat),sstat:obj(d.sstat),days:obj(d.days),sdays:obj(d.sdays),sprob:obj(d.sprob),lapse:obj(d.lapse),newday:obj(d.newday)}};
 const withIds=a=>{let n=Math.max(0,...a.map(x=>+String(x&&x.id||'').slice(1)||0));return a.map(x=>x&&!x.id?{...x,id:'S'+(++n)}:x)};
 /* Log columns. One row per event, so the whole history can be loaded into a table or database later. */
 const LOGF=['time','session','event','dir','mode','deck','item','result','stepBefore','stepAfter','responseMs','sinceLastMs','audioPlays','extra'];
@@ -289,10 +298,11 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0;
 let mode='words',lapseX=2,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=6000;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -312,23 +322,42 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 
 function chips(el,items,val,set,after){el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const had=b===document.activeElement;set(k);after();const n=el.querySelector(`[data-k="${k}"]`);if(n&&had)n.focus()}}
+const wIds=[['wDue','due'],['wNew','new'],['wLearn','learn']];
+function syncW(){for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]}}
+function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,2].map(i=>c.lists[i].length&&c.w[i]>0?c.w[i]:0),T=t[0]+t[1]+t[2],pc=i=>T?Math.round(t[i]/T*100):0;
+ $('pickInfo').textContent='Right now in Words: '+c.lists[0].length+' due, '+c.lists[1].length+' new, '+c.lists[2].length+' learning. Next card: due '+pc(0)+'%, new '+pc(1)+'%, learning '+pc(2)+'%. New words started today: '+newToday()+(capN?' of '+capN:'')+'.'}
+for(const [id,k] of wIds){$(id).oninput=()=>{pickW[k]=+$(id).value;$(id+'V').textContent=pickW[k];renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
+$('wReset').onclick=()=>{pickW={...DEF_W};syncW();renderPickInfo();logSettings();saveUI()};
 function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
  chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
  chips($('lapses'),[1,2,3,4,5].map(n=>[n,String(n)]),lapseX,k=>lapseX=+k,()=>{logSettings();saveUI();renderChips()});
+ chips($('brakes'),[[0,'Off'],[10,'10'],[20,'20'],[30,'30']],brakeN,k=>brakeN=+k,()=>{logSettings();saveUI();renderChips()});
+ chips($('caps'),[[0,'Off'],[5,'5'],[10,'10'],[20,'20'],[30,'30'],[50,'50']],capN,k=>capN=+k,()=>{logSettings();saveUI();renderChips()});
+ syncW();renderPickInfo();
  chips($('slevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k;mode='sent'},go);
  chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
  $('mWords').setAttribute('aria-pressed',String(mode!=='sent'));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
 
 /* Spaced repetition pick: mostly due reviews, then new items in order, otherwise weak ones. */
-function pickGen(p,B,S){if(!p.length)return null;const now=Date.now();
+/* Card choice: three kinds of card – due reviews, new items (in order), learning items (seen, below learned, not due) –
+   are drawn by weight (Settings → How cards are chosen). A kind with nothing available is skipped. For words only:
+   an optional soft brake lowers the new-word weight as unfinished words (step 0–1) pile up, and an optional daily cap
+   sets it to 0 once enough new words were started today. If nothing is available, any seen item is reviewed. */
+const newToday=()=>{const nd=P().newday;return nd&&nd.d===dayKey(Date.now())?nd.n:0};
+function pickCalc(p,B,S,words){const now=Date.now();
+ const due=p.filter(x=>S[x.k]&&(B[x.k]||0)<5&&now>=S[x.k]+GAP[B[x.k]||0]),ds=new Set(due);
+ const fresh=p.filter(x=>!S[x.k]),learn=p.filter(x=>S[x.k]&&(B[x.k]||0)<3&&!ds.has(x));
+ let wn=pickW.new;
+ if(words){const un=p.filter(x=>S[x.k]&&(B[x.k]||0)<2).length;if(capN&&newToday()>=capN)wn=0;else if(brakeN)wn*=Math.max(.1,1-un/brakeN)}
+ return{lists:[due,fresh,learn],w:[pickW.due,wn,pickW.learn]}}
+function pickGen(p,B,S,words){if(!p.length)return null;
  if(p.length>1)p=p.filter(x=>x!==cur);/* never show the same card twice in a row */
- const notCur=a=>a;
- const due=notCur(p.filter(x=>S[x.k]&&(B[x.k]||0)<5&&now>=S[x.k]+GAP[B[x.k]||0]));
- if(due.length&&Math.random()<.7)return rnd(due);
- const fresh=p.filter(x=>!S[x.k]);if(fresh.length&&Math.random()<.8)return fresh[0];
- const weak=p.filter(x=>(B[x.k]||0)<3);return rnd(notCur(weak.length?weak:p))}
+ const c=pickCalc(p,B,S,words),g=[0,1,2].filter(i=>c.lists[i].length&&c.w[i]>0);
+ if(!g.length){const sp=p.filter(x=>S[x.k]);return sp.length?rnd(sp):p[0]}
+ let r=Math.random()*g.reduce((t,i)=>t+c.w[i],0),k=g[g.length-1];for(const i of g){if((r-=c.w[i])<=0){k=i;break}}
+ return k===1?c.lists[1][0]:rnd(c.lists[k])}
 
 const qText=w=>dir==='es'?w.es:w.en, aText=w=>dir==='es'?w.en:w.es;
 function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(!qz)return aText(cur);return cur.es+' = '+cur.en}
@@ -350,7 +379,7 @@ function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.co
  show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
 $('hint').onclick=toggleHint;
 function next(){clearTimeout(tmr);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
- cur=S?pickGen(sentPool(),P().sbox,P().sseen):pickGen(pool(),P().box,P().seen);
+ cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):pickGen(pool(),P().box,P().seen,true);
  $('note').textContent='';$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
  show('opts',false);$('opts').innerHTML='';show('selfq',false);show('grade',false);show('after',false);
@@ -389,7 +418,7 @@ function next(){clearTimeout(tmr);hinted=false;show('hintbox',false);$('hint').s
    changes, app opened / hidden / shown, backup and reset (restore rows only in older logs). */
 const SESSION=Date.now().toString(36);let cardT=0,audioN=0,revealMs=null,lastSet='';
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
-function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
+function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
 function rec(g,kind,extra){const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P().seen;let b=B[cur.k]||0;const b0=b;const since=Se[cur.k]?Date.now()-Se[cur.k]:null;
  /* Answer counts per word (stat, by number) and per sentence (sstat, by ID). */
  if(kind){const T=cur.s?P().sstat:P().stat,key=cur.s?cur.id:cur.k;const c=T[key]||(T[key]={});c[kind]=(c[kind]||0)+1}
@@ -399,6 +428,7 @@ function rec(g,kind,extra){const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P()
  if(!cur.s&&b0>=3){const L=P().lapse,k=cur.k;if(g===0){const n=(L[k]||0)+1;if(n>=lapseX){b=2;L[k]=0;lapseX2={lapse:n,demoted:1}}else{b=3;L[k]=n;lapseX2={lapse:n}}}else if(g===2&&b0>=4&&!hinted)L[k]=0}
  /* A clue was used before the answer: the word may reach step 2 at most (never "learned" because of this answer). */
  if(hinted&&!cur.s){if(b>Math.max(2,b0))b=Math.max(2,b0);const c=P().stat[cur.k]||(P().stat[cur.k]={});c.c=(c.c||0)+1}
+ if(!cur.s&&!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
  B[cur.k]=b;Se[cur.k]=Date.now();
  logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(cur.s?{}:{fmt:qz?'options':'recall'}),...(lapseX2||{}),...(extra||{})}});
  if(lapseX2&&lapseX2.demoted)logEv('demote',{item:cur.i,b0,b,extra:{lapses:lapseX2.lapse,limit:lapseX}});
@@ -636,7 +666,7 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN});save();
 renderChips();stats();next();bkShow();
 }
 </script>
