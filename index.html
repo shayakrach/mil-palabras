@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.26.0</title>
+<title>Mil palabras v1.27.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -70,8 +70,8 @@ button.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;f
 .selfq{margin-top:14px;display:grid;gap:8px}
 .selfq .big{min-height:64px;font-size:18px;border-radius:18px}
 .selfq .count{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
-.selfq .count i{display:block;height:100%;background:var(--rust);transform-origin:left;animation:fill 6s linear forwards}
-.selfq .plain{border:0;background:none;box-shadow:none;color:var(--muted);font-size:14px}
+.selfq .count i{display:block;height:100%;background:var(--rust);transform-origin:left;animation:fill 3s linear forwards}
+.selfq #sqOpt{border-color:var(--rust);color:var(--rust);font-weight:600}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.selfq .count i{animation:none}}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -203,7 +203,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.26.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.27.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow" id="goalLine"></div></div></header>
 <main>
@@ -227,7 +227,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <button id="hard" type="button">Barely</button>
 <button class="ok" id="good" type="button">Knew it</button>
 </div>
-<div class="selfq hide" id="selfq" role="group" aria-labelledby="note"><button id="sqKnew" class="pri big" type="button">I knew it</button><div class="count" aria-hidden="true"><i></i></div><button id="sqOpt" class="plain" type="button">Not sure, next word</button></div>
+<div class="selfq hide" id="selfq" role="group" aria-labelledby="note"><div class="count" aria-hidden="true"><i></i></div><button id="sqOpt" type="button">I needed the options</button></div>
 <div class="review hide" id="review" role="group" aria-labelledby="revQ"><p class="revq" id="revQ">What tripped you up? Tap every word you didn’t know.</p><div class="chips" id="revChips"></div><div class="acts"><button id="revSkip" type="button">Skip</button><button id="revDone" class="pri" type="button">Save</button></div></div>
 <div class="acts hide" id="after"><button id="nextb" class="pri" type="button">Next</button></div>
 <button id="nudge" class="nudge hide" type="button" aria-haspopup="dialog" aria-controls="menu"></button>
@@ -306,7 +306,7 @@ st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0,goalN=20,revQ=null;
 let mode='words',lapseX=2,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
-const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=6000;
+const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=3000;
 try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN}))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -477,11 +477,11 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='Right!';finish(2500);return}
  /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
     countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */
- $('note').textContent='Right! Tap “I knew it” only if you knew it without the options. Otherwise it moves on by itself.';show('selfq',true);$('sqKnew').focus({preventScroll:true});
- clearTimeout(tmr);tmr=setTimeout(()=>selfRate(false,true),SELF_MS)};
+ $('note').textContent='Right!';show('selfq',true);
+ clearTimeout(tmr);tmr=setTimeout(()=>selfRate(true,true),SELF_MS)};
 function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
- rec(knew?2:1,knew?'k':'o',{selfRated:knew?'knew':auto?'timeout':'options'});next()}
-$('sqKnew').onclick=()=>selfRate(true);$('sqOpt').onclick=()=>selfRate(false);
+ rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
+$('sqOpt').onclick=()=>selfRate(false);
 function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i});save()}speakText(cur.es)}
 function speakText(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
@@ -498,7 +498,7 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').op
  if(e.key==='a'||e.key==='A'){$('auto').click();return}
  if(e.key==='h'||e.key==='H'){if(!$('hint').classList.contains('hide'))toggleHint();return}
  if(!qz){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
- if(!$('selfq').classList.contains('hide')){if(e.key==='o'||e.key==='O'||e.key==='2')selfRate(false);else if(e.key==='k'||e.key==='K'||e.key==='1')selfRate(true);return}
+ if(!$('selfq').classList.contains('hide')){if(e.key==='o'||e.key==='O'||e.key==='2')selfRate(false);return}
  if(qz&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
 
 /* Sentence progress: same steps as words, keyed by the Spanish text. */
