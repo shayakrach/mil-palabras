@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.27.0</title>
+<title>Mil palabras v1.27.1</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -32,7 +32,7 @@ h1{margin:0;font:600 clamp(24px,6.5vw,30px)/1.1 Oswald,Rubik,system-ui,sans-seri
 .ver{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--rust);font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
 .progrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px}
 .meter{max-width:760px;margin:6px auto 0;height:8px;border-radius:6px;background:var(--tint);overflow:hidden}
-.goalrow{max-width:760px;margin:6px auto 0;font-size:13px}.goalrow b{color:var(--ink)}
+.goalrow{max-width:760px;margin:2px auto 0;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.linkbtn{border:0;background:none;box-shadow:none;color:var(--rust);font-size:13px;font-weight:600;text-decoration:underline;padding:0 4px;margin-left:auto}.goalrow b{color:var(--ink)}
 .meter i{display:block;height:100%;width:0;background:var(--pri);border-radius:6px;transition:width .4s}
 main{max-width:760px;margin:8px auto 0;padding:0 max(4vw,12px) 32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px var(--shadow);padding:46px 22px 24px;min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;position:relative}
@@ -139,9 +139,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pills button{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-size:14px;font-weight:600;padding:0 11px;color:var(--rust);border-color:var(--line);box-shadow:0 2px 8px var(--shadow)}
 .pills svg{flex:none;opacity:.8}
 .pills{position:relative}
-.seg{display:inline-grid;grid-template-columns:repeat(3,auto);gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow)}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow)}
 .seg{max-width:100%}
-.pills .seg button{justify-content:center;border:0;box-shadow:none;background:none;min-width:0;padding:0 11px}
+.pills .seg button{justify-content:center;border:0;box-shadow:none;background:none;min-width:112px;padding:0 18px}
 .pills .seg button:disabled{opacity:.45;cursor:default}
 body.revmode .card{border:2px solid var(--rust)}body.revmode .meter i{background:var(--rust)}
 body.revmode .pills .seg button[aria-pressed=true]{background:color-mix(in srgb,var(--rust) 22%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 2px var(--rust)}
@@ -203,11 +203,11 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.27.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.27.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
-<div class="meter"><i id="bar"></i></div><div class="sub goalrow" id="goalLine"></div></div></header>
+<div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
-<div class="pills"><div class="seg" role="group" aria-label="What to practise"><button type="button" id="mWords" aria-pressed="true">Words</button><button type="button" id="mSent" aria-pressed="false">Sentences</button><button type="button" id="mRev" aria-pressed="false">Mistakes</button></div></div>
+<div class="pills"><div class="seg" role="group" aria-label="What to practise"><button type="button" id="mWords" aria-pressed="true">Words</button><button type="button" id="mSent" aria-pressed="false">Sentences</button></div></div>
 <div class="card" id="card">
 <div class="meta"><span class="rank" id="rank"></span><span class="box" id="boxl"></span></div><button class="auto" id="auto" type="button" aria-pressed="false" title="Auto-play: read every Spanish word aloud by itself (key A)" aria-label="Auto-play"><span class="sw" aria-hidden="true"></span>Auto</button>
 <div class="big" id="q">…</div>
@@ -345,7 +345,7 @@ function renderChips(){
  syncW();renderPickInfo();
  chips($('slevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k;mode='sent'},go);
  chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
- $('mWords').setAttribute('aria-pressed',String(mode!=='sent'&&!revQ));$('mRev').setAttribute('aria-pressed',String(!!revQ));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
+ $('mWords').setAttribute('aria-pressed',String(mode!=='sent'));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
 
 /* Spaced repetition pick: mostly due reviews, then new items in order, otherwise weak ones. */
 /* Card choice: three kinds of card – due reviews, new items (in order), learning items (seen, below learned, not due) –
@@ -386,7 +386,7 @@ function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.co
  if(open&&!answerShown()&&!hinted){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall'}});save()}
  show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
 $('hint').onclick=toggleHint;
-$('mRev').onclick=()=>{if(revQ)return;const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
+$('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
 $('hintbox').addEventListener('click',e=>{if(e.target.closest('.hsay')&&cur&&!cur.s){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(EXS[cur.i].es)}});
 let msgDone=0;
 function next(){clearTimeout(tmr);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
@@ -515,8 +515,7 @@ function missedWords(){const t=new Date();t.setHours(0,0,0,0);const from=t.getTi
  for(const r of st.log)if(r[2]==='answer'&&r[3]===dir&&typeof r[6]==='number'&&r[0]>=from)last[r[6]]=r[7];
  return Object.keys(last).filter(i=>(last[i]==='w'||last[i]==='d')&&W[i]&&!sus(+i)).map(Number)}
 function revBtn(){const b=$('mRev'),n=missedWords().length;
- b.textContent=revQ?'Mistakes':n?'Mistakes ('+n+')':'Mistakes';b.disabled=!revQ&&!n;
- b.title=revQ?'Reviewing your mistakes. Tap Words or Sentences to leave.':n?'Practise the words you missed since yesterday':'No mistakes to review since yesterday'}
+ b.textContent=revQ?'Leave mistakes ✕':'Review '+n+' mistake'+(n===1?'':'s')+' ›';b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
 function stats(){goalLine();revBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
