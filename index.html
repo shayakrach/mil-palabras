@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.17.0</title>
+<title>Mil palabras v1.18.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -36,7 +36,7 @@ h1{margin:0;font:600 clamp(24px,6.5vw,30px)/1.1 Oswald,Rubik,system-ui,sans-seri
 main{max-width:760px;margin:8px auto 0;padding:0 max(4vw,12px) 32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px var(--shadow);padding:46px 22px 24px;min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;position:relative}
 /* Progress tab. Chart colours: validated categorical slots (blue, orange, aqua, yellow), stepped per mode. */
-:root{--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c1s:light-dark(#b8d5f7,#22476f)}
+:root{--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c1s:light-dark(#b8d5f7,#22476f);--c3s:light-dark(#a8e8d8,#11564a)}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center}
 .kpi b{display:block;font:700 28px/1.1 Rubik,system-ui,sans-serif}.kpi span{font-size:13px;color:var(--muted)}
@@ -82,6 +82,11 @@ h2{font-size:18px;margin:0 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{min-height:44px;padding:0 14px;font-size:14px;border-radius:999px}
 .chips button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600}
+/* Sentences mode: aqua accents so it is clear you are practising sentences, not words. */
+body.sentmode .meter i{background:var(--c3)}
+body.sentmode .card{border:2px solid var(--c3)}
+body.sentmode #pMode{border-color:var(--c3);background:color-mix(in srgb,var(--c3) 14%,var(--card))}
+body.sentmode #progSub{color:var(--ink);font-weight:600}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 .stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
 .stats b{display:block;font-family:Rubik,sans-serif;font-size:24px}
@@ -182,8 +187,8 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.17.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
-<div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.18.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
 <div class="pills" role="group" aria-label="Practice settings"><button type="button" id="pMode" aria-haspopup="menu" aria-expanded="false" aria-controls="pop"><span id="pModeT"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pDeck" aria-haspopup="menu" aria-expanded="false" aria-controls="pop"><span id="pDeckT"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop hide" id="pop" role="menu"></div></div>
@@ -209,7 +214,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 </div>
 <div class="acts hide" id="selfq" role="group" aria-labelledby="note"><button id="sqOpt" type="button">No, from options</button><button id="sqKnew" class="pri" type="button">Yes, I knew it</button></div>
 <div class="acts hide" id="after"><button id="nextb" class="pri" type="button">Next</button></div>
-<div class="stats" id="statsbox"><div><b id="sNew">0</b><span>new</span></div><div><b id="sLearn">0</b><span>learning</span></div><div><b id="sDone">0</b><span>learned</span></div></div>
+<div class="stats" id="statsbox"><div><b id="sNew">0</b><span id="sNewL">new</span></div><div><b id="sLearn">0</b><span id="sLearnL">learning</span></div><div><b id="sDone">0</b><span id="sDoneL">learned</span></div></div>
 <button id="nudge" class="nudge hide" type="button" aria-haspopup="dialog" aria-controls="menu"></button>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
@@ -233,6 +238,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <p class="hint" id="kLine" style="text-align:center"></p>
 <div class="pcard"><div class="chead"><h3>Words learned</h3><span class="sample hide" id="sampleA">Sample</span></div><div class="chart" id="chLearned"></div><p class="hint" id="noteA"></p></div>
 <div class="pcard"><div class="chead"><h3>Answers, last 14 days</h3><span class="sample hide" id="sampleB">Sample</span></div><div class="legend" id="legB"></div><div class="chart" id="chAnswers"></div><p class="hint" id="noteB"></p></div>
+<div class="pcard" id="sentCard"><div class="chead"><h3>Sentences</h3><span class="hint" id="sentTot" style="margin:0"></span></div><div class="legend"><span><i style="background:var(--c3)"></i>learned</span><span><i style="background:var(--c3s)"></i>learning</span></div><div id="sentBox"></div><p class="hint" id="sentNote"></p></div>
 <div class="pcard"><div class="chead"><h3>By deck</h3></div><div class="legend"><span><i style="background:var(--c1)"></i>learned</span><span><i style="background:var(--c1s)"></i>learning</span></div><div id="decksBox"></div></div>
 </div>
 <div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden>
@@ -258,17 +264,20 @@ const W=RAW.map((s,i)=>{const p=s.split('|');return{i,k:i,es:p[0],en:p[1]}});
 const LEVELS=[['all','All levels'],['easy','Easy'],['medium','Medium'],['hard','Hard']];
 const lvl=x=>['easy','medium','hard'].includes(x.level)?x.level:'easy';
 const sentPool=()=>getSL().filter(x=>slevel==='all'||lvl(x)===slevel);
+/* Each sentence gets a fixed ID (S1, S2, …) when it arrives, like the word numbers. */
 const getSL=()=>{const m=new Map();for(const x of st.sent)if(x&&x.es&&!m.has(x.es))m.set(x.es,{...x,k:x.es,s:true});return [...m.values()]};
+const nextSid=()=>'S'+(1+Math.max(0,...st.sent.map(x=>+String(x.id||'').slice(1)||0)));
 const KEY='milpalabras-v1';
 /* Progress is kept separately for each direction (Spanish → English and English → Spanish): switching direction
    starts that direction from its own progress. Older progress (one shared set) becomes Spanish → English. */
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)?x:{};
-const fixDir=d=>{d=obj(d);return{box:obj(d.box),seen:obj(d.seen),sbox:obj(d.sbox),sseen:obj(d.sseen),stat:obj(d.stat),days:obj(d.days)}};
+const fixDir=d=>{d=obj(d);return{box:obj(d.box),seen:obj(d.seen),sbox:obj(d.sbox),sseen:obj(d.sseen),stat:obj(d.stat),sstat:obj(d.sstat),days:obj(d.days),sdays:obj(d.sdays)}};
+const withIds=a=>{let n=Math.max(0,...a.map(x=>+String(x&&x.id||'').slice(1)||0));return a.map(x=>x&&!x.id?{...x,id:'S'+(++n)}:x)};
 /* Log columns. One row per event, so the whole history can be loaded into a table or database later. */
 const LOGF=['time','session','event','dir','mode','deck','item','result','stepBefore','stepAfter','responseMs','sinceLastMs','audioPlays','extra'];
 const upRow=r=>Array.isArray(r)&&r.length===7?[r[0]*1e3,'',"answer",r[6],r[5],null,r[1],r[2],r[3],r[4],null,null,null,null]:r;
 const fix=s=>{s=obj(s);const dirs=s.dirs?obj(s.dirs):{es:s};
- return{dirs:{es:fixDir(dirs.es),en:fixDir(dirs.en)},sent:Array.isArray(s.sent)?s.sent:[],log:(Array.isArray(s.log)?s.log:[]).map(upRow).filter(Array.isArray)}};
+ return{dirs:{es:fixDir(dirs.es),en:fixDir(dirs.en)},sent:withIds(Array.isArray(s.sent)?s.sent.filter(x=>x&&x.es):[]),log:(Array.isArray(s.log)?s.log:[]).map(upRow).filter(Array.isArray)}};
 const P=()=>st.dirs[dir]||st.dirs.es;
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
@@ -307,7 +316,7 @@ function renderChips(){
  chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
  const lab=(a,k)=>(a.find(x=>String(x[0])===String(k))||[,''])[1];
  $('pModeT').textContent=lab(modes,mode);
- $('pDeckT').textContent=mode==='sent'?lab(LEVELS,slevel)+' sentences':deck?decks[deck].n:'All words'}
+ $('pDeckT').textContent=mode==='sent'?(slevel==='all'?'All levels':lab(LEVELS,slevel)):deck?decks[deck].n:'All words'}
 
 /* Spaced repetition pick: mostly due reviews, then new items in order, otherwise weak ones. */
 function pickGen(p,B,S){if(!p.length)return null;const now=Date.now();
@@ -335,7 +344,7 @@ function next(){clearTimeout(tmr);answered=false;spoken=false;cardT=Date.now();a
     so it only counts as learned if you can recall it, not just recognise it among four. */
  recall=mode==='quiz'&&!S&&b===2;
  show('acts',true);show('flip',mode==='cards'||S||recall);show('dk',true);
- $('rank').textContent=S?lvl(cur)[0].toUpperCase()+lvl(cur).slice(1)+' sentence':'#'+(cur.i+1);
+ $('rank').textContent=S?cur.id+' · '+lvl(cur)[0].toUpperCase()+lvl(cur).slice(1):'#'+(cur.i+1);
  /* Learning shows how many of the 3 steps to "learned" are done. */
  const stt=b>=3?'learned':Se[cur.k]?'learning':'new',bl=$('boxl');bl.className='box '+stt;
  if(stt==='learning'){bl.innerHTML='Learning <span class="pips" aria-hidden="true">'+[1,2,3].map(n=>'<b'+(b>=n?' class="on"':'')+'></b>').join('')+'</span>';bl.setAttribute('aria-label','Learning, '+b+' of 3 steps')}
@@ -364,9 +373,10 @@ const SESSION=Date.now().toString(36);let cardT=0,audioN=0,revealMs=null,lastSet
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
 function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
 function rec(g,kind,extra){const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P().seen;let b=B[cur.k]||0;const b0=b;const since=Se[cur.k]?Date.now()-Se[cur.k]:null;
- if(!cur.s&&kind){const c=P().stat[cur.k]||(P().stat[cur.k]={});c[kind]=(c[kind]||0)+1}
+ /* Answer counts per word (stat, by number) and per sentence (sstat, by ID). */
+ if(kind){const T=cur.s?P().sstat:P().stat,key=cur.s?cur.id:cur.k;const c=T[key]||(T[key]={});c[kind]=(c[kind]||0)+1}
  b=g===0?0:g===1?Math.max(1,b):Math.min(5,b+1);B[cur.k]=b;Se[cur.k]=Date.now();
- logEv('answer',{item:cur.s?cur.es:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(extra||{})}});
+ logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(extra||{})}});
  stats();save()}
 function grade(g){rec(g,g===0?'w':'k');next()}
 function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';show('say',true);if(auto)autoSay()}
@@ -375,7 +385,7 @@ function reveal(){if(!cur||answered)return;revealMs=Date.now()-cardT;showAnswer(
 function dontKnow(){if(!cur||answered)return;answered=true;rec(0,'d');
  if(mode==='quiz'&&!cur.s&&!recall){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
  showAnswer();finish(WRONG_MS)}
-$('flip').onclick=reveal;$('dk').onclick=dontKnow;$('nextb').onclick=()=>{logEv('next_early',{item:cur&&(cur.s?cur.es:cur.i)});next()};
+$('flip').onclick=reveal;$('dk').onclick=dontKnow;$('nextb').onclick=()=>{logEv('next_early',{item:cur&&(cur.s?cur.id:cur.i)});next()};
 $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=+b.dataset.i===cur.i;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
@@ -391,7 +401,7 @@ $('typef').onsubmit=e=>{e.preventDefault();if(answered){next();return}
  answered=true;const ok=v===norm(cur.es);rec(ok?2:0,ok?'k':'w',ok?{}:{typed:$('tin').value.trim().slice(0,60)});
  showAnswer((ok?'<span style="color:var(--ok)">Correct: </span>':'<span style="color:var(--bad)">Answer: </span>')+esc(cur.es)+' = '+esc(cur.en));
  finish(ok?RIGHT_MS:WRONG_MS)};
-function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.es:cur.i});save()}try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
+function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i});save()}try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
 function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
 function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI();logSettings()}
@@ -408,11 +418,19 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').op
  if(!$('selfq').classList.contains('hide')){if(e.key==='o'||e.key==='O'||e.key==='2')selfRate(false);else if(e.key==='k'||e.key==='K'||e.key==='1')selfRate(true);return}
  if(mode==='quiz'&&!recall&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
 
+/* Sentence progress: same steps as words, keyed by the Spanish text. */
+const sStatus=x=>!P().sseen[x.es]?'new':(P().sbox[x.es]||0)>=3?'learned':'learning';
+function sentCounts(list){let n=0,l=0,d=0;for(const x of list){const c=sStatus(x);if(c==='new')n++;else if(c==='learned')d++;else l++}return{n,l,d}}
 function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
- const tot=W.length-s;
- $('sNew').textContent=n;$('sLearn').textContent=l;$('sDone').textContent=d;
- $('prog').textContent=d+' / '+tot+' learned';$('bar').style.width=(tot?d/tot*100:0)+'%';
- P().days[dayKey(Date.now())]=[d,l];
+ const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
+ /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
+ document.body.classList.toggle('sentmode',S);
+ const v=S?sc:{n,l,d},T=S?SL.length:tot;
+ $('sNew').textContent=v.n;$('sLearn').textContent=v.l;$('sDone').textContent=v.d;
+ for(const [id,w] of [['sNewL','new'],['sLearnL','learning'],['sDoneL','learned']])$(id).textContent=S?w+(w==='new'?' sentences':''):w;
+ $('progSub').textContent=S?'Sentence practice · '+SL.length+' sentence'+(SL.length===1?'':'s'):'About 1,000 of the most common Spanish words';
+ $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned');$('bar').style.width=(T?v.d/T*100:0)+'%';
+ P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
 
 /* Search: ranks exact matches first, then whole-word matches, then partial ones. Accents are ignored. */
@@ -488,8 +506,8 @@ function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch
  if(!arr){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
  const have=new Set(getSL().map(x=>x.es));let n=0;
  for(const x of arr){if(!x||typeof x.es!=='string'||typeof x.en!=='string'||!x.es.trim()||have.has(x.es))continue;
-  st.sent.push({es:x.es.trim(),en:x.en.trim(),words:Array.isArray(x.words)?x.words:[],level:lvl(x)});have.add(x.es);n++}
- save();bkShow();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
+  st.sent.push({id:nextSid(),es:x.es.trim(),en:x.en.trim(),words:Array.isArray(x.words)?x.words:[],level:lvl(x)});have.add(x.es);n++}
+ save();bkShow();if(n)stats();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
 $('snLoad').onclick=()=>$('snFile').click();
 /* New sentences: sentences/index.json (next to the app) lists the sentence files. Files not loaded
    yet are added on opening and when the phone comes back online, without leaving the current card. */
@@ -571,6 +589,11 @@ function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);
  const today=ans.filter(r=>dayKey(r[0])===dayKey(Date.now())).length;
  $('progDir').textContent=dir==='es'?'Spanish → English':'English → Spanish';$('kLine').textContent=(streak?streak+'-day streak · ':'')+today+' answer'+(today===1?'':'s')+' today';
  chartLearned();chartAnswers();
+ {const SL=getSL(),A=st.log.filter(r=>r[2]==='answer'&&r[3]===dir&&typeof r[6]==='string');let k=0,o=0,w=0,dd=0;for(const r of A){if(r[7]==='k')k++;else if(r[7]==='w')w++;else if(r[7]==='d')dd++;else o++}
+  const sc=sentCounts(SL);$('sentTot').textContent=sc.d+' / '+SL.length+' learned';
+  $('sentBox').innerHTML=['easy','medium','hard'].map(L=>{const xs=SL.filter(x=>lvl(x)===L),c=sentCounts(xs),N=xs.length||1;
+   return `<div class="drow"><b>${L[0].toUpperCase()+L.slice(1)}</b><div class="trk" role="img" aria-label="${L}: ${c.d} learned, ${c.l} learning of ${xs.length}">${c.d?`<i style="width:${c.d/N*100}%;background:var(--c3)"></i>`:''}${c.l?`<i style="width:${c.l/N*100}%;background:var(--c3s)"></i>`:''}</div><span>${c.d} · ${c.l} / ${xs.length}</span></div>`}).join('');
+  $('sentNote').textContent=A.length?A.length+' sentence answers: '+k+' knew, '+w+' wrong, '+dd+' didn’t know.':'No sentence answers yet.'}
  $('decksBox').innerHTML=decks.slice(1).map(dk=>{let a=0,b=0;for(let i=dk.a;i<dk.b;i++){const c=status(i);if(c==='learned')a++;else if(c==='learning')b++}const N=dk.b-dk.a;
   return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
 function selectTab(name,focus){curTab=name;for(const t of tabEls){const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()}
