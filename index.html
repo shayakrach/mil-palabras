@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.27.1</title>
+<title>Mil palabras v1.27.2</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -203,7 +203,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.27.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.27.2</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -241,10 +241,10 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
 <section><h3 id="hGoal">Daily goal</h3><div class="chips" id="goals" role="group" aria-labelledby="hGoal"></div><p class="hint">Answers per day. The line under the progress bar shows today's count, and your streak counts the days you reached the goal. Off = any answer keeps the streak.</p></section>
 <section><h3 id="hLapse">Forgive misses</h3><div class="chips" id="lapses" role="group" aria-labelledby="hLapse"></div><p class="hint">A word you already know goes back to Learning only after this many misses (it comes back at step 2). Before that it stays learned and returns in about an hour. 1 = right after the first miss.</p></section>
-<section><h3 id="hPick">How cards are chosen</h3><p class="hint">Each card is drawn at random. These weights set how likely each kind is; a kind with nothing available is skipped. Words only.</p>
-<div class="wrow"><label for="wDue">Due reviews</label><output id="wDueV" for="wDue"></output><input id="wDue" type="range" min="0" max="100" step="5"></div>
-<div class="wrow"><label for="wNew">New words</label><output id="wNewV" for="wNew"></output><input id="wNew" type="range" min="0" max="100" step="5"></div>
-<div class="wrow"><label for="wLearn">Learning words</label><output id="wLearnV" for="wLearn"></output><input id="wLearn" type="range" min="0" max="100" step="5"></div>
+<section><h3 id="hPick">How cards are chosen</h3><p class="hint">Each card is drawn at random. These three shares always add up to 100%: move one and the others adjust. A kind with nothing available is skipped. Words only.</p>
+<div class="wrow"><label for="wDue">Due reviews</label><output id="wDueV" for="wDue"></output><input id="wDue" type="range" min="0" max="100" step="1"></div>
+<div class="wrow"><label for="wNew">New words</label><output id="wNewV" for="wNew"></output><input id="wNew" type="range" min="0" max="100" step="1"></div>
+<div class="wrow"><label for="wLearn">Learning words</label><output id="wLearnV" for="wLearn"></output><input id="wLearn" type="range" min="0" max="100" step="1"></div>
 <button id="wReset" type="button" style="margin-top:8px">Reset weights</button>
 <h3 id="hBrake" style="font-size:14px;margin-top:16px">Soft brake on new words</h3><div class="chips" id="brakes" role="group" aria-labelledby="hBrake"></div><p class="hint">Off by default. When on, new words become rarer as unfinished words (step 0–1) pile up, down to 10% of their weight at the number you pick.</p>
 <h3 id="hCap" style="font-size:14px;margin-top:16px">Daily cap on new words</h3><div class="chips" id="caps" role="group" aria-labelledby="hCap"></div><p class="hint">Off by default. When on, no new word is started after this many today (reviews continue).</p>
@@ -307,7 +307,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0,goalN=20,revQ=null;
 let mode='words',lapseX=2,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=3000;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20}catch(e){}
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
@@ -329,10 +329,16 @@ const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').re
 
 function chips(el,items,val,set,after){el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const had=b===document.activeElement;set(k);after();const n=el.querySelector(`[data-k="${k}"]`);if(n&&had)n.focus()}}
 const wIds=[['wDue','due'],['wNew','new'],['wLearn','learn']];
-function syncW(){for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]}}
+/* The three weights always add up to 100: moving one rescales the other two in proportion. */
+function normW(){const ks=['due','new','learn'],t=ks.reduce((a,k)=>a+pickW[k],0);if(t===100)return;
+ if(!t){pickW={...DEF_W};return}let sum=0;for(const k of ks){pickW[k]=Math.round(pickW[k]/t*100);sum+=pickW[k]}
+ const big=ks.reduce((a,k)=>pickW[k]>pickW[a]?k:a,'due');pickW[big]+=100-sum}
+function setW(k,v){const o=['due','new','learn'].filter(x=>x!==k);v=Math.max(0,Math.min(100,Math.round(v)));const rest=100-v,t=pickW[o[0]]+pickW[o[1]];
+ let a=t?Math.round(pickW[o[0]]/t*rest):Math.round(rest/2);pickW[k]=v;pickW[o[0]]=a;pickW[o[1]]=rest-a}
+function syncW(){for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]+'%'}}
 function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,2].map(i=>c.lists[i].length&&c.w[i]>0?c.w[i]:0),T=t[0]+t[1]+t[2],pc=i=>T?Math.round(t[i]/T*100):0;
  $('pickInfo').textContent='Right now in Words: '+c.lists[0].length+' due, '+c.lists[1].length+' new, '+c.lists[2].length+' learning. Next card: due '+pc(0)+'%, new '+pc(1)+'%, learning '+pc(2)+'%. New words started today: '+newToday()+(capN?' of '+capN:'')+'.'}
-for(const [id,k] of wIds){$(id).oninput=()=>{pickW[k]=+$(id).value;$(id+'V').textContent=pickW[k];renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
+for(const [id,k] of wIds){$(id).oninput=()=>{setW(k,+$(id).value);syncW();renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
 $('wReset').onclick=()=>{pickW={...DEF_W};syncW();renderPickInfo();logSettings();saveUI()};
 function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
