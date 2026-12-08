@@ -1,0 +1,94 @@
+#!/usr/bin/env node
+// Checks the rules in CLAUDE.md that used to be checked only by memory.
+// Run: node tools/check.js               (the files as they are)
+//      node tools/check.js --base main   (also: app files changed since main => version must change)
+// Exits with 1 and lists every problem if anything is wrong. Needs only Node, no packages.
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const { execFileSync } = require('child_process');
+
+const root = path.join(__dirname, '..');
+const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+const problems = [];
+const fail = msg => problems.push(msg);
+const APP_FILES = ['index.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
+
+// Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
+function versions(html, sw) {
+  const m = (re, s) => (s.match(re) || [])[1] || null;
+  return {
+    title: m(/<title>Mil palabras (v\d+\.\d+\.\d+)<\/title>/, html),
+    badge: m(/<span class="ver">(v\d+\.\d+\.\d+)<\/span>/, html),
+    sw: m(/const VERSION = 'mp-(v\d+\.\d+\.\d+)';/, sw),
+  };
+}
+
+const html = read('index.html');
+const sw = read('sw.js');
+
+// 1. Word list: exactly 1,000 "spanish|english" entries, no duplicate Spanish words.
+const rawLine = html.match(/const RAW=(\[.*?\]);/);
+if (!rawLine) fail('index.html: could not find the RAW word list (const RAW=[...];).');
+else {
+  let raw;
+  try { raw = JSON.parse(rawLine[1]); } catch (e) { fail('index.html: RAW is not a plain list of strings: ' + e.message); }
+  if (raw) {
+    if (raw.length !== 1000) fail(`index.html: RAW has ${raw.length} words, it must have exactly 1,000.`);
+    const seen = new Map();
+    raw.forEach((entry, i) => {
+      const parts = typeof entry === 'string' ? entry.split('|') : [];
+      if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) { fail(`index.html: RAW entry ${i + 1} is not "spanish|english": ${JSON.stringify(entry)}`); return; }
+      const es = parts[0].trim().toLowerCase();
+      if (seen.has(es)) fail(`index.html: "${parts[0]}" appears twice in RAW (entries ${seen.get(es) + 1} and ${i + 1}).`);
+      else seen.set(es, i);
+    });
+  }
+}
+
+// 2. The three version numbers agree.
+const v = versions(html, sw);
+if (!v.title) fail('index.html: <title> must be "Mil palabras vX.Y.Z".');
+if (!v.badge) fail('index.html: header badge must be <span class="ver">vX.Y.Z</span>.');
+if (!v.sw) fail("sw.js: must contain const VERSION = 'mp-vX.Y.Z';");
+if (v.title && v.badge && v.sw && !(v.title === v.badge && v.badge === v.sw))
+  fail(`Versions disagree: <title> ${v.title}, badge ${v.badge}, sw.js ${v.sw}. Bump all three together.`);
+
+// 3. The JavaScript parses (inline scripts in index.html, and sw.js), and manifest.json is valid JSON.
+const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)];
+if (!scripts.length) fail('index.html: no inline <script> found.');
+scripts.forEach((s, i) => {
+  const line = html.slice(0, s.index).split('\n').length;
+  try { new vm.Script(s[1], { filename: `index.html (script ${i + 1}, from line ${line})` }); }
+  catch (e) { fail(`index.html: script ${i + 1} (from line ${line}) does not parse: ${e.message}`); }
+});
+try { new vm.Script(sw, { filename: 'sw.js' }); } catch (e) { fail('sw.js does not parse: ' + e.message); }
+try { JSON.parse(read('manifest.json')); } catch (e) { fail('manifest.json is not valid JSON: ' + e.message); }
+
+// 4. With --base <ref>: if app files changed since that ref, the version must have changed too.
+const bi = process.argv.indexOf('--base');
+if (bi !== -1) {
+  const base = process.argv[bi + 1];
+  if (!base) fail('--base needs a git ref, e.g. --base origin/main');
+  else {
+    const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+    try {
+      const mergeBase = git('merge-base', base, 'HEAD').trim();
+      const changed = git('diff', '--name-only', mergeBase, 'HEAD').split('\n').filter(f => APP_FILES.includes(f));
+      if (changed.length) {
+        const old = versions(git('show', `${mergeBase}:index.html`), git('show', `${mergeBase}:sw.js`));
+        if (old.sw && v.sw && old.sw === v.sw)
+          fail(`App files changed (${changed.join(', ')}) but the version is still ${v.sw}. Bump it in <title>, the badge and sw.js (MINOR for a feature, PATCH for a fix).`);
+        else console.log(`App files changed (${changed.join(', ')}); version ${old.sw} -> ${v.sw}.`);
+      } else console.log('No app files changed, so no version bump needed.');
+    } catch (e) { fail(`Could not compare with ${base}: ${e.message.split('\n')[0]}`); }
+  }
+}
+
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):`);
+  problems.forEach(p => console.error('  ✗ ' + p));
+  process.exit(1);
+}
+console.log(`All checks passed (1,000 words, no duplicates, version ${v.sw} in all three places, scripts parse).`);
