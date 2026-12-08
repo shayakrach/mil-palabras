@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.28.0</title>
+<title>Mil palabras v1.29.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -16,10 +16,11 @@
    COLOUR and TYPE: cream / peach / deep brown (dark: espresso); Oswald wordmark, Rubik words, Inter text
    LAYOUT: logo + progress, card, answer buttons, stats, with a round menu button at the top right */
 :root{color-scheme:light dark;--bg:light-dark(#fbf3ee,#1a1411);--ink:light-dark(#2a1a14,#f6ece6);--card:light-dark(#fffbf8,#241d19);--line:light-dark(#efdcd2,#3a2f29);--muted:light-dark(#7a6158,#b8a59b);--pri:#f4a27a;--pri-ink:#2a1a14;--rust:light-dark(#b0502a,#f4a27a);--tint:light-dark(#fbe3d6,#3a2a22);--acc:#f2b705;--ok:light-dark(#1d7a4a,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--shadow:light-dark(rgba(120,60,30,.10),rgba(0,0,0,.35));
- --pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%23f2e0d6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='18' y='22' width='40' height='28' rx='5' transform='rotate(-10 38 36)'/%3E%3Cpath d='M118 20h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-26l-10 8v-8h-4a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='96' cy='42' r='2.5'/%3E%3Cpath d='M30 112c8-4 16-4 24 0v34c-8-4-16-4-24 0zM54 112c8-4 16-4 24 0v34c-8-4-16-4-24 0z'/%3E%3Ccircle cx='132' cy='126' r='16'/%3E%3Cpath d='M126 126h12M132 120v12'/%3E%3Ccircle cx='96' cy='160' r='2.5'/%3E%3Cpath d='M160 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root{--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='none' stroke='%232c231e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='18' y='22' width='40' height='28' rx='5' transform='rotate(-10 38 36)'/%3E%3Cpath d='M118 20h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6h-26l-10 8v-8h-4a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6z'/%3E%3Ccircle cx='96' cy='42' r='2.5'/%3E%3Cpath d='M30 112c8-4 16-4 24 0v34c-8-4-16-4-24 0zM54 112c8-4 16-4 24 0v34c-8-4-16-4-24 0z'/%3E%3Ccircle cx='132' cy='126' r='16'/%3E%3Cpath d='M126 126h12M132 120v12'/%3E%3Ccircle cx='96' cy='160' r='2.5'/%3E%3Cpath d='M160 92l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3C/svg%3E")}}
+ --art-sun1:light-dark(#f9dccb,#2b1f19);--art-sun2:light-dark(#f8c9ac,#3a2920);--art-hill1:light-dark(#f6dccd,#241a15);--art-hill2:light-dark(#f0c3a9,#2f2019)}
+.art{position:fixed;pointer-events:none;z-index:-1}.art-sun{top:-48px;right:-48px;width:210px;height:210px}.art-hills{left:0;right:0;bottom:0;width:100%;height:120px}
+dialog#menu .art{z-index:-1}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg) var(--pat);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h2,.big{font-family:Rubik,system-ui,sans-serif}
 header{padding:16px max(5vw,16px) 8px}
 header .row{max-width:760px;margin:auto}
@@ -154,7 +155,7 @@ body.revmode #progSub{color:var(--ink);font-weight:600}
 .pills button[aria-expanded=true]{border-color:var(--rust);background:var(--tint)}
 @keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
 /* Menu: full screen on phones (dvh, so Chrome's address bar never hides the bottom), a centred panel on wider screens. */
-dialog#menu{border:0;padding:0;background:var(--bg) var(--pat);color:var(--ink);width:100%;max-width:100%;height:100%;max-height:100%;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
+dialog#menu{border:0;padding:0;isolation:isolate;background:var(--bg);color:var(--ink);width:100%;max-width:100%;height:100%;max-height:100%;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
 dialog#menu::backdrop{background:rgba(42,26,20,.5)}
 @media(min-width:640px){dialog#menu{max-width:600px;margin:auto;border-radius:24px;height:auto;max-height:85vh;max-height:85dvh}}
 .mtop{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -203,8 +204,10 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.28.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+</style><script>try{var t=JSON.parse(localStorage.getItem('milpalabras-v1-ui')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="artSun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--art-sun1)"/><circle cx="100" cy="100" r="54" fill="var(--art-sun2)"/></symbol><symbol id="artHills" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 22C40 -6 80 0 120 20S180 34 200 14V60H0Z" fill="var(--art-hill1)"/><path d="M0 44C50 22 100 30 150 48S190 55 200 42V60H0Z" fill="var(--art-hill2)"/></symbol></defs></svg>
+<svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.29.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -233,13 +236,14 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <div class="acts hide" id="after"><button id="nextb" class="pri" type="button">Next</button></div>
 <button id="nudge" class="nudge hide" type="button" aria-haspopup="dialog" aria-controls="menu"></button>
 </main>
-<dialog id="menu" aria-labelledby="menuTitle">
+<dialog id="menu" aria-labelledby="menuTitle"><svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
 <div class="mtop"><div class="mhead"><button id="menuBack" class="iconbtn hide" type="button" aria-label="Back to menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3L5 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="menuTitle" tabindex="-1">Menu</h2><button id="menuClose" class="iconbtn" type="button" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 </div></div>
 <div class="panel" id="p-home"><ul class="mlist" aria-label="Menu sections"><li><button type="button" class="mrow" data-sec="practice"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M4 12h16M4 18h7"/><circle cx="17" cy="6" r="2"/><circle cx="14" cy="18" r="2"/></svg></span><span class="mtx"><b>Settings</b><small>Direction, which words, sentence level</small></span><span class="chev" aria-hidden="true"></span></button></li><li><button type="button" class="mrow" data-sec="words"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span class="mtx"><b>Words</b><small>Search all 1,000 words and see how each is going</small></span><span class="chev" aria-hidden="true"></span></button></li><li><button type="button" class="mrow" data-sec="progress"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mtx"><b>Progress</b><small>Charts of what you have learned</small></span><span class="chev" aria-hidden="true"></span></button></li><li><button type="button" class="mrow" data-sec="backup"><span class="mic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 15v4h14v-4"/></svg></span><span class="mtx"><b>Backup</b><small><span id="rowBk">Save your progress to Drive</span></small></span><span class="chev" aria-hidden="true"></span></button></li></ul></div>
 <div class="panel" id="p-practice" hidden>
 <section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div><p class="hint">Each direction keeps its own progress. Switching starts the other direction from its own start.</p></section>
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
+<section><h3 id="hTheme">Appearance</h3><div class="chips" id="themes" role="group" aria-labelledby="hTheme"></div><p class="hint">Auto follows your phone. Light or Dark stays as you choose.</p></section>
 <section><h3 id="hGoal">Daily goal</h3><div class="chips" id="goals" role="group" aria-labelledby="hGoal"></div><p class="hint">Answers per day. The line under the progress bar shows today's count, and your streak counts the days you reached the goal. Off = any answer keeps the streak.</p></section>
 <section><h3 id="hLapse">Forgive misses</h3><div class="chips" id="lapses" role="group" aria-labelledby="hLapse"></div><p class="hint">A word you already know goes back to Learning only after this many misses (it comes back at step 2). Before that it stays learned and returns in about an hour. 1 = right after the first miss.</p></section>
 <section><h3 id="hPick">How cards are chosen</h3><p class="hint">Each card is drawn at random. These three shares always add up to 100%: move one and the others adjust. A kind with nothing available is skipped. Words only.</p>
@@ -305,11 +309,12 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0,goalN=20,revQ=null;
+const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0,goalN=20,revQ=null,theme='auto';
 let mode='words',lapseX=2,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=3000;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20;theme=['light','dark'].includes(p.theme)?p.theme:'auto'}catch(e){}
+applyTheme();
+const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -336,6 +341,7 @@ function normW(){const ks=['due','new','learn'],t=ks.reduce((a,k)=>a+pickW[k],0)
  const big=ks.reduce((a,k)=>pickW[k]>pickW[a]?k:a,'due');pickW[big]+=100-sum}
 function setW(k,v){const o=['due','new','learn'].filter(x=>x!==k);v=Math.max(0,Math.min(100,Math.round(v)));const rest=100-v,t=pickW[o[0]]+pickW[o[1]];
  let a=t?Math.round(pickW[o[0]]/t*rest):Math.round(rest/2);pickW[k]=v;pickW[o[0]]=a;pickW[o[1]]=rest-a}
+function applyTheme(){document.documentElement.style.colorScheme=theme==='auto'?'':theme;const mt=[...document.querySelectorAll('meta[name=theme-color]')];mt.forEach(m=>m.removeAttribute('media'));if(mt[0])mt[0].content=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'#1a1411':'#fbf3ee';for(const m of mt.slice(1))m.remove()}
 function syncW(){for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]+'%'}}
 function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,2].map(i=>c.lists[i].length&&c.w[i]>0?c.w[i]:0),T=t[0]+t[1]+t[2],pc=i=>T?Math.round(t[i]/T*100):0;
  $('pickInfo').textContent='Right now in Words: '+c.lists[0].length+' due, '+c.lists[1].length+' new, '+c.lists[2].length+' learning. Next card: due '+pc(0)+'%, new '+pc(1)+'%, learning '+pc(2)+'%. New words started today: '+newToday()+(capN?' of '+capN:'')+'.'}
@@ -345,6 +351,7 @@ function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
  chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
+ chips($('themes'),[['auto','Auto'],['light','Light'],['dark','Dark']],theme,k=>theme=k,()=>{applyTheme();logSettings();saveUI();renderChips()});
  chips($('goals'),[[0,'Off'],[10,'10'],[20,'20'],[50,'50'],[100,'100']],goalN,k=>goalN=+k,()=>{logSettings();saveUI();renderChips();goalLine()});
  chips($('lapses'),[1,2,3,4,5].map(n=>[n,String(n)]),lapseX,k=>lapseX=+k,()=>{logSettings();saveUI();renderChips()});
  chips($('brakes'),[[0,'Off'],[10,'10'],[20,'20'],[30,'30']],brakeN,k=>brakeN=+k,()=>{logSettings();saveUI();renderChips()});
@@ -437,7 +444,7 @@ function next(){clearTimeout(tmr);hinted=false;show('hintbox',false);$('hint').s
    changes, app opened / hidden / shown, backup and reset (restore rows only in older logs). */
 const SESSION=Date.now().toString(36);let cardT=0,audioN=0,revealMs=null,lastSet='';
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
-function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
+function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
 function rec(g,kind,extra){const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P().seen;let b=B[cur.k]||0;const b0=b;const since=Se[cur.k]?Date.now()-Se[cur.k]:null;
  /* Answer counts per word (stat, by number) and per sentence (sstat, by ID). */
  if(kind){const T=cur.s?P().sstat:P().stat,key=cur.s?cur.id:cur.k;const c=T[key]||(T[key]={});c[kind]=(c[kind]||0)+1}
@@ -699,7 +706,7 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme});save();
 renderChips();stats();next();bkShow();
 }
 </script>

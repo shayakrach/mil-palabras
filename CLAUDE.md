@@ -11,10 +11,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.28.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.28.0`
-2. `index.html` header badge – `<span class="ver">v1.28.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.28.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.29.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.29.0`
+2. `index.html` header badge – `<span class="ver">v1.29.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.29.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -36,7 +36,7 @@ Follow musiclingo:
 - Body: what changed, why, and how it was checked (e.g. in the browser), then the `Co-Authored-By` line.
 
 ## How the app works
-- Look (v1.5.0, inspired by the Bartender Club app Shay showed): cream page (espresso in dark mode) with a faint pattern of line icons, soft white cards with big rounded corners, peach primary buttons with dark text, outlined rust secondary buttons, Oswald uppercase wordmark next to the round app icon. Dark mode follows the phone setting.
+- Look (v1.5.0, inspired by the Bartender Club app Shay showed): cream page (espresso in dark mode) with, since v1.29.0 (Shay found the old line-icon pattern "too generic" and picked option B of three), flat Mediterranean shapes instead: a big peach sun at the top right and two terracotta hills at the bottom, fixed to the screen (inline `<symbol>`s `artSun` / `artHills`, colours `--art-*` with `light-dark()`, also behind the menu). **Appearance** in Settings (Auto / Light / Dark, UI state `theme`, applied via `color-scheme` on `<html>` by `applyTheme()` and a tiny head script that avoids a flash; the `theme-color` meta follows). Old: faint pattern of line icons, soft white cards with big rounded corners, peach primary buttons with dark text, outlined rust secondary buttons, Oswald uppercase wordmark next to the round app icon. Dark mode follows the phone setting.
 - Layout: the page is only the practice screen – logo + progress, the card, answer buttons and, above the card, one **Words / Sentences** switch (v1.20.0; before that two pills with pop-up lists – the mode and words pills are gone, the deck and the sentence level are only in the menu's Settings) – plus a round menu button (≡) at the top right of the header (v1.10.0; Shay found the old floating bottom bar not nice), which opens the menu. The menu (v1.19.0, replaced the tab bar Shay disliked – "it should be a menu") is a modal `<dialog>`, full screen on phones (`100dvh`, so Chrome's address bar never cuts off the bottom – Shay saw it cut), a centred 600px panel from 640px wide. It opens on a home list of four rows (icon, name, one line of what's inside; the Backup row shows the last-backup status): **Settings** (direction, which words, sentence level; called Practice until v1.20.0 – Shay found Practice opening only settings weird), **Words** (search + list, only rendered while open), **Progress**, **Backup**. A row opens its section with a Back button and the section name in the header; Back returns to the list with focus on that row. The backup reminder opens the Backup section directly. Esc, the close button or a tap outside closes it and focus returns to the button that opened it; practice shortcuts are off while it is open.
 - Modes (v1.20.0, Shay: "just adaptive"): only **Words** and **Sentences**; no Flashcards / Multiple choice choice. Words picks the card type by the word's step: new or step 1 → multiple choice (four options, then the "Did you know it before you saw the options?" question); step 2 (last before learned) and reviews of learned words → recall flashcard (Show answer, then "How did you do?" with Missed it / Barely / Knew it – renamed in v1.20.1 from Again / Hard / Knew it, which Shay found unclear; the logged results are unchanged: Missed it = wrong, the other two = knew). Word answers log `extra.fmt` = `options`|`recall`. A saved `cards`/`quiz` mode loads as Words; old log rows keep their old `mode` value. Directions: Spanish→English and English→Spanish. Decks of 100.
 - Spaced repetition in 6 boxes (gaps 0, 1 min, 5 min, 1 h, 1 day, 30 days). "Learned" = box ≥ 3.
