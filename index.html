@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.9.0</title>
+<title>Mil palabras v1.10.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -126,6 +126,18 @@ dialog#menu::backdrop{background:rgba(42,26,20,.5)}
 .panel section,.panel>.block,.panel>.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
 h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 .block{margin-top:12px}
+/* Backup tab: one status card on top, everything else folded under "More options". */
+.sync{display:flex;align-items:flex-start;gap:12px}.sync h3{margin:0}.sync .hint{margin-top:2px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;margin-top:4px;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.off{background:var(--acc)}
+.wide{width:100%;margin-top:14px;min-height:48px}
+.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.more[open] summary::after{transform:rotate(-135deg)}
+.more summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px;border-radius:8px}
+.more h3{margin-top:18px}
+@media(prefers-reduced-motion:reduce){.more summary::after{transition:none}}
 .badbtn{color:var(--bad)!important;border-color:var(--bad)!important}
 @media(prefers-reduced-motion:no-preference){
  dialog#menu[open]{animation:sheetIn .22s ease-out}
@@ -141,7 +153,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.9.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.10.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -172,7 +184,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <dialog id="menu" aria-labelledby="menuTitle">
 <div class="mtop"><div class="mhead"><h2 id="menuTitle">Menu</h2><button id="menuClose" class="iconbtn" type="button" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Menu sections">
-<button role="tab" type="button" id="tab-practice" aria-controls="p-practice" aria-selected="true">Practice</button><button role="tab" type="button" id="tab-words" aria-controls="p-words" aria-selected="false" tabindex="-1">Words</button><button role="tab" type="button" id="tab-sentences" aria-controls="p-sentences" aria-selected="false" tabindex="-1">Sentences</button><button role="tab" type="button" id="tab-backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Backup</button>
+<button role="tab" type="button" id="tab-practice" aria-controls="p-practice" aria-selected="true">Practice</button><button role="tab" type="button" id="tab-words" aria-controls="p-words" aria-selected="false" tabindex="-1">Words</button><button role="tab" type="button" id="tab-backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Backup</button>
 </div></div>
 <div class="panel" role="tabpanel" id="p-practice" aria-labelledby="tab-practice">
 <section><h3 id="hMode">Mode</h3><div class="chips" id="modes" role="group" aria-labelledby="hMode"></div></section>
@@ -184,24 +196,23 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <label for="search" class="lbl">Search</label><input id="search" class="field" type="search" placeholder="Spanish or English">
 <div class="chips" id="filters" role="group" aria-label="Show" style="margin-top:10px"></div><p class="hint" id="lcount" aria-live="polite"></p><table id="list"></table>
 </div></div>
-<div class="panel" role="tabpanel" id="p-sentences" aria-labelledby="tab-sentences" hidden><div class="pcard">
-<p class="hint" style="margin-top:0">New sentences arrive by themselves when Auto-backup to GitHub is on (Backup tab). You can also load a sentences file; your progress stays as it is.</p>
-<div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
-</div></div>
-<div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden><div class="pcard"><h3>Backup file</h3>
-<p class="hint" style="margin-top:0">Your progress is saved only in this browser. Keep a backup so you never lose it.</p>
-<div class="chips"><button id="bkCopy" type="button">Copy backup</button><button id="bkSave" type="button">Save backup file</button><button id="bkLoad" type="button">Restore from file</button></div>
-<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
-<label for="bkText" class="lbl">Or paste a backup</label>
-<textarea id="bkText" rows="3" class="field area" aria-describedby="bkMsg"></textarea>
-<button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button><p id="bkMsg" class="hint" role="status"></p></div>
-<div id="gh" class="block"><h3>Auto-backup to GitHub</h3>
-<p class="hint" style="margin-top:0" id="ghState"></p>
+<div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden>
+<div class="pcard"><div class="sync"><span class="dot" id="ghDot" aria-hidden="true"></span><div><h3 id="ghTitle"></h3><p class="hint" id="ghState"></p></div></div>
+<button id="ghNow" type="button" class="pri wide">Back up now</button><button id="ghSetup" type="button" class="pri wide">Turn on auto-backup</button>
+<div id="ghForm" hidden><p class="hint">Paste your repo and access token once. After that your progress is backed up by itself, and new sentences arrive by themselves.</p>
 <label for="ghRepo" class="lbl">Repo</label><input id="ghRepo" class="field" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="owner/repo" aria-describedby="ghRepoErr"><p class="err" id="ghRepoErr"></p>
 <label for="ghToken" class="lbl">Access token</label><input id="ghToken" class="field" type="password" autocomplete="off" placeholder="github_pat_…" aria-describedby="ghTokenErr"><p class="err" id="ghTokenErr"></p>
-<div class="chips" style="margin-top:8px"><button id="ghSave" type="button">Save and upload</button><button id="ghNow" type="button">Upload now</button><button id="ghOff" type="button">Turn off</button></div>
+<button id="ghSave" type="button" class="pri wide">Save and back up</button></div>
 <p id="ghMsg" class="hint" role="status"></p></div>
-<div class="block danger"><h3>Start over</h3><p class="hint" style="margin-top:0">Clears all progress on this phone. Save a backup first.</p><button id="reset" type="button" class="badbtn">Reset my progress</button><p id="rmsg" class="hint" role="status"></p></div>
+<details class="pcard more"><summary>More options</summary>
+<h3>Backup file</h3><div class="chips"><button id="bkSave" type="button">Save backup file</button><button id="bkLoad" type="button">Restore from file</button></div>
+<input type="file" id="bkFile" accept=".json,.txt,application/json,text/plain" class="hide">
+<label for="bkText" class="lbl">Or paste a backup</label><textarea id="bkText" rows="2" class="field area" aria-describedby="bkMsg"></textarea>
+<button id="bkPaste" type="button" style="margin-top:8px">Restore pasted backup</button><p id="bkMsg" class="hint" role="status"></p>
+<h3>Sentences file</h3><div class="chips"><button id="snLoad" type="button">Load sentences file</button></div><input type="file" id="snFile" accept=".json,.txt,application/json,text/plain" class="hide"><p id="snMsg" class="hint" role="status"></p>
+<h3 id="ghMoreH">Auto-backup</h3><div class="chips" id="ghMore"><button id="ghEdit" type="button">Change repo or token</button><button id="ghOff" type="button">Turn off</button></div>
+<h3>Start over</h3><p class="hint" style="margin-top:0">Clears all progress on this phone.</p><button id="reset" type="button" class="badbtn">Reset my progress</button><p id="rmsg" class="hint" role="status"></p>
+</details>
 </div>
 </dialog>
 <script>
@@ -385,11 +396,7 @@ const backupText=()=>JSON.stringify({app:'milpalabras',v:2,appVersion:appVersion
  learning:W.filter(w=>status(w.i)==='learning').map(w=>w.es),
  sentenceCount:getSL().length,st});
 const today=()=>new Date().toISOString().slice(0,10);
-$('bkCopy').onclick=async()=>{const t=backupText();
- try{await navigator.clipboard.writeText(t);bkMsg('Copied. Paste it somewhere safe (Notes, WhatsApp to yourself, Drive).');return}catch(e){}
- const ta=$('bkText');ta.value=t;ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}
- bkMsg(ok?'Copied. Paste it somewhere safe.':'Copy the text in the box above and keep it somewhere safe.')};
-$('bkSave').onclick=()=>{try{const b=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mil-palabras-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);bkMsg('Backup file saved to Downloads.')}catch(e){bkMsg('Could not save a file here. Use Copy backup instead.')}};
+$('bkSave').onclick=()=>{try{const b=new Blob([backupText()],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mil-palabras-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);bkMsg('Backup file saved to Downloads.')}catch(e){bkMsg('Could not save a file here. Try Restore pasted backup on the other device instead.')}};
 function restore(txt){let d;try{d=JSON.parse(String(txt).trim())}catch(e){bkMsg('That doesn’t look like a backup.');return}
  const s=d&&d.st?d.st:d;
  if(!s||typeof s.box!=='object'||typeof s.seen!=='object'||!s.box||!s.seen){bkMsg('That doesn’t look like a backup.');return}
@@ -405,7 +412,7 @@ function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch
  const have=new Set(getSL().map(x=>x.es));let n=0;
  for(const x of arr){if(!x||typeof x.es!=='string'||typeof x.en!=='string'||!x.es.trim()||have.has(x.es))continue;
   st.sent.push({es:x.es.trim(),en:x.en.trim(),words:Array.isArray(x.words)?x.words:[],level:lvl(x)});have.add(x.es);n++}
- save();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
+ save();ghShow();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
 $('snLoad').onclick=()=>$('snFile').click();
 $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSentences(await f.text())}catch(err){$('snMsg').textContent=' Could not read that file.'}e.target.value=''};
 $('bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{restore(await f.text())}catch(err){bkMsg('Could not read that file.')}e.target.value=''};
@@ -437,20 +444,22 @@ async function ghPut(content,message){
   /* The saved file version is out of date (or missing): ask GitHub for the current one and try once more. */
   let sha='';try{sha=(await ghReq(GH_FILE)).sha}catch(e2){if(e2.status!==404)throw e2}
   return ghReq(GH_FILE,{method:'PUT',body:body(sha)})}}
-function ghShow(){
- $('ghState').textContent=!ghOn()?'Off. Paste your repo and access token once; after that your progress is saved to GitHub by itself, and new sentences arrive by themselves.'
-  :gh.err?'On. Last try failed ('+gh.err+'); it will try again.'
-  :gh.last?'On. Last upload: '+new Date(gh.last).toLocaleString()+'.':'On. Nothing uploaded yet.';
- show('ghNow',ghOn());show('ghOff',ghOn());$('ghSave').textContent=ghOn()?'Save changes':'Save and upload'}
+function ghShow(){const on=ghOn(),n=getSL().length,sn=n+' sentence'+(n===1?'':'s');
+ const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'just now':m<60?m+' min ago':new Date(t).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+ $('ghTitle').textContent=!on?'Not backed up':gh.err?'Backup didn’t work':gh.last?'Backed up':'Auto-backup is on';
+ $('ghState').textContent=!on?'Your progress is only on this phone.':gh.err?'Last try: '+gh.err+'. It will try again by itself.':(gh.last?'Last backup '+ago(gh.last)+'. ':'')+'Saves by itself · '+sn+'.';
+ $('ghDot').className='dot '+(!on?'off':gh.err?'bad':'ok');
+ show('ghNow',on);show('ghSetup',!on&&$('ghForm').hidden);show('ghMore',on);show('ghMoreH',on);
+ $('ghSave').textContent=on?'Save changes':'Save and back up'}
 let ghBusy=false,ghAgain=false;
 async function ghUpload(manual){if(!ghOn())return;
- if(ghBusy){if(manual){ghAgain=true;ghMsg(' Uploading…')}return}
+ if(ghBusy){if(manual){ghAgain=true;ghMsg('Backing up…')}return}
  const now=sig(JSON.stringify(st));if(!manual&&now===gh.sig)return;
- if(!navigator.onLine){if(manual)ghMsg(' You are offline. It will upload when you are back online.');return}
- ghBusy=true;$('ghSave').disabled=$('ghNow').disabled=true;if(manual)ghMsg('Uploading…');
+ if(!navigator.onLine){if(manual)ghMsg('You’re offline. It will back up when you’re online again.');return}
+ ghBusy=true;$('ghSave').disabled=$('ghNow').disabled=true;if(manual)ghMsg('Backing up…');
  try{const d=await ghPut(backupText(),'Backup '+new Date().toISOString().slice(0,16).replace('T',' ')+' UTC ('+appVersion()+')');
-  gh.sha=d&&d.content&&d.content.sha||'';gh.last=Date.now();gh.sig=now;gh.err='';saveGh();if(manual)ghMsg(' Saved to GitHub.')}
- catch(e){gh.err=String(e&&e.message||e);saveGh();if(manual)ghMsg(' Upload failed: '+gh.err+'.')}
+  gh.sha=d&&d.content&&d.content.sha||'';gh.last=Date.now();gh.sig=now;gh.err='';saveGh();if(manual)ghMsg('')}
+ catch(e){gh.err=e instanceof TypeError?'couldn’t reach GitHub':String(e&&e.message||e);saveGh();if(manual)ghMsg('')}
  finally{ghBusy=false;$('ghSave').disabled=$('ghNow').disabled=false;ghShow();if(ghAgain){ghAgain=false;ghUpload(true)}}}
 /* Load sentence files from the repo's sentences/ folder that haven't been loaded yet (or changed since). */
 let ghSnBusy=false;
@@ -460,16 +469,18 @@ async function ghSentences(){if(!ghOn()||ghSnBusy||!navigator.onLine)return;ghSn
   for(const f of Array.isArray(list)?list:[]){if(f.type!=='file'||!/\.json$/i.test(f.name)||gh.files[f.name]===f.sha)continue;
    const d=await ghReq('/contents/sentences/'+encodeURIComponent(f.name));
    added+=addSentences(b64d(d.content),true)||0;gh.files[f.name]=f.sha;saveGh()}
-  if(added)ghMsg(' '+added+' new sentence'+(added>1?'s':'')+' arrived from GitHub.')}
+  if(added){ghMsg(added+' new sentence'+(added>1?'s':'')+' arrived.');ghShow()}}
  catch(e){/* quiet: the next check will try again */}
  finally{ghSnBusy=false}}
 $('ghSave').onclick=()=>{const r=$('ghRepo').value.trim(),t=$('ghToken').value.trim();
  fieldErr('ghRepo','');fieldErr('ghToken','');
  if(!/^[\w.-]+\/[\w.-]+$/.test(r)){fieldErr('ghRepo','Type the repo as owner/name, e.g. '+GH_DEFAULT_REPO+'.');$('ghRepo').focus();return}
  if(!t){fieldErr('ghToken','Paste the access token.');$('ghToken').focus();return}
- const keep=gh.repo===r?{files:gh.files,sha:gh.sha}:{};gh={...keep,repo:r,token:t,api:gh.api};saveGh();ghShow();ghUpload(true).then(ghSentences)};
+ const keep=gh.repo===r?{files:gh.files,sha:gh.sha}:{};gh={...keep,repo:r,token:t,api:gh.api};saveGh();$('ghForm').hidden=true;ghShow();$('ghNow').focus();ghUpload(true).then(ghSentences)};
+$('ghSetup').onclick=()=>{$('ghForm').hidden=false;ghShow();$('ghRepo').focus()};
+$('ghEdit').onclick=()=>{$('ghForm').hidden=false;ghShow();$('ghRepo').focus()};
 $('ghNow').onclick=()=>{ghUpload(true);ghSentences()};
-$('ghOff').onclick=()=>{gh={};saveGh();$('ghToken').value='';$('ghRepo').value=GH_DEFAULT_REPO;ghShow();ghMsg(' Auto-backup is off. Nothing was removed from GitHub.')};
+$('ghOff').onclick=()=>{gh={};saveGh();$('ghToken').value='';$('ghRepo').value=GH_DEFAULT_REPO;$('ghForm').hidden=true;ghShow();$('ghSetup').focus();ghMsg('Auto-backup is off. Nothing was removed from GitHub.')};
 $('ghRepo').value=gh.repo||GH_DEFAULT_REPO;$('ghToken').value=gh.token||'';ghShow();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')ghUpload(false)});
 addEventListener('online',()=>{ghUpload(false);ghSentences()});
@@ -479,7 +490,7 @@ function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f
 function tinErr(m){fieldErr('tin',m)}
 $('tin').addEventListener('input',()=>tinErr(''));
 ['ghRepo','ghToken'].forEach(id=>$(id).addEventListener('input',()=>fieldErr(id,'')));
-/* Menu: a modal sheet with four tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
+/* Menu: a modal sheet with three tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
 const menu=$('menu'),tabEls=[...menu.querySelectorAll('[role=tab]')];let opener=null,curTab='practice';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function selectTab(name,focus){curTab=name;for(const t of tabEls){const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()}
