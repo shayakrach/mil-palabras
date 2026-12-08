@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.22.0</title>
+<title>Mil palabras v1.22.1</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -139,7 +139,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pills{position:relative}
 .seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow)}
 .seg{max-width:100%}
-.pills .seg button{border:0;box-shadow:none;background:none;min-width:112px;padding:0 18px}
+.pills .seg button{justify-content:center;border:0;box-shadow:none;background:none;min-width:112px;padding:0 18px}
 @media(max-width:340px){.seg{grid-template-columns:1fr;border-radius:24px;width:100%}.pills .seg button{min-width:0}}
 .pills .seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 /* After a missed sentence: which words tripped you up? */
@@ -197,7 +197,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.22.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.22.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -459,8 +459,11 @@ function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c=
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
  document.body.classList.toggle('sentmode',S);
- const v=S?sc:{n,l,d},T=S?SL.length:tot;
- $('progSub').textContent=S?'Sentence practice · '+SL.length+' sentence'+(SL.length===1?'':'s'):'About 1,000 of the most common Spanish words';
+ /* The header counts what you are practising: the chosen batch of 100 words, or the chosen sentence level. */
+ let bn=0,bl=0,bd=0;if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
+ const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
+ const v=S?scs:deck?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:deck?decks[deck].b-decks[deck].a:tot;
+ $('progSub').textContent=S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
  $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
