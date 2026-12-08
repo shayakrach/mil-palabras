@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.12.0</title>
+<title>Mil palabras v1.13.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -112,6 +112,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 12px}
 .pills button{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-size:14px;font-weight:600;padding:0 11px;color:var(--rust);border-color:var(--line);box-shadow:0 2px 8px var(--shadow)}
 .pills svg{flex:none;opacity:.8}
+.pills{position:relative}
+.pills button[aria-expanded=true]{border-color:var(--rust);background:var(--tint)}
+/* The small pop-up list under the mode and words pills: pick and it applies at once. */
+.pop{position:absolute;top:calc(100% + 6px);z-index:6;display:grid;gap:2px;min-width:190px;max-width:100%;max-height:60vh;overflow:auto;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 36px var(--shadow)}
+.pop.cols{grid-template-columns:1fr 1fr;min-width:260px}
+.pop button{border:0;border-radius:10px;background:none;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;font-size:15px;white-space:nowrap}
+.pop button[aria-checked=true]{background:var(--tint);color:var(--rust);font-weight:600}
+.pop button[aria-checked=true]::after{content:"\2713"}
+@media(hover:hover){.pop button:hover:not([aria-checked=true]){background:color-mix(in srgb,var(--tint) 60%,transparent)}}
+@media(prefers-reduced-motion:no-preference){.pop:not(.hide){animation:popIn .14s ease-out}}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
 /* Menu: drops down from the top on phones, a centred panel on wider screens. */
 dialog#menu{border:0;padding:0;background:var(--bg) var(--pat);color:var(--ink);width:100%;max-width:100%;max-height:88vh;margin:0 0 auto;border-radius:0 0 24px 24px;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:auto;overscroll-behavior:contain}
 dialog#menu::backdrop{background:rgba(42,26,20,.5)}
@@ -156,11 +167,11 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.12.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.13.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
-<div class="pills" role="group" aria-label="Practice settings"><button type="button" id="pMode" aria-haspopup="dialog" aria-controls="menu"><span id="pModeT"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pDir"><span id="pDirT"></span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h9l-2.5-2.5M13 11H4l2.5 2.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pDeck" aria-haspopup="dialog" aria-controls="menu"><span id="pDeckT"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="pills" role="group" aria-label="Practice settings"><button type="button" id="pMode" aria-haspopup="menu" aria-expanded="false" aria-controls="pop"><span id="pModeT"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pDir"><span id="pDirT"></span><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5h9l-2.5-2.5M13 11H4l2.5 2.5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pDeck" aria-haspopup="menu" aria-expanded="false" aria-controls="pop"><span id="pDeckT"></span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="pop hide" id="pop" role="menu"></div></div>
 <div class="card" id="card">
 <div class="rank" id="rank"></div><button class="auto" id="auto" type="button" aria-pressed="false" title="Auto-play: read every Spanish word aloud by itself (key A)" aria-label="Auto-play"><span class="sw" aria-hidden="true"></span>Auto</button><div class="box" id="boxl"></div>
 <div class="big" id="q">…</div>
@@ -296,7 +307,7 @@ function next(){clearTimeout(tmr);answered=false;spoken=false;const S=mode==='se
  $('boxl').textContent=b>=3?'learned':Se[cur.k]?'learning':'new';
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):mode==='type'?cur.en:qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
- show('say',dir==='es'&&mode!=='type');
+ show('say',true);
  /* Auto-play: read the Spanish as soon as it is on screen (here when the question is in Spanish, otherwise with the answer). */
  if(auto&&dir==='es'&&mode!=='type')autoSay();
  if(recall)$('note').textContent='Last step before learned: no options this time. Think of the answer, then check.';
@@ -343,7 +354,7 @@ $('say').onclick=say;
 $('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'&&mode!=='type'||$('a').classList.contains('show')))say()};
 $('auto').setAttribute('aria-pressed',String(auto));
 
-document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').open||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').open||popFor||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
  if(!$('after').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
  if(e.key==='0'){dontKnow();return}
  if(e.key==='a'||e.key==='A'){$('auto').click();return}
@@ -455,11 +466,33 @@ function openMenu(tab){opener=document.activeElement;selectTab(tab||curTab);if(!
 function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
  const done=()=>{menu.classList.remove('closing');menu.close();if(opener&&opener.focus)opener.focus({preventScroll:true})};
  if(reduced())return done();menu.classList.add('closing');setTimeout(done,160)}
-$('menuBtn').onclick=()=>openMenu();$('pMode').onclick=$('pDeck').onclick=()=>openMenu('practice');$('pDir').onclick=()=>{dir=dir==='es'?'en':'es';saveUI();renderChips();next();$('pDir').focus({preventScroll:true})};$('menuClose').onclick=closeMenu;
+$('menuBtn').onclick=()=>openMenu();$('pMode').onclick=()=>openPop($('pMode'));$('pDeck').onclick=()=>openPop($('pDeck'));$('pDir').onclick=()=>{dir=dir==='es'?'en':'es';saveUI();renderChips();next();$('pDir').focus({preventScroll:true})};$('menuClose').onclick=closeMenu;
 menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 tabEls.forEach((t,i)=>{t.onclick=()=>selectTab(t.id.slice(4),true);
  t.onkeydown=e=>{const k={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabEls.length-1}[e.key];if(k===undefined)return;e.preventDefault();selectTab(tabEls[(k+tabEls.length)%tabEls.length].id.slice(4),true)}});
+/* Mode and words pills: a small list right under the pill instead of the whole menu.
+   Arrow keys move, Esc or a tap outside closes it, and focus goes back to the pill. */
+let popFor=null;
+function closePop(focus){if(!popFor)return;const b=popFor;popFor=null;show('pop',false);b.setAttribute('aria-expanded','false');if(focus)b.focus({preventScroll:true})}
+function openPop(btn){if(popFor===btn){closePop(true);return}closePop();
+ const isMode=btn.id==='pMode',S=mode==='sent',p=$('pop');
+ const items=isMode?modes:S?LEVELS:decks.map((d,i)=>[i,i?'Words '+d.n:'All words']);
+ const val=isMode?mode:S?slevel:deck;
+ p.className='pop'+(!isMode&&!S?' cols':'');p.setAttribute('aria-labelledby',btn.id);
+ p.innerHTML=items.map(([k,t])=>`<button type="button" role="menuitemradio" data-k="${k}" aria-checked="${String(k)===String(val)}">${esc(t)}</button>`).join('');
+ popFor=btn;btn.setAttribute('aria-expanded','true');
+ const c=btn.parentElement;p.style.left=Math.max(0,Math.min(btn.offsetLeft,c.clientWidth-p.offsetWidth))+'px';
+ (p.querySelector('[aria-checked=true]')||p.firstChild).focus({preventScroll:true});
+ p.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+  if(isMode)mode=k;else if(S)slevel=k;else deck=+k;
+  closePop();saveUI();renderChips();next();btn.focus({preventScroll:true})};
+ p.onkeydown=e=>{const bs=[...p.children],i=bs.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();closePop(true);return}
+  if(e.key==='Tab'){closePop();return}
+  const n={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:bs.length-1}[e.key];
+  if(n!==undefined){e.preventDefault();bs[(n+bs.length)%bs.length].focus()}}}
+document.addEventListener('click',e=>{if(popFor&&!e.target.closest('#pop,#pMode,#pDeck'))closePop()});
 renderChips();stats();next();bkShow();
 }
 </script>
