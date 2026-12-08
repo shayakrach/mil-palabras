@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.8.0</title>
+<title>Mil palabras v1.9.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -80,7 +80,7 @@ h2{font-size:18px;margin:0 0 8px}
 .lv.l1,.lv.l2{background:var(--acc)}.lv.l3,.lv.l4,.lv.l5{background:var(--ok)}
 .hint{font-size:13px;color:var(--muted);margin-top:8px}
 .big.long{font-size:clamp(24px,6vw,34px);line-height:1.2}
-.tools{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tools{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
 .note{font-size:14px;color:var(--muted);text-align:center;min-height:0;margin-top:8px}
 .note .speak{display:inline;min-height:0;padding:0 4px}
 .mini{min-height:32px;padding:0 8px;font-size:13px;border-radius:8px}
@@ -99,6 +99,14 @@ button{transition:background-color .15s,border-color .15s,filter .15s,transform 
 @media(hover:hover){button:hover:not(:disabled){border-color:var(--rust)}button.pri:hover:not(:disabled),.chips button[aria-pressed=true]:hover,.opts button.right:hover,.opts button.wrong:hover{filter:brightness(1.06)}.acts button:not(.pri):hover:not(:disabled){background:var(--tint)}}
 button:active:not(:disabled){transform:scale(.97)}
 button:disabled{opacity:.5;cursor:not-allowed}
+/* Auto-play switch next to the speaker: on = every Spanish word is read aloud by itself. */
+.auto{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;min-height:48px;border-radius:999px;padding:0 14px 0 10px;font-size:14px;color:var(--muted);background:none}
+.auto .sw{width:30px;height:18px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background-color .15s}
+.auto .sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--card);transition:transform .15s}
+.auto[aria-pressed=true]{color:var(--rust);border-color:var(--rust);font-weight:600}
+.auto[aria-pressed=true] .sw{background:var(--rust)}
+.auto[aria-pressed=true] .sw::after{transform:translateX(12px)}
+@media(prefers-reduced-motion:reduce){.auto .sw,.auto .sw::after{transition:none}}
 .speak{display:inline-grid;place-items:center;width:48px;min-height:48px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--tint);color:var(--rust)}
 /* The one-line practice summary that opens the menu. */
 .sumbtn{width:100%;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:8px 16px;border-radius:16px}
@@ -133,14 +141,14 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.8.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.9.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
 <div class="card" id="card">
 <div class="rank" id="rank"></div><div class="box" id="boxl"></div>
 <div class="big" id="q">…</div>
-<div class="tools"><button class="speak" id="say" type="button" aria-label="Hear it" title="Hear it"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button></div>
+<div class="tools"><button class="speak" id="say" type="button" aria-label="Hear it" title="Hear it"><svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg></button><button class="auto" id="auto" type="button" aria-pressed="false" title="Read every Spanish word aloud by itself (key A)"><span class="sw" aria-hidden="true"></span>Auto-play</button></div>
 <div class="ans" id="a" aria-live="polite"></div>
 <button type="button" class="mem hide" id="mem" aria-pressed="false"><span class="tick"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>I needed the options</button>
 <div class="opts hide" id="opts" role="group" aria-label="Answer options"></div>
@@ -221,10 +229,10 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,mem=false;
+let mode='cards',dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,mem=false,auto=false,spoken=false;
 const WRONG_MS=4000,RIGHT_MS=700;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode||mode;dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode||mode;dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -267,7 +275,7 @@ function pickGen(p,B,S){if(!p.length)return null;const now=Date.now();
 const qText=w=>dir==='es'?w.es:w.en, aText=w=>dir==='es'?w.en:w.es;
 function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(mode==='cards'||recall)return aText(cur);return cur.es+' = '+cur.en}
 
-function next(){clearTimeout(tmr);answered=false;const S=mode==='sent';
+function next(){clearTimeout(tmr);answered=false;spoken=false;const S=mode==='sent';
  cur=S?pickGen(sentPool(),st.sbox,st.sseen):pickGen(pool(),st.box,st.seen);
  $('note').textContent='';$('a').textContent='';$('a').className='ans';tinErr('');
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
@@ -286,6 +294,8 @@ function next(){clearTimeout(tmr);answered=false;const S=mode==='sent';
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):mode==='type'?cur.en:qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
  show('say',dir==='es'&&mode!=='type');
+ /* Auto-play: read the Spanish as soon as it is on screen (here when the question is in Spanish, otherwise with the answer). */
+ if(auto&&dir==='es'&&mode!=='type')autoSay();
  if(recall)$('note').textContent='Last step before learned: no options this time. Think of the answer, then check.';
  if(mode==='quiz'&&!S&&!recall){let src=pool();if(src.length<4)src=W.filter(x=>!sus(x.i));
   const o=[cur];const others=src.filter(x=>x.i!==cur.i&&aText(x)!==aText(cur));
@@ -301,7 +311,7 @@ function rec(g,kind){const B=cur.s?st.sbox:st.box,Se=cur.s?st.sseen:st.seen;let 
  if(!cur.s&&kind){const c=st.stat[cur.k]||(st.stat[cur.k]={});c[kind]=(c[kind]||0)+1}
  b=g===0?0:g===1?Math.max(1,b):Math.min(5,b+1);B[cur.k]=b;Se[cur.k]=Date.now();save();stats()}
 function grade(g){rec(g,g===0?'w':'k');next()}
-function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';show('say',!cur.s||dir==='es'||true)}
+function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';show('say',true);if(auto)autoSay()}
 function finish(ms){show('acts',false);show('grade',false);show('after',true);$('nextb').focus({preventScroll:true});clearTimeout(tmr);tmr=setTimeout(next,ms)}
 function reveal(){if(!cur||answered)return;showAnswer();show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
 function dontKnow(){if(!cur||answered)return;answered=true;$('mem').disabled=true;rec(0,'d');
@@ -322,11 +332,18 @@ $('typef').onsubmit=e=>{e.preventDefault();if(answered){next();return}
  answered=true;const ok=v===norm(cur.es);rec(ok?2:0,ok?'k':'w');
  showAnswer((ok?'<span style="color:var(--ok)">Correct: </span>':'<span style="color:var(--bad)">Answer: </span>')+esc(cur.es)+' = '+esc(cur.en));
  finish(ok?RIGHT_MS:WRONG_MS)};
-$('say').onclick=()=>{if(!cur)return;try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}};
+function say(){if(!cur)return;spoken=true;try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
+/* Read each card's Spanish once by itself; the short wait lets the card change first. */
+function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
+function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI()}
+$('say').onclick=say;
+$('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'&&mode!=='type'||$('a').classList.contains('show')))say()};
+$('auto').setAttribute('aria-pressed',String(auto));
 
 document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').open||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
  if(!$('after').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
  if(e.key==='0'){dontKnow();return}
+ if(e.key==='a'||e.key==='A'){$('auto').click();return}
  if(mode==='cards'||mode==='sent'||recall){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
  if(mode==='quiz'&&!recall&&(e.key==='o'||e.key==='O')){$('mem').click();return}
  if(mode==='quiz'&&!recall&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
