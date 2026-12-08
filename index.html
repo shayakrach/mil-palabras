@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.23.0</title>
+<title>Mil palabras v1.23.1</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -197,7 +197,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.23.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.23.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -521,7 +521,7 @@ function bkShow(){const n=getSL().length,days=bk.last?Math.floor((Date.now()-bk.
  $('nudge').textContent=bk.last?'Time for a backup – the last one was '+when+'.':'Back up your progress – tap to save it to Drive.';show('nudge',due)}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 $('bkNow').onclick=async()=>{const b=$('bkNow'),m=t=>{$('bkNowMsg').textContent=t};b.disabled=true;m('Preparing the backup…');
- const name='mil-palabras-backup-'+today()+'.txt',f=new File([backupText()],name,{type:'text/plain'});
+ const nowD=new Date(),pad2=n=>String(n).padStart(2,'0'),name='mil-palabras-backup-'+nowD.getFullYear()+'-'+pad2(nowD.getMonth()+1)+'-'+pad2(nowD.getDate())+'-'+pad2(nowD.getHours())+pad2(nowD.getMinutes())+'.txt',f=new File([backupText()],name,{type:'text/plain'});
  const ok=t=>{bk.last=Date.now();logEv('backup');save();try{localStorage.setItem(BKEY,JSON.stringify(bk))}catch(e){}bkShow();m(t)};
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});ok('Backed up.')}
   else{download(f,name);ok('Saved to Downloads as '+name+'. Move it to Drive › Mil palabras › Backups.')}}
