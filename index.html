@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.20.1</title>
+<title>Mil palabras v1.21.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -66,6 +66,13 @@ button,input,select{font:inherit;font-size:16px}
 button{min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
 button.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600;box-shadow:0 6px 16px rgba(229,129,90,.28)}
+.selfq{margin-top:14px;display:grid;gap:8px}
+.selfq .big{min-height:64px;font-size:18px;border-radius:18px}
+.selfq .count{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.selfq .count i{display:block;height:100%;background:var(--rust);transform-origin:left;animation:drain 3s linear forwards}
+.selfq .plain{border:0;background:none;box-shadow:none;color:var(--muted);font-size:14px}
+@keyframes drain{to{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.selfq .count i{animation:none}}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:14px}
 .acts button:not(.pri){border-color:var(--rust);color:var(--rust);background:var(--card)}
 .acts .bad{color:var(--bad)!important;border-color:var(--bad)!important}.acts .ok{color:var(--ok)!important;border-color:var(--ok)!important}
@@ -85,10 +92,6 @@ body.sentmode .meter i{background:var(--c3)}
 body.sentmode .card{border:2px solid var(--c3)}
 body.sentmode .pills .seg button[aria-pressed=true]{background:color-mix(in srgb,var(--c3) 22%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 2px var(--c3)}
 body.sentmode #progSub{color:var(--ink);font-weight:600}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;text-align:center}
-.stats b{display:block;font-family:Rubik,sans-serif;font-size:24px}
-.stats span{font-size:13px;color:var(--muted)}
 #list{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
 #list td{padding:7px 6px;border-bottom:1px solid var(--line)}
 #list td:first-child{color:var(--muted);width:3.5em;text-align:right}
@@ -191,7 +194,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.20.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.21.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -214,10 +217,9 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <button id="hard" type="button">Barely</button>
 <button class="ok" id="good" type="button">Knew it</button>
 </div>
-<div class="acts hide" id="selfq" role="group" aria-labelledby="note"><button id="sqOpt" type="button">No, from options</button><button id="sqKnew" class="pri" type="button">Yes, I knew it</button></div>
+<div class="selfq hide" id="selfq" role="group" aria-labelledby="note"><button id="sqKnew" class="pri big" type="button">I knew it</button><div class="count" aria-hidden="true"><i></i></div><button id="sqOpt" class="plain" type="button">Not sure, next word</button></div>
 <div class="review hide" id="review" role="group" aria-labelledby="revQ"><p class="revq" id="revQ">What tripped you up? Tap every word you didn’t know.</p><div class="chips" id="revChips"></div><div class="acts"><button id="revSkip" type="button">Skip</button><button id="revDone" class="pri" type="button">Save</button></div></div>
 <div class="acts hide" id="after"><button id="nextb" class="pri" type="button">Next</button></div>
-<div class="stats" id="statsbox"><div><b id="sNew">0</b><span id="sNewL">new</span></div><div><b id="sLearn">0</b><span id="sLearnL">learning</span></div><div><b id="sDone">0</b><span id="sDoneL">learned</span></div></div>
 <button id="nudge" class="nudge hide" type="button" aria-haspopup="dialog" aria-controls="menu"></button>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle">
@@ -281,7 +283,7 @@ try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 let mode='words',qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
-const WRONG_MS=4000,RIGHT_MS=700;
+const WRONG_MS=4000,RIGHT_MS=700,SELF_MS=3000;
 try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto}catch(e){}
 const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto}))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -398,10 +400,12 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
  showAnswer();show('acts',false);
  if(!ok){rec(0,'w',{picked:+b.dataset.i});finish(WRONG_MS);return}
- /* Right: one quick question. "Yes, I knew it" moves the word on; "No, from options" keeps it at its step. */
- $('note').textContent='Right! Did you know it before you saw the options?';show('selfq',true);$('sqKnew').focus({preventScroll:true})};
-function selfRate(knew){if(!cur||$('selfq').classList.contains('hide'))return;show('selfq',false);
- rec(knew?2:1,knew?'k':'o',{selfRated:knew?'knew':'options'});next()}
+ /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
+    countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */
+ $('note').textContent='Right! Did you know it without the options? If not, it moves on by itself.';show('selfq',true);$('sqKnew').focus({preventScroll:true});
+ clearTimeout(tmr);tmr=setTimeout(()=>selfRate(false,true),SELF_MS)};
+function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
+ rec(knew?2:1,knew?'k':'o',{selfRated:knew?'knew':auto?'timeout':'options'});next()}
 $('sqKnew').onclick=()=>selfRate(true);$('sqOpt').onclick=()=>selfRate(false);
 function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i});save()}try{const u=new SpeechSynthesisUtterance(cur.es);u.lang='es-ES';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
@@ -428,10 +432,8 @@ function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c=
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
  document.body.classList.toggle('sentmode',S);
  const v=S?sc:{n,l,d},T=S?SL.length:tot;
- $('sNew').textContent=v.n;$('sLearn').textContent=v.l;$('sDone').textContent=v.d;
- for(const [id,w] of [['sNewL','new'],['sLearnL','learning'],['sDoneL','learned']])$(id).textContent=S?w+(w==='new'?' sentences':''):w;
  $('progSub').textContent=S?'Sentence practice · '+SL.length+' sentence'+(SL.length===1?'':'s'):'About 1,000 of the most common Spanish words';
- $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned');$('bar').style.width=(T?v.d/T*100:0)+'%';
+ $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
 
