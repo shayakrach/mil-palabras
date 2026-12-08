@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.14.0</title>
+<title>Mil palabras v1.15.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -35,6 +35,21 @@ h1{margin:0;font:600 clamp(24px,6.5vw,30px)/1.1 Oswald,Rubik,system-ui,sans-seri
 .meter i{display:block;height:100%;width:0;background:var(--pri);border-radius:6px;transition:width .4s}
 main{max-width:760px;margin:8px auto 0;padding:0 max(4vw,12px) 32px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px var(--shadow);padding:46px 22px 24px;min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;position:relative}
+/* Progress tab. Chart colours: validated categorical slots (blue, orange, aqua, yellow), stepped per mode. */
+:root{--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c1s:light-dark(#b8d5f7,#22476f)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font:700 28px/1.1 Rubik,system-ui,sans-serif}.kpi span{font-size:13px;color:var(--muted)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px}.chead h3{margin:0}
+.sample{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--rust)}
+.chart{position:relative;margin-top:8px}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:10px;white-space:pre-line;width:max-content;max-width:100%;transform:translate(-50%,-100%);z-index:2}
+.drow{display:grid;grid-template-columns:4.6em 1fr auto;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.drow .trk{height:10px;border-radius:5px;background:var(--line);display:flex;gap:2px;overflow:hidden}
+.drow .trk i{display:block;height:100%}.drow b{font-weight:600}.drow span:last-child{color:var(--muted);text-align:right}
 /* Card corner: word number and a coloured status badge (New / Learning with steps / Learned). */
 .meta{position:absolute;top:10px;left:14px;max-width:calc(100% - 84px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;text-align:left}
 .rank{font-size:13px;color:var(--muted)}
@@ -138,8 +153,8 @@ dialog#menu::backdrop{background:rgba(42,26,20,.5)}
 .mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px 0;background:var(--bg)}
 .mhead h2{margin:0;font:600 22px/1.2 Oswald,Rubik,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding-bottom:4px;border-bottom:3px solid var(--pri)}
 .iconbtn{width:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
-.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.6em,1fr));gap:6px;padding:10px 16px}
-.tabs [role=tab]{border-radius:999px;font-size:14px;padding:0 8px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(4.6em,1fr));gap:6px;padding:10px 16px}
+.tabs [role=tab]{border-radius:999px;font-size:14px;padding:0 6px}
 .tabs [role=tab][aria-selected=true]{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600}
 .panel{padding:6px 16px 24px}
 .panel section,.panel>.block,.panel>.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
@@ -174,7 +189,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.14.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.15.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div></div></header>
 <main>
@@ -206,7 +221,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <dialog id="menu" aria-labelledby="menuTitle">
 <div class="mtop"><div class="mhead"><h2 id="menuTitle">Menu</h2><button id="menuClose" class="iconbtn" type="button" aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>
 <div class="tabs" role="tablist" aria-label="Menu sections">
-<button role="tab" type="button" id="tab-practice" aria-controls="p-practice" aria-selected="true">Practice</button><button role="tab" type="button" id="tab-words" aria-controls="p-words" aria-selected="false" tabindex="-1">Words</button><button role="tab" type="button" id="tab-backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Backup</button>
+<button role="tab" type="button" id="tab-practice" aria-controls="p-practice" aria-selected="true">Practice</button><button role="tab" type="button" id="tab-words" aria-controls="p-words" aria-selected="false" tabindex="-1">Words</button><button role="tab" type="button" id="tab-progress" aria-controls="p-progress" aria-selected="false" tabindex="-1">Progress</button><button role="tab" type="button" id="tab-backup" aria-controls="p-backup" aria-selected="false" tabindex="-1">Backup</button>
 </div></div>
 <div class="panel" role="tabpanel" id="p-practice" aria-labelledby="tab-practice">
 <section><h3 id="hMode">Mode</h3><div class="chips" id="modes" role="group" aria-labelledby="hMode"></div></section>
@@ -218,6 +233,13 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <label for="search" class="lbl">Search</label><input id="search" class="field" type="search" placeholder="Spanish or English">
 <div class="chips" id="filters" role="group" aria-label="Show" style="margin-top:10px"></div><p class="hint" id="lcount" aria-live="polite"></p><table id="list"></table>
 </div></div>
+<div class="panel" role="tabpanel" id="p-progress" aria-labelledby="tab-progress" hidden>
+<div class="kpis"><div class="kpi"><b id="kLearned">0</b><span>learned</span></div><div class="kpi"><b id="kLearning">0</b><span>learning</span></div><div class="kpi"><b id="kNew">0</b><span>new</span></div></div>
+<p class="hint" id="kLine" style="text-align:center"></p>
+<div class="pcard"><div class="chead"><h3>Words learned</h3><span class="sample hide" id="sampleA">Sample</span></div><div class="chart" id="chLearned"></div><p class="hint" id="noteA"></p></div>
+<div class="pcard"><div class="chead"><h3>Answers, last 14 days</h3><span class="sample hide" id="sampleB">Sample</span></div><div class="legend" id="legB"></div><div class="chart" id="chAnswers"></div><p class="hint" id="noteB"></p></div>
+<div class="pcard"><div class="chead"><h3>By deck</h3></div><div class="legend"><span><i style="background:var(--c1)"></i>learned</span><span><i style="background:var(--c1s)"></i>learning</span></div><div id="decksBox"></div></div>
+</div>
 <div class="panel" role="tabpanel" id="p-backup" aria-labelledby="tab-backup" hidden>
 <div class="pcard"><div class="sync"><span class="dot" id="bkDot" aria-hidden="true"></span><div><h3 id="bkTitle"></h3><p class="hint" id="bkState"></p></div></div>
 <button id="bkNow" type="button" class="pri wide">Back up</button>
@@ -243,7 +265,7 @@ const lvl=x=>['easy','medium','hard'].includes(x.level)?x.level:'easy';
 const sentPool=()=>getSL().filter(x=>slevel==='all'||lvl(x)===slevel);
 const getSL=()=>{const m=new Map();for(const x of st.sent)if(x&&x.es&&!m.has(x.es))m.set(x.es,{...x,k:x.es,s:true});return [...m.values()]};
 const KEY='milpalabras-v1';
-const fix=s=>({box:s.box||{},seen:s.seen||{},sbox:s.sbox||{},sseen:s.sseen||{},sent:Array.isArray(s.sent)?s.sent:[],stat:s.stat&&typeof s.stat==='object'?s.stat:{}});
+const fix=s=>({box:s.box||{},seen:s.seen||{},sbox:s.sbox||{},sseen:s.sseen||{},sent:Array.isArray(s.sent)?s.sent:[],stat:s.stat&&typeof s.stat==='object'?s.stat:{},log:Array.isArray(s.log)?s.log:[],days:s.days&&typeof s.days==='object'?s.days:{}});
 let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
@@ -331,9 +353,13 @@ function next(){clearTimeout(tmr);answered=false;spoken=false;const S=mode==='se
  if(mode==='cards'||S||recall)$('flip').focus({preventScroll:true})}
 
 /* Record a grade: 0 = again / don't know, 1 = hard, 2 = knew it. */
-function rec(g,kind){const B=cur.s?st.sbox:st.box,Se=cur.s?st.sseen:st.seen;let b=B[cur.k]||0;
+/* st.log keeps every word answer as [time (s), word index, kind k/o/w/d, step before, step after, mode, direction]:
+   compact rows that are easy to load into a table later. st.days keeps a daily snapshot [learned, learning]. */
+function rec(g,kind){const B=cur.s?st.sbox:st.box,Se=cur.s?st.sseen:st.seen;let b=B[cur.k]||0;const b0=b;
  if(!cur.s&&kind){const c=st.stat[cur.k]||(st.stat[cur.k]={});c[kind]=(c[kind]||0)+1}
- b=g===0?0:g===1?Math.max(1,b):Math.min(5,b+1);B[cur.k]=b;Se[cur.k]=Date.now();save();stats()}
+ b=g===0?0:g===1?Math.max(1,b):Math.min(5,b+1);B[cur.k]=b;Se[cur.k]=Date.now();
+ if(!cur.s)st.log.push([Math.round(Date.now()/1e3),cur.i,kind||(g?'k':'w'),b0,b,mode,dir]);
+ stats();save()}
 function grade(g){rec(g,g===0?'w':'k');next()}
 function showAnswer(html){if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';show('say',true);if(auto)autoSay()}
 function finish(ms){show('acts',false);show('grade',false);show('after',true);$('nextb').focus({preventScroll:true});clearTimeout(tmr);tmr=setTimeout(next,ms)}
@@ -376,7 +402,8 @@ function stats(){let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c=
  const tot=W.length-s;
  $('sNew').textContent=n;$('sLearn').textContent=l;$('sDone').textContent=d;
  $('prog').textContent=d+' / '+tot+' learned';$('bar').style.width=(tot?d/tot*100:0)+'%';
- list();bkShow()}
+ st.days[dayKey(Date.now())]=[d,l];
+ list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
 
 /* Search: ranks exact matches first, then whole-word matches, then partial ones. Accents are ignored. */
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -404,7 +431,9 @@ let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textCont
 /* Backup / restore. The backup also lists learned words in plain text, for the sentence skill. */
 const bkMsg=t=>{$('bkMsg').textContent=t};
 const appVersion=()=>(document.querySelector('.ver')||{}).textContent||'';
-const backupText=()=>JSON.stringify({app:'milpalabras',v:2,appVersion:appVersion(),at:new Date().toISOString(),
+const dayKey=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+/* v3 adds st.log (every word answer) and st.days (daily learned/learning snapshot); logFields names the log columns. */
+const backupText=()=>JSON.stringify({app:'milpalabras',v:3,logFields:['time','word','kind','stepBefore','stepAfter','mode','direction'],appVersion:appVersion(),at:new Date().toISOString(),
  learned:W.filter(w=>status(w.i)==='learned').map(w=>w.es),
  learning:W.filter(w=>status(w.i)==='learning').map(w=>w.es),
  sentenceCount:getSL().length,st});
@@ -470,8 +499,66 @@ $('tin').addEventListener('input',()=>tinErr(''));
 /* Menu: a modal sheet with three tabs. Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
 const menu=$('menu'),tabEls=[...menu.querySelectorAll('[role=tab]')];let opener=null,curTab='practice';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Progress tab: three tiles, learned over time, answers per day, and a bar per deck.
+   Until there are 3 days of real history the two charts show clearly labelled sample data. */
+const svgNS='http://www.w3.org/2000/svg';
+const el=(tag,a={},txt)=>{const e=document.createElementNS(svgNS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString([],{day:'numeric',month:'short'})};
+const lastDays=n=>{const out=[];const t=new Date();t.setHours(12,0,0,0);for(let i=n-1;i>=0;i--)out.push(dayKey(t.getTime()-i*864e5));return out};
+function sampleLearned(){let v=2;return lastDays(30).map((k,i)=>[k,v=Math.min(1000,v+Math.round(1+Math.abs(Math.sin(i*1.7))*3))])}
+function sampleAnswers(){return lastDays(14).map((k,i)=>{const a=Math.round(10+Math.abs(Math.sin(i*2.1))*30);return[k,{k:Math.round(a*.55),w:Math.round(a*.15),o:Math.round(a*.2),d:Math.round(a*.1)}]})}
+function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+function chartLearned(){const box=$('chLearned');box.innerHTML='';
+ const keys=Object.keys(st.days).sort();let pts,sample=false;
+ if(keys.length<3){pts=sampleLearned();sample=true}
+ else{pts=[];let v=0;const first=new Date(keys[0]+'T12:00');for(let t=first.getTime();dayKey(t)<=keys[keys.length-1];t+=864e5){const k=dayKey(t);if(st.days[k])v=st.days[k][0];pts.push([k,v])}}
+ show('sampleA',sample);$('noteA').textContent=sample?'Sample data: your own line starts today and fills in as you practise.':'Learned words at the end of each day.';
+ const W0=320,H0=150,L=30,Rr=12,T=12,B=22,w=W0-L-Rr,h=H0-T-B;const max=Math.max(10,...pts.map(p=>p[1]));const top=Math.ceil(max/10)*10;
+ const X=i=>L+(pts.length>1?i*w/(pts.length-1):w/2),Y=v=>T+h-v/top*h;
+ const svg=el('svg',{viewBox:`0 0 ${W0} ${H0}`,role:'img','aria-label':'Words learned over time'+(sample?' (sample data)':'')+': '+pts[pts.length-1][1]+' now'});
+ for(const g of [0,.5,1]){const v=Math.round(top*g);svg.appendChild(el('line',{x1:L,x2:W0-Rr,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v))}
+ svg.appendChild(el('text',{x:L,y:H0-4},fmtDay(pts[0][0])));svg.appendChild(el('text',{x:W0-Rr,y:H0-4,'text-anchor':'end'},fmtDay(pts[pts.length-1][0])));
+ const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ svg.appendChild(el('path',{d:line+` L${X(pts.length-1)} ${T+h} L${X(0)} ${T+h} Z`,fill:'var(--c1)',opacity:.12}));
+ svg.appendChild(el('path',{d:line,fill:'none',stroke:'var(--c1)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+ const last=pts.length-1;svg.appendChild(el('circle',{cx:X(last),cy:Y(pts[last][1]),r:4,fill:'var(--c1)',stroke:'var(--card)','stroke-width':2}));
+ const cross=el('line',{y1:T,y2:T+h,stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden'}),dot=el('circle',{r:4,fill:'var(--c1)',stroke:'var(--card)','stroke-width':2,visibility:'hidden'});svg.append(cross,dot);
+ const hit=el('rect',{x:L,y:T,width:w,height:h,fill:'transparent'});svg.appendChild(hit);box.appendChild(svg);const tip=tipFor(box);
+ const move=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W0/r.width;const i=Math.max(0,Math.min(last,Math.round((sx-L)/(pts.length>1?w/(pts.length-1):1))));
+  const x=X(i),y=Y(pts[i][1]);for(const n of [cross,dot])n.setAttribute('visibility','visible');cross.setAttribute('x1',x);cross.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  tip.hidden=false;tip.textContent=fmtDay(pts[i][0])+': '+pts[i][1]+' learned';const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x*r.width/W0,tw),r.width-tw)+'px';tip.style.top=(y*r.height/H0-8)+'px'};
+ hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')})}
+const AK=[['k','knew','--c1'],['w','wrong','--c2'],['o','from options','--c3'],['d',"didn't know",'--c4']];
+function chartAnswers(){const box=$('chAnswers');box.innerHTML='';
+ const by={};for(const r of st.log){const k=dayKey(r[0]*1e3);(by[k]=by[k]||{k:0,o:0,w:0,d:0})[r[2]]++}
+ let rows=lastDays(14).map(k=>[k,by[k]||{k:0,o:0,w:0,d:0}]),sample=false;
+ if(Object.keys(by).length<3){rows=sampleAnswers();sample=true}
+ show('sampleB',sample);
+ const tot={k:0,o:0,w:0,d:0};for(const [,c] of rows)for(const [k] of AK)tot[k]+=c[k];
+ $('legB').innerHTML=AK.map(([k,t,c])=>`<span><i style="background:var(${c})"></i>${t} ${tot[k]}</span>`).join('');
+ $('noteB').textContent=sample?'Sample data: your own answers show here from now on.':'Every word answer, per day. Tap a bar for the numbers.';
+ const W0=320,H0=150,L=30,Rr=6,T=10,B=22,w=W0-L-Rr,h=H0-T-B;const max=Math.max(5,...rows.map(([,c])=>c.k+c.o+c.w+c.d));const top=Math.ceil(max/5)*5;
+ const bw=w/rows.length,Y=v=>v/top*h;
+ const svg=el('svg',{viewBox:`0 0 ${W0} ${H0}`,role:'img','aria-label':'Answers per day, last 14 days'+(sample?' (sample data)':'')+': '+AK.map(([k,t])=>tot[k]+' '+t).join(', ')});
+ for(const g of [0,.5,1]){const v=Math.round(top*g),y=T+h-Y(v);svg.appendChild(el('line',{x1:L,x2:W0-Rr,y1:y,y2:y,stroke:'var(--line)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:y+4,'text-anchor':'end'},v))}
+ svg.appendChild(el('text',{x:L,y:H0-4},fmtDay(rows[0][0])));svg.appendChild(el('text',{x:W0-Rr,y:H0-4,'text-anchor':'end'},'Today'));
+ const tip=tipFor(box);
+ rows.forEach(([k,c],i)=>{let y=T+h;const x=L+i*bw+bw*.18,bwid=bw*.64;const g=el('g');const segs=AK.filter(([a])=>c[a]>0);
+  segs.forEach(([a,,col],j)=>{const hh=Y(c[a]);const gap=j<segs.length-1?2:0;y-=hh;g.appendChild(el('rect',{x,y:y+gap/2,width:bwid,height:Math.max(0,hh-gap),rx:j===segs.length-1?3:1,fill:`var(${col})`}))});
+  const hit=el('rect',{x:L+i*bw,y:T,width:bw,height:h,fill:'transparent'});g.appendChild(hit);svg.appendChild(g);
+  const showTip=()=>{const r=svg.getBoundingClientRect();tip.hidden=false;tip.textContent=fmtDay(k)+'\n'+c.k+' knew · '+c.w+' wrong\n'+c.o+' from options · '+c.d+' didn’t know';const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max((x+bwid/2)*r.width/W0,tw),r.width-tw)+'px';tip.style.top=((T+h-Y(c.k+c.o+c.w+c.d))*r.height/H0-8)+'px'};
+  hit.addEventListener('pointerenter',showTip);hit.addEventListener('pointerdown',showTip);hit.addEventListener('pointerleave',()=>tip.hidden=true)});
+ box.appendChild(svg)}
+function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);if(c==='new')n++;else if(c==='learned')d++;else if(c!=='susp')l++}
+ $('kLearned').textContent=d;$('kLearning').textContent=l;$('kNew').textContent=n;
+ const days=new Set(st.log.map(r=>dayKey(r[0]*1e3)));let streak=0;const t=new Date();t.setHours(12,0,0,0);let ms=t.getTime();if(!days.has(dayKey(ms)))ms-=864e5;while(days.has(dayKey(ms))){streak++;ms-=864e5}
+ const today=st.log.filter(r=>dayKey(r[0]*1e3)===dayKey(Date.now())).length;
+ $('kLine').textContent=(streak?streak+'-day streak · ':'')+today+' answer'+(today===1?'':'s')+' today';
+ chartLearned();chartAnswers();
+ $('decksBox').innerHTML=decks.slice(1).map(dk=>{let a=0,b=0;for(let i=dk.a;i<dk.b;i++){const c=status(i);if(c==='learned')a++;else if(c==='learning')b++}const N=dk.b-dk.a;
+  return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
 function selectTab(name,focus){curTab=name;for(const t of tabEls){const on=t.id==='tab-'+name;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).hidden=!on;if(on&&focus)t.focus()}
- if(name==='words')list()}
+ if(name==='words')list();if(name==='progress')renderProgress()}
 function openMenu(tab){opener=document.activeElement;selectTab(tab||curTab);if(!menu.open)menu.showModal();menu.querySelector('[aria-selected=true]').focus()}
 function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
  const done=()=>{menu.classList.remove('closing');menu.close();if(opener&&opener.focus)opener.focus({preventScroll:true})};
