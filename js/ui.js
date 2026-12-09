@@ -171,7 +171,27 @@ function pickVoice(){const vs=speechSynthesis.getVoices(),n=x=>x.lang.replace('_
  for(const p of VOICE_PREF){const v=vs.find(x=>p==='es'?n(x).startsWith('es'):n(x)===p.toLowerCase());if(v)return v}return null}
 let lastSpoken='';
 const currentRate=()=>slowOn?Math.min(SLOW_RATE,speechRate*.6):speechRate;
-function speakText(t,fallback,rate){lastSpoken=t;try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=rate||currentRate();
+/* Highlight the word being read, in sentences, example sentences and stories (not single words). Uses the CSS Highlight API, so the
+   text on the page is not changed. The voice reports each word (onboundary); many Android voices don't, so then the timing is estimated. */
+let hlRun=0,hlTmr=0;
+function hlClear(){hlRun++;clearTimeout(hlTmr);if(window.CSS&&CSS.highlights)CSS.highlights.delete('spoken')}
+/* Range of characters a..b of the spoken text t, wherever t is visible right now (story paragraphs count as one text). */
+function hlRange(t,a,b){const groups=$('storyDlg').open?[[...$('stText').children]]:[[$('q')],[$('a')],[$('hintbox')]];
+ for(const g of groups){let all='';const nodes=[];
+  for(const el of g){if(!el.getClientRects().length)continue;if(all)all+=' ';const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){nodes.push([n,all.length]);all+=n.data}}
+  const at=all.indexOf(t);if(at<0)continue;
+  const pos=(i,end)=>{for(const[n,s]of nodes)if(end?i>s&&i<=s+n.length:i>=s&&i<s+n.length)return[n,i-s]};
+  const x=pos(at+a),y=pos(at+b,true);if(!x||!y)return null;const r=new Range();r.setStart(...x);r.setEnd(...y);return r}
+ return null}
+function hlWatch(u,t){hlClear();if(!(window.CSS&&CSS.highlights&&window.Highlight))return;
+ const words=[...t.matchAll(/\S+/g)];if(words.length<2)return;
+ const run=hlRun,mark=k=>{const m=words[k],r=hlRange(t,m.index,m.index+m[0].length);if(r)CSS.highlights.set('spoken',new Highlight(r));else CSS.highlights.delete('spoken')};
+ let real=false;
+ const guess=k=>{if(run!==hlRun||real||k>=words.length)return;mark(k);const w=words[k][0],pause=/[.!?…]$/.test(w)?450:/[,;:]$/.test(w)?200:0;hlTmr=setTimeout(()=>guess(k+1),(w.length*65+90+pause)/u.rate)};
+ u.addEventListener('start',()=>{if(run===hlRun)guess(0)});
+ u.addEventListener('boundary',e=>{if(run!==hlRun||(e.name&&e.name!=='word'))return;real=true;clearTimeout(hlTmr);let k=0;while(k+1<words.length&&words[k+1].index<=e.charIndex)k++;mark(k)});
+ const end=()=>{if(run===hlRun)hlClear()};u.addEventListener('end',end);u.addEventListener('error',end)}
+function speakText(t,fallback,rate){lastSpoken=t;try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=rate||currentRate();hlWatch(u,t);
  const v=fallback?null:pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=fallback?'es-ES':'es-AR';
  let started=false;u.onstart=()=>{started=true;clearTimeout(spkTmr)};
  u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true,rate);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};

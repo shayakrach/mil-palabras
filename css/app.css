@@ -233,3 +233,5 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .listenpill .slowt[aria-pressed=true] small{color:var(--pri-ink)}
 .listenpill .speak.wideS{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 16px;border-radius:999px;font-weight:600;color:var(--ink)}
 .stlisten{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.stlisten>.pri{flex:1;min-width:140px}
+/* The word being read aloud. */
+::highlight(spoken){color:var(--rust)}
