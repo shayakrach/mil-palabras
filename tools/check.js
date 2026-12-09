@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/share.js'];
 const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
