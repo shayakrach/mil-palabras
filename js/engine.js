@@ -12,9 +12,10 @@ const wstat=i=>P().stat[i]||{};
 const tricky=i=>{const c=wstat(i);return (c.w||0)+(c.d||0)>=2&&(c.w||0)+(c.d||0)>(c.k||0)};
 const bx=i=>P().box[i]||0, sus=i=>false;
 const status=i=>sus(i)?'susp':!P().seen[i]?'new':bx(i)>=CFG.LEARNED_BOX?'learned':'learning';
-/* Topic filter (empty = all words). A topic overrides the batch of 100. */
+/* Topic filter: any number of topics at once (empty = all words). Topics override the batch of 100. */
 const topicOf=id=>TOPICS.find(t=>t.id===id)||null;
-const topicWords=()=>{const t=topicOf(topic);return t?t.i.map(i=>W[i]).filter(Boolean):null};
+const topicIdx=ids=>[...new Set(ids.flatMap(id=>(topicOf(id)||{i:[]}).i))].sort((a,b)=>a-b);
+const topicWords=()=>topics.length?topicIdx(topics).map(i=>W[i]).filter(Boolean):null;
 const pool=()=>(topicWords()||W.slice(decks[deck].a,decks[deck].b)).filter(w=>!sus(w.i));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 
