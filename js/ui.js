@@ -15,7 +15,7 @@ function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
  chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
- chips($('rates'),RATES,speechRate,k=>speechRate=+k,()=>{logSettings();saveUI();renderChips();speakText('¿Cómo estás? Esta es mi voz.')});
+ chips($('rates'),RATES,speechRate,k=>speechRate=+k,()=>{logSettings();saveUI();renderChips();speakText('¿Cómo estás? Esta es mi voz.',false,speechRate)});
  chips($('misses'),[[4,'4 s'],[10,'10 s'],[30,'30 s'],[60,'60 s'],[0,'Manual']],missWait,k=>missWait=+k,()=>{logSettings();saveUI();renderChips()});
  chips($('ctxs'),[[1,'On'],[0,'Off']],ctxOn?1:0,k=>ctxOn=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('guards'),[[0,'Off'],[20,'20'],[40,'40'],[60,'60']],guardN,k=>guardN=+k,()=>{logSettings();saveUI();renderChips();stats()});
@@ -161,7 +161,7 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
 function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
  rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
 $('sqOpt').onclick=()=>selfRate(false);
-function say(manual,rate){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i,...(rate?{extra:{slow:1}}:{})});save()}speakText(cur.es,false,rate)}
+function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i,...(slowOn?{extra:{slow:1}}:{})});save()}speakText(cur.es)}
 /* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
    and needs a Spanish voice. So: cancel only if something is playing and wait a moment, pick an es voice, and tell the
    person (on a listen card) to tap the speaker when it did not start or was blocked. */
@@ -169,7 +169,9 @@ let spkTmr=0;
 function speakHelp(msg){if(cur&&lis&&!answerShown())$('note').textContent=msg}
 function pickVoice(){const vs=speechSynthesis.getVoices(),n=x=>x.lang.replace('_','-').toLowerCase();
  for(const p of VOICE_PREF){const v=vs.find(x=>p==='es'?n(x).startsWith('es'):n(x)===p.toLowerCase());if(v)return v}return null}
-function speakText(t,fallback,rate){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=rate||speechRate;
+let lastSpoken='';
+const currentRate=()=>slowOn?Math.min(SLOW_RATE,speechRate*.6):speechRate;
+function speakText(t,fallback,rate){lastSpoken=t;try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=rate||currentRate();
  const v=fallback?null:pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=fallback?'es-ES':'es-AR';
  let started=false;u.onstart=()=>{started=true;clearTimeout(spkTmr)};
  u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true,rate);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};
@@ -178,7 +180,13 @@ function speakText(t,fallback,rate){try{const ss=speechSynthesis,u=new SpeechSyn
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
 function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
 function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI();logSettings()}
-$('say').onclick=()=>say(true);$('slow').onclick=()=>say(true,SLOW_RATE);
+$('say').onclick=()=>say(true);
+/* Turtle: an on/off switch for slow speech, on the card and in Stories. Tapped while something is being read, it starts that text again at the new speed. */
+function showSlow(){for(const b of document.querySelectorAll('.slowt'))b.setAttribute('aria-pressed',String(slowOn))}
+function toggleSlow(){const ss=window.speechSynthesis,playing=!!ss&&(ss.speaking||ss.pending);slowOn=!slowOn;showSlow();saveUI();logSettings();
+ if(playing&&lastSpoken)speakText(lastSpoken);else if(slowOn&&!$('storyDlg').open)say(true)}
+for(const b of document.querySelectorAll('.slowt'))b.onclick=toggleSlow;
+showSlow();
 $('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'||$('a').classList.contains('show')))say()};
 $('auto').setAttribute('aria-pressed',String(auto));
 
@@ -367,5 +375,5 @@ $('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cons
 $('topicDlg').addEventListener('cancel',e=>{e.preventDefault();closeTopics()});
 $('topicDlg').addEventListener('click',e=>{if(e.target===$('topicDlg'))closeTopics()});
 renderTopics();
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,meet,guardN,ctxOn});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,slowOn,topics,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();

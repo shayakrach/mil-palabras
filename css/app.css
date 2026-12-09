@@ -224,3 +224,5 @@ dialog#storyDlg::backdrop{background:rgba(42,26,20,.5)}
 .stnote{min-height:22px;margin:0;font-weight:600}
 dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{animation:tsOut .16s ease-in forwards}
 @media(prefers-reduced-motion:reduce){dialog#storyDlg[open],dialog#storyDlg.closing{animation:none}}
+.speak.slowt[aria-pressed=true]{background:var(--pri);box-shadow:0 0 0 3px var(--rust)}
+.stbtns.stlisten{grid-template-columns:44px 1fr 1fr;align-items:center}
