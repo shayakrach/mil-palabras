@@ -15,6 +15,7 @@ function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
  chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
+ chips($('rates'),RATES,speechRate,k=>speechRate=+k,()=>{logSettings();saveUI();renderChips();speakText('¿Cómo estás? Esta es mi voz.')});
  chips($('misses'),[[4,'4 s'],[10,'10 s'],[30,'30 s'],[60,'60 s'],[0,'Manual']],missWait,k=>missWait=+k,()=>{logSettings();saveUI();renderChips()});
  chips($('ctxs'),[[1,'On'],[0,'Off']],ctxOn?1:0,k=>ctxOn=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('guards'),[[0,'Off'],[20,'20'],[40,'40'],[60,'60']],guardN,k=>guardN=+k,()=>{logSettings();saveUI();renderChips();stats()});
@@ -167,7 +168,7 @@ let spkTmr=0;
 function speakHelp(msg){if(cur&&lis&&!answerShown())$('note').textContent=msg}
 function pickVoice(){const vs=speechSynthesis.getVoices(),n=x=>x.lang.replace('_','-').toLowerCase();
  for(const p of VOICE_PREF){const v=vs.find(x=>p==='es'?n(x).startsWith('es'):n(x)===p.toLowerCase());if(v)return v}return null}
-function speakText(t,fallback){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=.9;
+function speakText(t,fallback){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=speechRate;
  const v=fallback?null:pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=fallback?'es-ES':'es-AR';
  let started=false;u.onstart=()=>{started=true;clearTimeout(spkTmr)};
  u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};
@@ -347,5 +348,5 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet,guardN,ctxOn});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();

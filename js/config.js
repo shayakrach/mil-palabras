@@ -11,7 +11,8 @@ const CFG={
  KNOWN_MISS_MAX_S:10, /* longest wait after a miss on a word you already know */
  DAY_MS:864e5};
 /* Defaults of the settings (what is saved from the menu overrides them). */
-const DEFAULTS={goalN:20,lapseX:2,missWait:30,guardN:40,brakeN:0,capN:0};
+const RATES=[[0.5,'0.5×'],[0.6,'0.6×'],[0.7,'0.7×'],[0.8,'0.8×'],[0.9,'0.9×'],[1,'1×']]; /* speaking speed of the Spanish voice (slower is the point) */
+const DEFAULTS={goalN:20,lapseX:2,missWait:30,speechRate:0.9,guardN:40,brakeN:0,capN:0};
 const KEY='milpalabras-v1';
 /* Log columns. One row per event, so the whole history can be loaded into a table or database later. */
 const LOGF=['time','session','event','dir','mode','deck','item','result','stepBefore','stepAfter','responseMs','sinceLastMs','audioPlays','extra'];
