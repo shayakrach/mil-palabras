@@ -1,0 +1,9 @@
+{"stories":[{"id":"T1","title":"El día de Ana","level":"easy",
+"es":["Ana es una mujer de España. Ella tiene una casa grande en la ciudad.","Hoy es lunes, y Ana va al trabajo en tren. Su hijo come pan y bebe leche en la cocina.","Por la tarde, Ana toma un café con su amigo. Por la noche, ella está en casa con su familia. Ella está muy feliz."],
+"questions":[
+{"q":"Where is Ana from?","options":["Mexico","Spain","Argentina","Italy"],"a":1},
+{"q":"What day is it in the story?","options":["Sunday","Friday","Monday","Wednesday"],"a":2},
+{"q":"How does Ana go to work?","options":["By car","By bus","On foot","By train"],"a":3},
+{"q":"What does her son have in the kitchen?","options":["Bread and milk","Coffee and eggs","Rice and meat","Fruit and water"],"a":0},
+{"q":"Who does Ana have coffee with?","options":["Her mother","Her friend","Her son","Her boss"],"a":1},
+{"q":"How does Ana feel at the end of the day?","options":["Tired","Sad","Happy","Angry"],"a":2}]}]}
