@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.38.1</title>
+<title>Mil palabras v1.39.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -210,7 +210,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 </style><script>try{var t=JSON.parse(localStorage.getItem('milpalabras-v1-ui')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="artSun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--art-sun1)"/><circle cx="100" cy="100" r="54" fill="var(--art-sun2)"/></symbol><symbol id="artHills" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 22C40 -6 80 0 120 20S180 34 200 14V60H0Z" fill="var(--art-hill1)"/><path d="M0 44C50 22 100 30 150 48S190 55 200 42V60H0Z" fill="var(--art-hill2)"/></symbol></defs></svg>
 <svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.38.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.39.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mQuick" class="linkbtn">Just 5 cards ›</button><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -273,6 +273,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <p class="hint" style="text-align:center;margin-top:10px">Progress for <b id="progDir"></b> · change direction in Settings</p>
 <div class="kpis"><div class="kpi"><b id="kLearned">0</b><span>learned</span></div><div class="kpi"><b id="kLearning">0</b><span>learning</span></div><div class="kpi"><b id="kNew">0</b><span>new</span></div></div>
 <p class="hint" id="kLine" style="text-align:center"></p>
+<div class="pcard" id="weekCard"><div class="chead"><h3>Last 7 days</h3></div><div class="kpis" id="weekK"></div><p class="hint" id="weekNote"></p></div>
 <div class="pcard"><div class="chead"><h3>Words learned</h3><span class="sample hide" id="sampleA">Sample</span></div><div class="chart" id="chLearned"></div><p class="hint" id="noteA"></p></div>
 <div class="pcard"><div class="chead"><h3>Answers, last 14 days</h3><span class="sample hide" id="sampleB">Sample</span></div><div class="legend" id="legB"></div><div class="chart" id="chAnswers"></div><p class="hint" id="noteB"></p></div>
 <div class="pcard" id="sentCard"><div class="chead"><h3>Sentences</h3><span class="hint" id="sentTot" style="margin:0"></span></div><div class="legend"><span><i style="background:var(--c3)"></i>learned</span><span><i style="background:var(--c3s)"></i>learning</span></div><div id="sentBox"></div><p class="hint" id="sentNote"></p></div>
@@ -743,12 +744,20 @@ function chartAnswers(){const box=$('chAnswers');box.innerHTML='';
   const showTip=()=>{const r=svg.getBoundingClientRect();tip.hidden=false;tip.textContent=fmtDay(k)+'\n'+c.k+' knew · '+c.w+' wrong\n'+c.o+' from options · '+c.d+' didn’t know';const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max((x+bwid/2)*r.width/W0,tw),r.width-tw)+'px';tip.style.top=((T+h-Y(c.k+c.o+c.w+c.d))*r.height/H0-8)+'px'};
   hit.addEventListener('pointerenter',showTip);hit.addEventListener('pointerdown',showTip);hit.addEventListener('pointerleave',()=>tip.hidden=true)});
  box.appendChild(svg)}
+/* Last 7 days (v1.39.0), from the log, for the current direction: answers, share right, words that reached learned, days practised, trickiest words. */
+function weekSummary(){const from=Date.now()-7*864e5,A=st.log.filter(r=>r[2]==='answer'&&r[3]===dir&&r[0]>=from&&typeof r[6]==='number');
+ const days=new Set(A.map(r=>dayKey(r[0]))),ok=A.filter(r=>r[7]==='k'||r[7]==='o').length,got=new Set(A.filter(r=>r[8]<3&&r[9]>=3).map(r=>r[6]));
+ const miss={};for(const r of A)if(r[7]==='w'||r[7]==='d')miss[r[6]]=(miss[r[6]]||0)+1;
+ const top=Object.entries(miss).filter(e=>e[1]>=2&&W[e[0]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const kp=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>';
+ $('weekK').innerHTML=A.length?kp(A.length,'answers')+kp(Math.round(ok/A.length*100)+'%','right')+kp(got.size,'reached learned'):'';
+ $('weekNote').textContent=A.length?'Practised on '+days.size+' of the last 7 days.'+(top.length?' Trickiest: '+top.map(e=>W[e[0]].es+' (missed '+e[1]+'×)').join(', ')+'.':' No word was missed twice.'):'No answers in the last 7 days yet. Do a round of Just 5 cards.'}
 function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);if(c==='new')n++;else if(c==='learned')d++;else if(c!=='susp')l++}
  $('kLearned').textContent=d;$('kLearning').textContent=l;$('kNew').textContent=n;
  const ans=st.log.filter(r=>r[2]==='answer'),days=new Set(ans.map(r=>dayKey(r[0])));let streak=0;const t=new Date();t.setHours(12,0,0,0);let ms=t.getTime();if(!days.has(dayKey(ms)))ms-=864e5;while(days.has(dayKey(ms))){streak++;ms-=864e5}
  const today=ans.filter(r=>dayKey(r[0])===dayKey(Date.now())).length;
  $('progDir').textContent=dir==='es'?'Spanish → English':'English → Spanish';$('kLine').textContent=(streak?streak+'-day streak · ':'')+today+' answer'+(today===1?'':'s')+' today';
- chartLearned();chartAnswers();
+ weekSummary();chartLearned();chartAnswers();
  {const SL=getSL(),A=st.log.filter(r=>r[2]==='answer'&&r[3]===dir&&typeof r[6]==='string');let k=0,o=0,w=0,dd=0;for(const r of A){if(r[7]==='k')k++;else if(r[7]==='w')w++;else if(r[7]==='d')dd++;else o++}
   const sc=sentCounts(SL);$('sentTot').textContent=sc.d+' / '+SL.length+' learned';
   $('sentBox').innerHTML=['easy','medium','hard'].map(L=>{const xs=SL.filter(x=>lvl(x)===L),c=sentCounts(xs),N=xs.length||1;
