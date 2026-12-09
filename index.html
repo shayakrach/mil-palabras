@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.33.0</title>
+<title>Mil palabras v1.35.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -209,7 +209,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 </style><script>try{var t=JSON.parse(localStorage.getItem('milpalabras-v1-ui')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="artSun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--art-sun1)"/><circle cx="100" cy="100" r="54" fill="var(--art-sun2)"/></symbol><symbol id="artHills" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 22C40 -6 80 0 120 20S180 34 200 14V60H0Z" fill="var(--art-hill1)"/><path d="M0 44C50 22 100 30 150 48S190 55 200 42V60H0Z" fill="var(--art-hill2)"/></symbol></defs></svg>
 <svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.33.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.35.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -247,6 +247,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div><p class="hint">Each direction keeps its own progress. Switching starts the other direction from its own start.</p></section>
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
 <section><h3 id="hMiss">Wait after a miss</h3><div class="chips" id="misses" role="group" aria-labelledby="hMiss"></div><p class="hint">After a wrong answer or Don't know, the right answer stays this long (seconds). Tap Continue to skip the wait. Manual = it waits until you tap Continue.</p></section>
+<section><h3 id="hGuard">Pause new words when behind</h3><div class="chips" id="guards" role="group" aria-labelledby="hGuard"></div><p class="hint">When this many words are unfinished (steps 0–1), no new word is started until you review some; the header says so. Off = new words keep coming.</p></section>
 <section><h3 id="hMeet">Meet new words first</h3><div class="chips" id="meets" role="group" aria-labelledby="hMeet"></div><p class="hint">A new word first shows its answer, example sentence and sound with a Got it button, and is quizzed a few cards later. Off = a new word is quizzed straight away.</p></section>
 <section><h3 id="hListen">Listen-only sentences</h3><div class="chips" id="listens" role="group" aria-labelledby="hListen"></div><p class="hint">For sentences you have learned (Spanish → English), the sentence is only played, not shown. Say what it means, then check. Show text is allowed but caps the grade at Barely.</p></section>
 <section><h3 id="hTheme">Appearance</h3><div class="chips" id="themes" role="group" aria-labelledby="hTheme"></div><p class="hint">Auto follows your phone. Light or Dark stays as you choose.</p></section>
@@ -315,12 +316,12 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0,goalN=20,revQ=null,theme='auto',listen=true,lis=false,peeked=false,missWait=30,meet=true,meetOn=false;
+const DEF_W={due:60,new:25,learn:15};let pickW={...DEF_W},brakeN=0,capN=0,goalN=20,revQ=null,theme='auto',listen=true,lis=false,peeked=false,missWait=30,meet=true,meetOn=false,guardN=40;
 let mode='words',lapseX=2,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 const RIGHT_MS=700,SELF_MS=3000;const wrongMs=()=>missWait*1000;
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20;theme=['light','dark'].includes(p.theme)?p.theme:'auto';listen=p.listen!==false;meet=p.meet!==false;missWait=[0,4,10,30,60].includes(+p.missWait)&&p.missWait!==undefined?+p.missWait:30}catch(e){}
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:2;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:0;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:0;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:20;theme=['light','dark'].includes(p.theme)?p.theme:'auto';listen=p.listen!==false;meet=p.meet!==false;guardN=[0,20,40,60].includes(+p.guardN)&&p.guardN!==undefined?+p.guardN:40;missWait=[0,4,10,30,60].includes(+p.missWait)&&p.missWait!==undefined?+p.missWait:30}catch(e){}
 applyTheme();
-const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet}))}catch(e){}};
+const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet,guardN}))}catch(e){}};
 const $=id=>document.getElementById(id);
 const show=(id,on)=>$(id).classList.toggle('hide',!on);
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -358,6 +359,7 @@ function renderChips(){
  chips($('dirs'),dirs,dir,k=>dir=k,go);
  chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
  chips($('misses'),[[4,'4 s'],[10,'10 s'],[30,'30 s'],[60,'60 s'],[0,'Manual']],missWait,k=>missWait=+k,()=>{logSettings();saveUI();renderChips()});
+ chips($('guards'),[[0,'Off'],[20,'20'],[40,'40'],[60,'60']],guardN,k=>guardN=+k,()=>{logSettings();saveUI();renderChips();stats()});
  chips($('meets'),[[1,'On'],[0,'Off']],meet?1:0,k=>meet=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('listens'),[[1,'On'],[0,'Off']],listen?1:0,k=>listen=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('themes'),[['auto','Auto'],['light','Light'],['dark','Dark']],theme,k=>theme=k,()=>{applyTheme();logSettings();saveUI();renderChips()});
@@ -380,7 +382,7 @@ function pickCalc(p,B,S,words){const now=Date.now();
  const due=p.filter(x=>S[x.k]&&(B[x.k]||0)<5&&now>=S[x.k]+GAP[B[x.k]||0]),ds=new Set(due);
  const fresh=p.filter(x=>!S[x.k]),learn=p.filter(x=>S[x.k]&&(B[x.k]||0)<3&&!ds.has(x));
  let wn=pickW.new;
- if(words){const un=p.filter(x=>S[x.k]&&(B[x.k]||0)<2).length;if(capN&&newToday()>=capN)wn=0;else if(brakeN)wn*=Math.max(.1,1-un/brakeN)}
+ if(words){const un=p.filter(x=>S[x.k]&&(B[x.k]||0)<2).length;if(guardN&&un>=guardN)wn=0;else if(capN&&newToday()>=capN)wn=0;else if(brakeN)wn*=Math.max(.1,1-un/brakeN)}
  return{lists:[due,fresh,learn],w:[pickW.due,wn,pickW.learn]}}
 function pickGen(p,B,S,words){if(!p.length)return null;
  if(p.length>1)p=p.filter(x=>x!==cur);/* never show the same card twice in a row */
@@ -462,7 +464,7 @@ function next(){meetOn=false;clearTimeout(tmr);clearInterval(tick);hinted=false;
    changes, app opened / hidden / shown, backup and reset (restore rows only in older logs). */
 const SESSION=Date.now().toString(36);let cardT=0,audioN=0,revealMs=null,lastSet='';
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
-function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
+function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet,guardN});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
 function rec(g,kind,extra){if(cur.s&&peeked&&g>1)g=1;const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P().seen;let b=B[cur.k]||0;const b0=b;const since=Se[cur.k]?Date.now()-Se[cur.k]:null;
  /* Answer counts per word (stat, by number) and per sentence (sstat, by ID). */
  if(kind){const T=cur.s?P().sstat:P().stat,key=cur.s?cur.id:cur.k;const c=T[key]||(T[key]={});c[kind]=(c[kind]||0)+1}
@@ -571,6 +573,9 @@ function missedWords(){const t=new Date();t.setHours(0,0,0,0);const from=t.getTi
  return Object.keys(last).filter(i=>(last[i]==='w'||last[i]==='d')&&W[i]&&!sus(+i)).map(Number)}
 function revBtn(){const b=$('mRev'),n=missedWords().length;
  b.textContent=revQ?'Leave mistakes ✕':'Review '+n+' mistake'+(n===1?'':'s')+' ›';b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
+/* Backlog guard (v1.35.0): with guardN or more words at steps 0-1, no new word is started until some are reviewed. */
+function unfinished(){const B=P().box,Se=P().seen;return pool().filter(x=>Se[x.k]&&(B[x.k]||0)<2).length}
+function guardActive(){return mode==='words'&&!revQ&&guardN>0&&unfinished()>=guardN}
 function stats(){goalLine();revBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
@@ -580,6 +585,7 @@ function stats(){goalLine();revBtn();let n=0,l=0,d=0,s=0;for(const w of W){const
  const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
  const v=S?scs:deck?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:deck?decks[deck].b-decks[deck].a:tot;
  $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
+ if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
  $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
@@ -747,7 +753,7 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet,guardN});save();
 renderChips();stats();next();bkShow();
 }
 </script>
