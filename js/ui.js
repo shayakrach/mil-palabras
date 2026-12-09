@@ -196,15 +196,15 @@ function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goa
  if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
 function revBtn(){$('mQuick').textContent=quick?'Stop 5 cards ✕':'Just 5 cards ›';const b=$('mRev'),n=missedWords().length;
  b.textContent=revQ?'Leave mistakes ✕':'Review '+n+' mistake'+(n===1?'':'s')+' ›';b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
-function stats(){goalLine();revBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
+function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode==='sent');let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
  document.body.classList.toggle('sentmode',S);document.body.classList.toggle('revmode',!!revQ);
  /* The header counts what you are practising: the chosen batch of 100 words, or the chosen sentence level. */
- let bn=0,bl=0,bd=0;if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
+ const TW=topicWords();let bn=0,bl=0,bd=0;if(TW)for(const w of TW){const c=status(w.i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}else if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
  const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
- const v=S?scs:deck?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:deck?decks[deck].b-decks[deck].a:tot;
- $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
+ const v=S?scs:(TW||deck)?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:TW?TW.length:deck?decks[deck].b-decks[deck].a:tot;
+ $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?'Topic: '+topicOf(topic).n+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
  if(quick&&!revQ)$('progSub').textContent='Just 5 cards · '+(quick.left>0?quick.left+' left':'done');
  else if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
  $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
@@ -349,5 +349,7 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,meet,guardN,ctxOn});save();
+$('topicSel').innerHTML='<option value="">All words</option>'+TOPICS.map(t=>'<option value="'+t.id+'">'+esc(t.n)+' ('+t.i.length+')</option>').join('');$('topicSel').value=topic;
+$('topicSel').onchange=()=>{topic=$('topicSel').value;revQ=null;logSettings();saveUI();stats();renderChips();next()};
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topic,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();

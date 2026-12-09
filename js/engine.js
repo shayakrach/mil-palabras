@@ -12,7 +12,10 @@ const wstat=i=>P().stat[i]||{};
 const tricky=i=>{const c=wstat(i);return (c.w||0)+(c.d||0)>=2&&(c.w||0)+(c.d||0)>(c.k||0)};
 const bx=i=>P().box[i]||0, sus=i=>false;
 const status=i=>sus(i)?'susp':!P().seen[i]?'new':bx(i)>=CFG.LEARNED_BOX?'learned':'learning';
-const pool=()=>W.slice(decks[deck].a,decks[deck].b).filter(w=>!sus(w.i));
+/* Topic filter (empty = all words). A topic overrides the batch of 100. */
+const topicOf=id=>TOPICS.find(t=>t.id===id)||null;
+const topicWords=()=>{const t=topicOf(topic);return t?t.i.map(i=>W[i]).filter(Boolean):null};
+const pool=()=>(topicWords()||W.slice(decks[deck].a,decks[deck].b)).filter(w=>!sus(w.i));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 
 /* The three weights always add up to 100: moving one rescales the other two in proportion. */
