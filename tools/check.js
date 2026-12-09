@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js'];
 const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
@@ -78,6 +78,21 @@ try {
     if (new Set(t.i).size !== t.i.length) fail(`data/topics.js: topic "${t.n}" lists a word twice.`);
   });
 } catch (e) { fail('data/topics.js: ' + e.message); }
+
+// 1d. Story files: listed in stories/index.json, each story has a title, text and multiple-choice questions with a valid answer.
+try {
+  const idx = JSON.parse(read('stories/index.json'));
+  const sids = new Set();
+  (idx.files || []).forEach(name => {
+    let d; try { d = JSON.parse(read('stories/' + name)); } catch (e) { fail(`stories/${name}: ${e.message}`); return; }
+    (d.stories || []).forEach(s => {
+      if (sids.has(s.id)) fail(`stories/${name}: story id "${s.id}" appears twice.`); sids.add(s.id);
+      if (!s.title || !Array.isArray(s.es) || !s.es.length) fail(`stories/${name}: story ${s.id} needs a title and text.`);
+      if (!Array.isArray(s.questions) || !s.questions.length) fail(`stories/${name}: story ${s.id} needs questions.`);
+      (s.questions || []).forEach((q, k) => { if (!q.q || !Array.isArray(q.options) || q.options.length < 2 || !Number.isInteger(q.a) || q.a < 0 || q.a >= q.options.length) fail(`stories/${name}: story ${s.id} question ${k + 1} is not valid (needs q, options, and a valid answer index a).`); });
+    });
+  });
+} catch (e) { fail('stories/index.json: ' + e.message); }
 
 // 2. The three version numbers agree.
 const v = versions(html, sw);

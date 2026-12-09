@@ -208,3 +208,19 @@ dialog#topicDlg::backdrop{background:rgba(42,26,20,.5)}
 dialog#topicDlg[open]{animation:tsIn .22s ease-out}dialog#topicDlg.closing{animation:tsOut .16s ease-in forwards}dialog#topicDlg[open]::backdrop{animation:fadeIn .22s ease-out}
 @keyframes tsIn{from{transform:translateY(40px);opacity:0}}@keyframes tsOut{to{transform:translateY(40px);opacity:0}}
 @media(prefers-reduced-motion:reduce){dialog#topicDlg[open],dialog#topicDlg.closing,dialog#topicDlg[open]::backdrop{animation:none}}
+
+.pills .seg{grid-template-columns:repeat(3,auto)}
+@media(max-width:340px){.pills .seg{grid-template-columns:1fr}}
+.pills .seg button#mStory{color:var(--rust)}
+dialog#storyDlg{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0}
+dialog#storyDlg::backdrop{background:rgba(42,26,20,.5)}
+@media(min-width:640px){dialog#storyDlg{max-width:600px;margin:auto;border-radius:24px;height:auto;min-height:60vh;max-height:85dvh}}
+.stbox{padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px}.sthead{display:flex;align-items:center;gap:8px}.sthead h2{flex:1;margin:0;font-size:20px;text-align:center}.sthead button{min-width:44px}
+.hide{display:none!important}
+.strow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;padding:12px 16px;margin-bottom:8px;text-align:left}.strow span{font-size:13px;color:var(--muted)}
+.sttext p{font-size:19px;line-height:1.6;margin:0 0 12px}.stbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stqn{margin:0;color:var(--muted);font-size:14px;font-weight:600}#stQtext{margin:0 0 4px;font-size:20px}.stopts{display:grid;gap:8px}
+.stopts button{text-align:left;padding:10px 16px}.stopts button.right{background:color-mix(in srgb,var(--ok,#3f9d6b) 30%,var(--card));border-color:var(--ok,#3f9d6b);opacity:1}.stopts button.wrong{background:color-mix(in srgb,#d9534f 25%,var(--card));border-color:#d9534f;opacity:1}
+.stnote{min-height:22px;margin:0;font-weight:600}
+dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{animation:tsOut .16s ease-in forwards}
+@media(prefers-reduced-motion:reduce){dialog#storyDlg[open],dialog#storyDlg.closing{animation:none}}
