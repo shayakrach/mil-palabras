@@ -5,6 +5,7 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 ## Files (split into code, rules and data in v1.40.0 – Shay: "clear separation between the code base and the business logic")
 Still one page, still offline (plain `<script src>` files, no build step, no modules; they share one global scope, so **load order matters**, see `index.html`).
 - `index.html` – only the page: HTML structure and the `<script>` tags. `css/app.css` – all styling.
+- `data/topics.js` – `TOPICS`, word lists by subject (see Topics below).
 - `data/words.js` – `RAW`, the 1,000 words (`"spanish|english"`, ordered by frequency, exactly 1,000, no duplicates). `data/examples.js` – `EX`, one simple example sentence per word (same order; the Check validates 1,000 entries and that each contains its word). Content only, no logic.
 - `js/config.js` – every tunable number and list: `CFG` (learned step 3, recall step 2, last step 5, clue cap 2, deck size 100, first-100 context words, Just 5 cards = 5, summary days 7, known-word miss wait 10 s, day length), `DEFAULTS` (daily goal 20, forgive misses 2, miss wait 30, backlog guard 40, brake/cap Off), `GAP` (the 6 step gaps), `DEF_W` (60/25/15), `RIGHT_MS`/`SELF_MS`, `LEVELS`, `dirs`, `filters`, `STATK`, `LOGF`, `VOICE_PREF`, `KEY`. **To change a rule, change it here.**
 - `js/state.js` – the runtime state shared by all files (current card, mode, direction, settings values).
@@ -17,9 +18,9 @@ Still one page, still offline (plain `<script src>` files, no build step, no mod
 - `sentences/` – the sentence files, kept apart from the app: `index.json` (`{"files":[...]}`) lists them, each file is `{"sentences":[...]}`. Adding a sentence file is not an app change: no version bump. `sentences/starter.json` holds the three starter sentences that used to be built into the HTML.
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.42.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.42.0`
-2. `index.html` header badge – `<span class="ver">v1.42.0</span>`
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.43.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.43.0`
+2. `index.html` header badge – `<span class="ver">v1.43.0</span>`
 3. `sw.js` `VERSION` – `'mp-v1.42.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `css/`, `data/`, `js/`, `sw.js`, `manifest.json` or the icons:
@@ -52,6 +53,7 @@ Follow musiclingo:
 - Right pick, simplified (v1.27.0, Shay: "too much to read… the default is that I knew it"): the note is just "Right!", a 3 s bar fills and the word counts as **knew** and moves on by itself (logged `selfRated:auto`); the one button, **I needed the options** (key O/2), grades it like Hard (stays at its step, counted "from options", `selfRated:options`). This replaces the v1.21.0 big "I knew it" button and the timeout-counts-as-Not-sure rule; recognising the answer among four options therefore counts as knowing it unless Shay says otherwise. A clue still caps the step.
 - Answer counts per word (v1.7.0) in progress `stat`: `{index: {k: knew, o: from options, w: wrong, d: didn't know}}`. Flashcards/recall: Again = wrong, Hard/Knew it = knew; Don't know = didn't know. Sentences aren't counted. Shown under each word in the Words tab; the **Tricky** filter lists words with wrong + didn't know ≥ 2 and more than knew.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
+- Topics (v1.43.0, Shay: learn by subject – weekdays, colors, animals – with an easy filter on the main page, always able to fall back to all): `data/topics.js` `TOPICS` = `{id, n, i:[word numbers]}` (17 topics picked by hand from the 1,000 words; the Check validates ids, numbers 0–999, ≥5 words). A **Topic** dropdown (`#topicSel`, "All words" first) sits under the Words / Sentences switch, Words mode only; UI state `topic` ('' = all). A topic overrides the batch of 100: `pool()` = the topic's words, the header reads `Topic: Colors · 8 words` and counts only them; choosing one leaves the mistakes review. New words in a topic still start with a meet card. Logged in `settings` rows. Sentences are not filtered by topic.
 - Sentence repeats (v1.42.0, Shay: a sentence he is unsure of kept coming back): in Sentences mode a sentence is shown at most twice within the last 8 sentence cards (`CFG.SENT_REPEAT_MAX` / `SENT_REPEAT_WINDOW`, `recentS` in engine.js), unless it is the only choice. Words are unchanged.
 - Speaking speed (v1.41.0, Shay: adjust the listening speed, slower): Settings → Speaking speed 0.5×–1× (`speechRate`, default 0.9, list `RATES` in config.js, UI state); `speakText` uses it for every Spanish playback; tapping a speed plays a sample.
 - Spanish voice (v1.31.0, Shay: "make the Spanish speaking Argentinian"): speech asks for `es-AR`; `pickVoice()` takes the phone's es-AR voice if it has one, else es-419, es-US, es-MX, then any Spanish voice; if the phone refuses the language it retries once with es-ES. Android's Google voices often have no es-AR, so the result may be a Latin American voice, not a true Argentine one.

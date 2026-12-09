@@ -195,3 +195,4 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
+.topicrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px}.topicrow label{font-size:14px;font-weight:600;color:var(--muted)}.topicrow select{min-height:44px;max-width:70%;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 14px}.topicrow select:focus-visible{outline:3px solid var(--rust);outline-offset:2px}.topicrow.hide{display:none}

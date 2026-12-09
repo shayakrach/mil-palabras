@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js'];
 const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
@@ -66,6 +66,18 @@ else {
     });
   }
 }
+
+// 1c. Topics: unique ids, every word number is a real word, at least 5 words each.
+try {
+  const T = new vm.Script(read('data/topics.js') + ';TOPICS', { filename: 'data/topics.js' }).runInNewContext({});
+  const ids = new Set();
+  T.forEach(t => {
+    if (ids.has(t.id)) fail(`data/topics.js: topic id "${t.id}" appears twice.`); ids.add(t.id);
+    if (t.i.length < 5) fail(`data/topics.js: topic "${t.n}" has only ${t.i.length} words (minimum 5).`);
+    t.i.forEach(i => { if (!Number.isInteger(i) || i < 0 || i > 999) fail(`data/topics.js: topic "${t.n}" has an invalid word number ${i}.`); });
+    if (new Set(t.i).size !== t.i.length) fail(`data/topics.js: topic "${t.n}" lists a word twice.`);
+  });
+} catch (e) { fail('data/topics.js: ' + e.message); }
 
 // 2. The three version numbers agree.
 const v = versions(html, sw);
