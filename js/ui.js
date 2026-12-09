@@ -1,0 +1,351 @@
+/* Screen: everything that touches the page (cards, menu, charts, buttons, speech) and the start-up at the end. The rules live in engine.js. */
+applyTheme();
+const $=id=>document.getElementById(id);
+const show=(id,on)=>$(id).classList.toggle('hide',!on);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function chips(el,items,val,set,after){el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const had=b===document.activeElement;set(k);after();const n=el.querySelector(`[data-k="${k}"]`);if(n&&had)n.focus()}}
+const wIds=[['wDue','due'],['wNew','new'],['wLearn','learn']];
+function applyTheme(){document.documentElement.style.colorScheme=theme==='auto'?'':theme;const mt=[...document.querySelectorAll('meta[name=theme-color]')];mt.forEach(m=>m.removeAttribute('media'));if(mt[0])mt[0].content=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'#1a1411':'#fbf3ee';for(const m of mt.slice(1))m.remove()}
+function syncW(){for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]+'%'}}
+function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,2].map(i=>c.lists[i].length&&c.w[i]>0?c.w[i]:0),T=t[0]+t[1]+t[2],pc=i=>T?Math.round(t[i]/T*100):0;
+ $('pickInfo').textContent='Right now in Words: '+c.lists[0].length+' due, '+c.lists[1].length+' new, '+c.lists[2].length+' learning. Next card: due '+pc(0)+'%, new '+pc(1)+'%, learning '+pc(2)+'%. New words started today: '+newToday()+(capN?' of '+capN:'')+'.'}
+for(const [id,k] of wIds){$(id).oninput=()=>{setW(k,+$(id).value);syncW();renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
+$('wReset').onclick=()=>{pickW={...DEF_W};syncW();renderPickInfo();logSettings();saveUI()};
+function renderChips(){
+ const go=()=>{logSettings();saveUI();renderChips();stats();next()};
+ chips($('dirs'),dirs,dir,k=>dir=k,go);
+ chips($('decks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k;mode='words'},go);
+ chips($('misses'),[[4,'4 s'],[10,'10 s'],[30,'30 s'],[60,'60 s'],[0,'Manual']],missWait,k=>missWait=+k,()=>{logSettings();saveUI();renderChips()});
+ chips($('ctxs'),[[1,'On'],[0,'Off']],ctxOn?1:0,k=>ctxOn=+k===1,()=>{logSettings();saveUI();renderChips()});
+ chips($('guards'),[[0,'Off'],[20,'20'],[40,'40'],[60,'60']],guardN,k=>guardN=+k,()=>{logSettings();saveUI();renderChips();stats()});
+ chips($('meets'),[[1,'On'],[0,'Off']],meet?1:0,k=>meet=+k===1,()=>{logSettings();saveUI();renderChips()});
+ chips($('listens'),[[1,'On'],[0,'Off']],listen?1:0,k=>listen=+k===1,()=>{logSettings();saveUI();renderChips()});
+ chips($('themes'),[['auto','Auto'],['light','Light'],['dark','Dark']],theme,k=>theme=k,()=>{applyTheme();logSettings();saveUI();renderChips()});
+ chips($('goals'),[[0,'Off'],[10,'10'],[20,'20'],[50,'50'],[100,'100']],goalN,k=>goalN=+k,()=>{logSettings();saveUI();renderChips();goalLine()});
+ chips($('lapses'),[1,2,3,4,5].map(n=>[n,String(n)]),lapseX,k=>lapseX=+k,()=>{logSettings();saveUI();renderChips()});
+ chips($('brakes'),[[0,'Off'],[10,'10'],[20,'20'],[30,'30']],brakeN,k=>brakeN=+k,()=>{logSettings();saveUI();renderChips()});
+ chips($('caps'),[[0,'Off'],[5,'5'],[10,'10'],[20,'20'],[30,'30'],[50,'50']],capN,k=>capN=+k,()=>{logSettings();saveUI();renderChips()});
+ syncW();renderPickInfo();
+ chips($('slevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k;mode='sent'},go);
+ chips($('filters'),filters,filter,k=>filter=k,()=>{renderChips();list()});
+ $('mWords').setAttribute('aria-pressed',String(mode!=='sent'));$('mSent').setAttribute('aria-pressed',String(mode==='sent'))}
+
+/* Clue: the word in a simple sentence. Opening it before the answer means you needed a clue, so the word can't reach
+   "learned" this time (rec() caps its step). Opening it after the answer is free. */
+const EXS=EX.map(l=>{const p=l.split('|');return{es:p[0],en:p[1]}});
+let hinted=false;
+const answerShown=()=>answered||$('a').classList.contains('show');
+function hintHTML(){const e=cur&&!cur.s&&EXS[cur.i];if(!e)return'';
+ const spk='<button type="button" class="speak hsay" aria-label="Hear the sentence" title="Hear the sentence"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
+ const hi=t=>esc(t).replace(new RegExp('(^|[^\\p{L}])('+reEsc(esc(cur.es))+')(?=[^\\p{L}]|$)','giu'),'$1<b>$2</b>');
+ const full=answerShown();let h;
+ if(dir==='es')h=hi(e.es)+(full?'<small>'+esc(e.en)+'</small>':'');
+ else h=esc(e.en)+(full?'<small>'+hi(e.es)+'</small>':'');
+ return spk+'<div class="hbody">'+h+'</div>'}
+function renderHint(){if($('hintbox').classList.contains('hide'))return;$('hintbox').innerHTML=hintHTML()}
+function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.contains('hide');
+ if(open&&!answerShown()&&!hinted&&!ctx){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall'}});save()}
+ show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
+$('hint').onclick=toggleHint;
+$('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;quick=null;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
+$('hintbox').addEventListener('click',e=>{if(e.target.closest('.hsay')&&cur&&!cur.s){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(EXS[cur.i].es)}});
+let msgDone=0;
+function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');clearTimeout(tmr);clearInterval(tick);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
+ if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
+ cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:pickGen(pool(),P().box,P().seen,true);
+ if(quick&&quick.left<=0)cur=null;
+ $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
+ const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
+ show('opts',false);$('opts').innerHTML='';show('selfq',false);show('grade',false);show('after',false);
+ if(!cur&&quick&&quick.left<=0){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';$('q').textContent='5 cards done';$('q').className='big';
+  $('a').textContent=quick.right+' of '+quick.total+' right. Nice.';$('a').className='ans show';show('acts',false);show('say',false);show('hint',false);
+  show('after',true);const nb=$('nextb');nb.textContent='Another 5';nb.focus({preventScroll:true});stats();return}
+ if(!cur){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';
+  $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
+  $('a').textContent=S?'Sentences are added as you learn more words.':'This deck is empty.';
+  show('acts',false);show('say',false);show('hint',false);return}
+ const B=S?P().sbox:P().box,Se=S?P().sseen:P().seen;const b=B[cur.k]||0;
+ /* Adaptive: a new word or the first step is asked with four options; from step 2 on (one right answer from learned,
+    and for reviews of learned words) it is asked without options, so it only counts if you can recall it. */
+ qz=!S&&b<CFG.RECALL_BOX;recall=!S&&b>=CFG.RECALL_BOX;
+ show('acts',true);show('flip',!qz);show('dk',true);
+ $('rank').textContent=S?cur.id+' · '+lvl(cur)[0].toUpperCase()+lvl(cur).slice(1):'#'+(cur.i+1);
+ /* Learning shows how many of the 3 steps to "learned" are done. */
+ const stt=b>=CFG.LEARNED_BOX?'learned':Se[cur.k]?'learning':'new',bl=$('boxl');bl.className='box '+stt;
+ if(stt==='learning'){bl.innerHTML='Learning <span class="pips" aria-hidden="true">'+[1,2,3].map(n=>'<b'+(b>=n?' class="on"':'')+'></b>').join('')+'</span>';bl.setAttribute('aria-label','Learning, '+b+' of 3 steps')}
+ else{bl.textContent=stt==='learned'?'Learned':'New';bl.removeAttribute('aria-label')}
+ $('q').textContent=S?(dir==='es'?cur.es:cur.en):qText(cur);
+ $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
+ lis=S&&listen&&dir==='es'&&(P().sbox[cur.k]||0)>=CFG.LEARNED_BOX&&'speechSynthesis' in window;peeked=false;
+ show('q',true);
+ if(lis){$('q').textContent='';show('q',false)}
+ show('peek',lis);$('say').classList.toggle('big',lis);
+ show('say',true);show('hint',!S&&!!EXS[cur.i]);
+ /* Auto-play: read the Spanish as soon as it is on screen (here when the question is in Spanish, otherwise with the answer). */
+ if(lis)autoSay();else if(auto&&dir==='es')autoSay();
+ if(recall&&b===CFG.RECALL_BOX)$('note').textContent='Last step before learned: no options this time. Think of the answer, then check.';
+ /* Meet a brand-new word first (v1.33.0): show the word, its answer, its example sentence and the sound, with one Got it button.
+    It is quizzed a few cards later. Nothing is graded here, so it can't be a guess that fails. */
+ /* The ~100 most frequent words (de, que, se...) have no clean translation, so their example sentence is shown by default (v1.36.0).
+    Shown on its own it is not a clue: no step cap (ctx), unlike opening the ? yourself. */
+ if(!S&&ctxOn&&!revQ&&cur.i<CFG.FREQ_WORDS&&EXS[cur.i]&&!(meet&&!Se[cur.k])){ctx=true;$('hintbox').classList.add('ctxbox');show('hintbox',true);$('hint').setAttribute('aria-expanded','true');renderHint()}
+ if(!S&&meet&&!revQ&&!Se[cur.k]){meetOn=true;qz=false;recall=false;answered=true;show('acts',false);show('hint',false);show('opts',false);
+  $('a').textContent=aText(cur);$('a').className='ans show';show('hintbox',!!EXS[cur.i]);renderHint();
+  $('note').textContent='New word. Read it, listen, then tap Got it.';spoken=false;autoSay();
+  show('after',true);const nb=$('nextb');nb.textContent='Got it';nb.focus({preventScroll:true});return}
+ if(qz){let src=pool();if(src.length<4)src=W.filter(x=>!sus(x.i));
+  const o=[cur];const others=src.filter(x=>x.i!==cur.i&&aText(x)!==aText(cur));
+  while(o.length<4&&others.length){const r=others.splice(Math.floor(Math.random()*others.length),1)[0];if(!o.some(x=>aText(x)===aText(r)))o.push(r)}
+  o.sort(()=>Math.random()-.5);
+  $('opts').innerHTML=o.map(x=>`<button type="button" data-i="${x.i}">${esc(aText(x))}</button>`).join('');show('opts',true)}
+ if(!qz)$('flip').focus({preventScroll:true})}
+
+/* Record a grade: 0 = again / don't know, 1 = hard, 2 = knew it. */
+function rec(g,kind,extra){if(cur.s&&peeked&&g>1)g=1;const B=cur.s?P().sbox:P().box,Se=cur.s?P().sseen:P().seen;let b=B[cur.k]||0;const b0=b;missB0=b0;const since=Se[cur.k]?Date.now()-Se[cur.k]:null;
+ /* Answer counts per word (stat, by number) and per sentence (sstat, by ID). */
+ if(kind){const T=cur.s?P().sstat:P().stat,key=cur.s?cur.id:cur.k;const c=T[key]||(T[key]={});c[kind]=(c[kind]||0)+1}
+ const L=P().lapse,sc=nextBox(b0,g,{sentence:!!cur.s,hinted,lapseN:L[cur.k],lapseX});b=sc.b;const lapseX2=sc.info;if(!cur.s&&b0>=CFG.LEARNED_BOX&&sc.lapse!==undefined)L[cur.k]=sc.lapse;
+ if(hinted&&!cur.s){const c=P().stat[cur.k]||(P().stat[cur.k]={});c.c=(c.c||0)+1}
+ if(!cur.s&&!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
+ B[cur.k]=b;Se[cur.k]=Date.now();
+ logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(ctx&&!cur.s?{ctx:1}:{}),...(cur.s?(lis?{fmt:'listen'}:{}):{fmt:qz?'options':'recall'}),...(peeked?{peek:1}:{}),...(lapseX2||{}),...(extra||{})}});
+ if(lapseX2&&lapseX2.demoted)logEv('demote',{item:cur.i,b0,b,extra:{lapses:lapseX2.lapse,limit:lapseX}});
+ if(revQ&&!cur.s){const j=revQ.indexOf(cur.i);if(j>=0){revQ.splice(j,1);if(g===0)revQ.push(cur.i)}}
+ if(quick&&quick.left>0){quick.left--;if(g>0)quick.right++}
+ stats();save()}
+function grade(g){rec(g,g===0?'w':'k');if(g===0&&cur.s)startReview();else next()}
+/* Review after a missed sentence: tap the words (or the structure) that tripped you up. Logged as `sentence_review`
+   and counted per word in sprob, so the problem words show up in Progress. */
+let revFor=null,revT=0;
+function startReview(){revFor=cur;revT=Date.now();clearTimeout(tmr);show('acts',false);show('grade',false);show('after',false);
+ $('revChips').innerHTML=sentTokens(cur.es).map(t=>`<button type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')+'<button type="button" data-t="*" aria-pressed="false">The structure</button>';
+ show('review',true);$('revChips').firstChild.focus({preventScroll:true})}
+function endReview(saved){if(!revFor)return;const c=revFor;revFor=null;
+ const on=[...$('revChips').querySelectorAll('[aria-pressed=true]')].map(b=>b.dataset.t),words=on.filter(t=>t!=='*');
+ if(saved&&on.length){const pr=P().sprob;for(const t of on)pr[t]=(pr[t]||0)+1}
+ logEv('sentence_review',{item:c.id,result:!saved?'skip':on.length?'problem':'none',ms:Date.now()-revT,extra:{words,ids:words.map(t=>WIDX[t]).filter(i=>i!==undefined),structure:on.includes('*')}});
+ show('review',false);save();next()}
+$('revChips').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
+$('revDone').onclick=()=>endReview(true);$('revSkip').onclick=()=>endReview(false);
+function showAnswer(html){if(lis){$('q').textContent=cur.es;$('q').className='big long';show('q',true)}show('peek',false);if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';renderHint();show('say',true);if(auto)autoSay()}
+let tick=0;
+/* After a miss the answer stays for missWait seconds (default 30; 0 = until you tap Continue). Continue skips the wait. */
+function finish(ms,miss){clearInterval(tick);show('acts',false);show('grade',false);show('after',true);const nb=$('nextb');nb.textContent='Continue';nb.focus({preventScroll:true});setTimeout(()=>nb.scrollIntoView({block:'nearest'}),60);clearTimeout(tmr);
+ if(!ms)return;const end=Date.now()+ms;tmr=setTimeout(next,ms);
+ if(miss){const upd=()=>{nb.textContent='Continue · '+Math.max(0,Math.ceil((end-Date.now())/1000))+' s'};upd();tick=setInterval(upd,1000)}}
+function reveal(){if(!cur||answered)return;revealMs=Date.now()-cardT;showAnswer();$('note').textContent='How did you do?';show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
+function dontKnow(){if(!cur||answered)return;answered=true;rec(0,'d');
+ if(qz){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
+ showAnswer();if(cur.s)startReview();else finish(wrongMs(),true)}
+$('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$('q').textContent=cur.es;$('q').className='big long';show('peek',false);logEv('peek',{item:cur.id});save();$('note').textContent='Text shown: the best grade is now Barely.'};
+/* A second tap on Continue (or on a card that just auto-advanced) must not hit the NEW card's buttons: ignore card taps for 0.5 s after a card appears. */
+document.addEventListener('click',e=>{if(Date.now()-cardT<500&&e.target.closest('#opts,#dk,#flip,#grade,#peek,#hint')){e.stopPropagation();e.preventDefault()}},true);
+$('flip').onclick=reveal;$('dk').onclick=dontKnow;function meetDone(){const Se=P().seen,B=P().box;if(!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
+ B[cur.k]=B[cur.k]||0;Se[cur.k]=Date.now();if(quick&&quick.left>0){quick.left--;quick.right++}logEv('meet',{item:cur.i,ms:Date.now()-cardT,audio:audioN});stats();save();next()}
+function startQuick(){quick={left:CFG.QUICK_CARDS,right:0,total:CFG.QUICK_CARDS};revQ=null;logEv('quick',{extra:{n:5}});saveQ();stats();renderChips();next()}
+function saveQ(){save()}
+$('mQuick').onclick=()=>{if(quick){quick=null;stats();renderChips();next();return}startQuick()};
+$('nextb').onclick=()=>{if(quick&&quick.left<=0&&!cur){startQuick();return}if(meetOn){meetDone();return}logEv('next_early',{item:cur&&(cur.s?cur.id:cur.i)});next()};
+$('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=+b.dataset.i===cur.i;
+ b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
+ showAnswer();show('acts',false);
+ if(!ok){rec(0,'w',{picked:+b.dataset.i});finish(wrongMs(),true);return}
+ if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='Right!';finish(2500);return}
+ /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
+    countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */
+ $('note').textContent='Right!';show('selfq',true);
+ clearTimeout(tmr);tmr=setTimeout(()=>selfRate(true,true),SELF_MS)};
+function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
+ rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
+$('sqOpt').onclick=()=>selfRate(false);
+function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i});save()}speakText(cur.es)}
+/* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
+   and needs a Spanish voice. So: cancel only if something is playing and wait a moment, pick an es voice, and tell the
+   person (on a listen card) to tap the speaker when it did not start or was blocked. */
+let spkTmr=0;
+function speakHelp(msg){if(cur&&lis&&!answerShown())$('note').textContent=msg}
+function pickVoice(){const vs=speechSynthesis.getVoices(),n=x=>x.lang.replace('_','-').toLowerCase();
+ for(const p of VOICE_PREF){const v=vs.find(x=>p==='es'?n(x).startsWith('es'):n(x)===p.toLowerCase());if(v)return v}return null}
+function speakText(t,fallback){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=.9;
+ const v=fallback?null:pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=fallback?'es-ES':'es-AR';
+ let started=false;u.onstart=()=>{started=true;clearTimeout(spkTmr)};
+ u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};
+ clearTimeout(spkTmr);spkTmr=setTimeout(()=>{if(!started)speakHelp('No sound? Tap the speaker. If it stays silent, tap Show text.')},1500);
+ const busy=ss.speaking||ss.pending;if(busy)ss.cancel();ss.resume();setTimeout(()=>ss.speak(u),busy?90:0)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
+/* Read each card's Spanish once by itself; the short wait lets the card change first. */
+function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
+function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI();logSettings()}
+$('say').onclick=()=>say(true);
+$('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'||$('a').classList.contains('show')))say()};
+$('auto').setAttribute('aria-pressed',String(auto));
+
+document.addEventListener('visibilitychange',()=>{logEv(document.visibilityState==='hidden'?'hide':'show');save()});
+document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').open||revFor||t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+ if(!$('after').classList.contains('hide')){if(e.key==='Enter'||e.key===' '){e.preventDefault();next()}return}
+ if(e.key==='0'){dontKnow();return}
+ if(e.key==='a'||e.key==='A'){$('auto').click();return}
+ if(e.key==='h'||e.key==='H'){if(!$('hint').classList.contains('hide'))toggleHint();return}
+ if(!qz){if(e.key===' '&&!$('acts').classList.contains('hide')){e.preventDefault();reveal()}else if(!$('grade').classList.contains('hide')){if(e.key==='1')grade(0);if(e.key==='2')grade(1);if(e.key==='3'||e.key===' '){e.preventDefault();grade(2)}}}
+ if(!$('selfq').classList.contains('hide')){if(e.key==='o'||e.key==='O'||e.key==='2')selfRate(false);return}
+ if(qz&&'1234'.includes(e.key)){const b=$('opts').children[+e.key-1];if(b)b.click()}});
+
+function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goalN:'')+'</b>'+(goalN&&d.today>=goalN?' ✓ goal reached':' answers');
+ if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
+function revBtn(){$('mQuick').textContent=quick?'Stop 5 cards ✕':'Just 5 cards ›';const b=$('mRev'),n=missedWords().length;
+ b.textContent=revQ?'Leave mistakes ✕':'Review '+n+' mistake'+(n===1?'':'s')+' ›';b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
+function stats(){goalLine();revBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
+ const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
+ /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
+ document.body.classList.toggle('sentmode',S);document.body.classList.toggle('revmode',!!revQ);
+ /* The header counts what you are practising: the chosen batch of 100 words, or the chosen sentence level. */
+ let bn=0,bl=0,bd=0;if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
+ const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
+ const v=S?scs:deck?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:deck?decks[deck].b-decks[deck].a:tot;
+ $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
+ if(quick&&!revQ)$('progSub').textContent='Just 5 cards · '+(quick.left>0?quick.left+' left':'done');
+ else if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
+ $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
+ P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
+ list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
+
+function statLine(i){const c=wstat(i),p=STATK.filter(([k])=>c[k]).map(([k,t])=>c[k]+' '+t);return p.length?'<span class="wst">'+p.join(' · ')+'</span>':''}
+function list(){if($('p-words').hidden)return;const q=norm($('search').value);
+ let rows=W.filter(w=>filter==='all'||(filter==='tricky'?tricky(w.i):status(w.i)===filter));
+ if(q){rows=rows.map(w=>[score(w,q),w]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i).map(x=>x[1])}
+ const total=rows.length,cap=q||filter!=='all'?400:100;rows=rows.slice(0,cap);
+ $('lcount').textContent=q||filter!=='all'?(total?total+' word'+(total>1?'s':'')+(total>cap?' (showing '+cap+')':''):filter==='tricky'&&!q?'No tricky words yet. Words you often get wrong or don’t know show up here.':'No matches.'):'Showing the first 100. Search or pick a filter to see more.';
+ $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
+$('search').oninput=list;
+
+let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}{const keep=st.log,sent=st.sent;st=fix({});st.log=keep;st.sent=sent;logEv('reset');}save();reloadSentences();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};
+
+const appVersion=()=>(document.querySelector('.ver')||{}).textContent||'';
+function bkShow(){const n=getSL().length,days=bk.last?Math.floor((Date.now()-bk.last)/DAY):0,has=hasProgress();
+ const when=!bk.last?'':days<1?'today':days===1?'yesterday':days+' days ago';
+ $('bkTitle').textContent=bk.last?'Last backup '+when:'No backup yet';$('rowBk').textContent=bk.last?'Last backup '+when+' · save to Drive':'No backup yet · save to Drive';
+ $('bkState').textContent=(bk.last?'':'Your progress is only on this phone. ')+n+' sentence'+(n===1?'':'s')+' · new ones arrive by themselves.';
+ const due=has&&(!bk.last||days>=7);$('bkDot').className='dot '+(due?'off':'ok');
+ $('nudge').textContent=bk.last?'Time for a backup – the last one was '+when+'.':'Back up your progress – tap to save it to Drive.';show('nudge',due)}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('bkNow').onclick=async()=>{const b=$('bkNow'),m=t=>{$('bkNowMsg').textContent=t};b.disabled=true;m('Preparing the backup…');
+ const nowD=new Date(),pad2=n=>String(n).padStart(2,'0'),name='mil-palabras-backup-'+nowD.getFullYear()+'-'+pad2(nowD.getMonth()+1)+'-'+pad2(nowD.getDate())+'-'+pad2(nowD.getHours())+pad2(nowD.getMinutes())+'.txt',f=new File([backupText()],name,{type:'text/plain'});
+ const ok=t=>{bk.last=Date.now();logEv('backup');save();try{localStorage.setItem(BKEY,JSON.stringify(bk))}catch(e){}bkShow();m(t)};
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});ok('Backed up.')}
+  else{download(f,name);ok('Saved to Downloads as '+name+'. Move it to Drive › Mil palabras › Backups.')}}
+ catch(e){if(e&&e.name==='AbortError')m('Not backed up – you closed the share menu.');
+  else{try{download(f,name);ok('Saved to Downloads as '+name+'.')}catch(e2){m('Could not back up on this device.')}}}
+ finally{b.disabled=false}};
+$('nudge').onclick=()=>openMenu('backup');
+function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch(e){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
+ const arr=Array.isArray(d)?d:d&&Array.isArray(d.sentences)?d.sentences:null;
+ if(!arr){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}
+ const have=new Set(getSL().map(x=>x.es));let n=0;
+ for(const x of arr){if(!x||typeof x.es!=='string'||typeof x.en!=='string'||!x.es.trim()||have.has(x.es))continue;
+  st.sent.push({id:nextSid(),es:x.es.trim(),en:x.en.trim(),words:Array.isArray(x.words)?x.words:[],level:lvl(x)});have.add(x.es);n++}
+ save();bkShow();if(n)stats();if(n||!auto)$('snMsg').textContent=n?' Added '+n+' new sentence'+(n>1?'s':'')+'. Total: '+getSL().length+'.':' No new sentences in that file.';renderChips();if(mode==='sent'&&!auto)next();return n}
+$('snLoad').onclick=()=>$('snFile').click();
+/* New sentences: sentences/index.json (next to the app) lists the sentence files. Files not loaded
+   yet are added on opening and when the phone comes back online, without leaving the current card. */
+let snBusy=false;
+/* After a reset the progress may lack sentences from the files: load them all again (duplicates are skipped). */
+function reloadSentences(){sf={};try{localStorage.removeItem(SFKEY)}catch(e){}loadSentences()}
+async function loadSentences(){if(snBusy||!navigator.onLine)return;snBusy=true;
+ try{const r=await fetch('sentences/index.json',{cache:'no-cache'});if(!r.ok)return;const idx=await r.json();let added=0;
+  for(const e of Array.isArray(idx.files)?idx.files:[]){const name=String(e&&e.name||e);if(!/^[\w.-]+\.json$/.test(name)||sf[name])continue;
+   const f=await fetch('sentences/'+name,{cache:'no-cache'});if(!f.ok)continue;
+   added+=addSentences(await f.text(),true)||0;sf[name]=1;try{localStorage.setItem(SFKEY,JSON.stringify(sf))}catch(e){}}
+  if(added)$('snMsg').textContent=added+' new sentence'+(added>1?'s':'')+' arrived.'}
+ catch(e){/* offline or not there yet: the next check will try again */}
+ finally{snBusy=false}}
+addEventListener('online',loadSentences);setTimeout(loadSentences,1500);
+$('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSentences(await f.text())}catch(err){$('snMsg').textContent=' Could not read that file.'}e.target.value=''};
+/* Field errors shown right under the field they belong to. */
+function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
+/* Menu: a modal with a home list of sections; a row opens its section, Back returns to the list.
+   Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
+const menu=$('menu'),SECS={home:'Menu',practice:'Practice',words:'Words',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Progress tab: three tiles, learned over time, answers per day, and a bar per deck.
+   Until there are 3 days of real history the two charts show clearly labelled sample data. */
+const svgNS='http://www.w3.org/2000/svg';
+const el=(tag,a={},txt)=>{const e=document.createElementNS(svgNS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const fmtDay=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString([],{day:'numeric',month:'short'})};
+const lastDays=n=>{const out=[];const t=new Date();t.setHours(12,0,0,0);for(let i=n-1;i>=0;i--)out.push(dayKey(t.getTime()-i*864e5));return out};
+function sampleLearned(){let v=2;return lastDays(30).map((k,i)=>[k,v=Math.min(1000,v+Math.round(1+Math.abs(Math.sin(i*1.7))*3))])}
+function sampleAnswers(){return lastDays(14).map((k,i)=>{const a=Math.round(10+Math.abs(Math.sin(i*2.1))*30);return[k,{k:Math.round(a*.55),w:Math.round(a*.15),o:Math.round(a*.2),d:Math.round(a*.1)}]})}
+function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+function chartLearned(){const box=$('chLearned');box.innerHTML='';
+ const keys=Object.keys(P().days).sort();let pts,sample=false;
+ if(keys.length<3){pts=sampleLearned();sample=true}
+ else{pts=[];let v=0;const first=new Date(keys[0]+'T12:00');for(let t=first.getTime();dayKey(t)<=keys[keys.length-1];t+=864e5){const k=dayKey(t);if(P().days[k])v=P().days[k][0];pts.push([k,v])}}
+ show('sampleA',sample);$('noteA').textContent=sample?'Sample data: your own line starts today and fills in as you practise.':'Learned words at the end of each day.';
+ const W0=320,H0=150,L=30,Rr=12,T=12,B=22,w=W0-L-Rr,h=H0-T-B;const max=Math.max(10,...pts.map(p=>p[1]));const top=Math.ceil(max/10)*10;
+ const X=i=>L+(pts.length>1?i*w/(pts.length-1):w/2),Y=v=>T+h-v/top*h;
+ const svg=el('svg',{viewBox:`0 0 ${W0} ${H0}`,role:'img','aria-label':'Words learned over time'+(sample?' (sample data)':'')+': '+pts[pts.length-1][1]+' now'});
+ for(const g of [0,.5,1]){const v=Math.round(top*g);svg.appendChild(el('line',{x1:L,x2:W0-Rr,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v))}
+ svg.appendChild(el('text',{x:L,y:H0-4},fmtDay(pts[0][0])));svg.appendChild(el('text',{x:W0-Rr,y:H0-4,'text-anchor':'end'},fmtDay(pts[pts.length-1][0])));
+ const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ svg.appendChild(el('path',{d:line+` L${X(pts.length-1)} ${T+h} L${X(0)} ${T+h} Z`,fill:'var(--c1)',opacity:.12}));
+ svg.appendChild(el('path',{d:line,fill:'none',stroke:'var(--c1)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+ const last=pts.length-1;svg.appendChild(el('circle',{cx:X(last),cy:Y(pts[last][1]),r:4,fill:'var(--c1)',stroke:'var(--card)','stroke-width':2}));
+ const cross=el('line',{y1:T,y2:T+h,stroke:'var(--muted)','stroke-width':1,'stroke-dasharray':'3 3',visibility:'hidden'}),dot=el('circle',{r:4,fill:'var(--c1)',stroke:'var(--card)','stroke-width':2,visibility:'hidden'});svg.append(cross,dot);
+ const hit=el('rect',{x:L,y:T,width:w,height:h,fill:'transparent'});svg.appendChild(hit);box.appendChild(svg);const tip=tipFor(box);
+ const move=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W0/r.width;const i=Math.max(0,Math.min(last,Math.round((sx-L)/(pts.length>1?w/(pts.length-1):1))));
+  const x=X(i),y=Y(pts[i][1]);for(const n of [cross,dot])n.setAttribute('visibility','visible');cross.setAttribute('x1',x);cross.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  tip.hidden=false;tip.textContent=fmtDay(pts[i][0])+': '+pts[i][1]+' learned';const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x*r.width/W0,tw),r.width-tw)+'px';tip.style.top=(y*r.height/H0-8)+'px'};
+ hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')})}
+const AK=[['k','knew','--c1'],['w','wrong','--c2'],['o','from options','--c3'],['d',"didn't know",'--c4']];
+function chartAnswers(){const box=$('chAnswers');box.innerHTML='';
+ const by={};for(const r of st.log){if(r[2]!=='answer'||r[3]!==dir||typeof r[6]!=='number'||!'kowd'.includes(r[7]))continue;const k=dayKey(r[0]);(by[k]=by[k]||{k:0,o:0,w:0,d:0})[r[7]]++}
+ let rows=lastDays(14).map(k=>[k,by[k]||{k:0,o:0,w:0,d:0}]),sample=false;
+ if(Object.keys(by).length<3){rows=sampleAnswers();sample=true}
+ show('sampleB',sample);
+ const tot={k:0,o:0,w:0,d:0};for(const [,c] of rows)for(const [k] of AK)tot[k]+=c[k];
+ $('legB').innerHTML=AK.map(([k,t,c])=>`<span><i style="background:var(${c})"></i>${t} ${tot[k]}</span>`).join('');
+ $('noteB').textContent=sample?'Sample data: your own answers show here from now on.':'Every word answer, per day. Tap a bar for the numbers.';
+ const W0=320,H0=150,L=30,Rr=6,T=10,B=22,w=W0-L-Rr,h=H0-T-B;const max=Math.max(5,...rows.map(([,c])=>c.k+c.o+c.w+c.d));const top=Math.ceil(max/5)*5;
+ const bw=w/rows.length,Y=v=>v/top*h;
+ const svg=el('svg',{viewBox:`0 0 ${W0} ${H0}`,role:'img','aria-label':'Answers per day, last 14 days'+(sample?' (sample data)':'')+': '+AK.map(([k,t])=>tot[k]+' '+t).join(', ')});
+ for(const g of [0,.5,1]){const v=Math.round(top*g),y=T+h-Y(v);svg.appendChild(el('line',{x1:L,x2:W0-Rr,y1:y,y2:y,stroke:'var(--line)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:y+4,'text-anchor':'end'},v))}
+ svg.appendChild(el('text',{x:L,y:H0-4},fmtDay(rows[0][0])));svg.appendChild(el('text',{x:W0-Rr,y:H0-4,'text-anchor':'end'},'Today'));
+ const tip=tipFor(box);
+ rows.forEach(([k,c],i)=>{let y=T+h;const x=L+i*bw+bw*.18,bwid=bw*.64;const g=el('g');const segs=AK.filter(([a])=>c[a]>0);
+  segs.forEach(([a,,col],j)=>{const hh=Y(c[a]);const gap=j<segs.length-1?2:0;y-=hh;g.appendChild(el('rect',{x,y:y+gap/2,width:bwid,height:Math.max(0,hh-gap),rx:j===segs.length-1?3:1,fill:`var(${col})`}))});
+  const hit=el('rect',{x:L+i*bw,y:T,width:bw,height:h,fill:'transparent'});g.appendChild(hit);svg.appendChild(g);
+  const showTip=()=>{const r=svg.getBoundingClientRect();tip.hidden=false;tip.textContent=fmtDay(k)+'\n'+c.k+' knew · '+c.w+' wrong\n'+c.o+' from options · '+c.d+' didn’t know';const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max((x+bwid/2)*r.width/W0,tw),r.width-tw)+'px';tip.style.top=((T+h-Y(c.k+c.o+c.w+c.d))*r.height/H0-8)+'px'};
+  hit.addEventListener('pointerenter',showTip);hit.addEventListener('pointerdown',showTip);hit.addEventListener('pointerleave',()=>tip.hidden=true)});
+ box.appendChild(svg)}
+/* Last 7 days (v1.39.0), from the log, for the current direction: answers, share right, words that reached learned, days practised, trickiest words. */
+function weekSummary(){const w=weekStats(st.log,dir,Date.now()),kp=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>';
+ $('weekK').innerHTML=w.n?kp(w.n,'answers')+kp(Math.round(w.ok/w.n*100)+'%','right')+kp(w.got,'reached learned'):'';
+ $('weekNote').textContent=w.n?'Practised on '+w.days+' of the last '+CFG.WEEK_DAYS+' days.'+(w.top.length?' Trickiest: '+w.top.map(e=>W[e[0]].es+' (missed '+e[1]+'×)').join(', ')+'.':' No word was missed twice.'):'No answers in the last '+CFG.WEEK_DAYS+' days yet. Do a round of Just '+CFG.QUICK_CARDS+' cards.'}
+function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);if(c==='new')n++;else if(c==='learned')d++;else if(c!=='susp')l++}
+ $('kLearned').textContent=d;$('kLearning').textContent=l;$('kNew').textContent=n;
+ const ans=st.log.filter(r=>r[2]==='answer'),days=new Set(ans.map(r=>dayKey(r[0])));let streak=0;const t=new Date();t.setHours(12,0,0,0);let ms=t.getTime();if(!days.has(dayKey(ms)))ms-=864e5;while(days.has(dayKey(ms))){streak++;ms-=864e5}
+ const today=ans.filter(r=>dayKey(r[0])===dayKey(Date.now())).length;
+ $('progDir').textContent=dir==='es'?'Spanish → English':'English → Spanish';$('kLine').textContent=(streak?streak+'-day streak · ':'')+today+' answer'+(today===1?'':'s')+' today';
+ weekSummary();chartLearned();chartAnswers();
+ {const SL=getSL(),A=st.log.filter(r=>r[2]==='answer'&&r[3]===dir&&typeof r[6]==='string');let k=0,o=0,w=0,dd=0;for(const r of A){if(r[7]==='k')k++;else if(r[7]==='w')w++;else if(r[7]==='d')dd++;else o++}
+  const sc=sentCounts(SL);$('sentTot').textContent=sc.d+' / '+SL.length+' learned';
+  $('sentBox').innerHTML=['easy','medium','hard'].map(L=>{const xs=SL.filter(x=>lvl(x)===L),c=sentCounts(xs),N=xs.length||1;
+   return `<div class="drow"><b>${L[0].toUpperCase()+L.slice(1)}</b><div class="trk" role="img" aria-label="${L}: ${c.d} learned, ${c.l} learning of ${xs.length}">${c.d?`<i style="width:${c.d/N*100}%;background:var(--c3)"></i>`:''}${c.l?`<i style="width:${c.l/N*100}%;background:var(--c3s)"></i>`:''}</div><span>${c.d} · ${c.l} / ${xs.length}</span></div>`}).join('');
+  $('sentNote').textContent=A.length?A.length+' sentence answers: '+k+' knew, '+w+' wrong, '+dd+' didn’t know.'+(()=>{const t=Object.entries(P().sprob).sort((a,b)=>b[1]-a[1]).slice(0,5);return t.length?' Tripped you up: '+t.map(([w,n])=>(w==='*'?'structure':w)+' ×'+n).join(', ')+'.':''})():'No sentence answers yet.'}
+ $('decksBox').innerHTML=decks.slice(1).map(dk=>{let a=0,b=0;for(let i=dk.a;i<dk.b;i++){const c=status(i);if(c==='learned')a++;else if(c==='learning')b++}const N=dk.b-dk.a;
+  return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
+function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS)$('p-'+k).hidden=k!==name;
+ $('menuTitle').textContent=SECS[name];show('menuBack',name!=='home');menu.scrollTop=0;
+ if(name==='words')list();if(name==='progress')renderProgress();
+ if(focus){if(name==='home'){const r=menu.querySelector('[data-sec="'+from+'"]');(r||menu.querySelector('.mrow')).focus()}else $('menuTitle').focus()}}
+function openMenu(tab){opener=document.activeElement;selectTab(tab||'home');if(!menu.open)menu.showModal();if(tab)$('menuTitle').focus();else menu.querySelector('.mrow').focus()}
+function setMode(m){if(mode===m&&!revQ)return;revQ=null;mode=m;logSettings();saveUI();renderChips();stats();next()}
+function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
+ const done=()=>{menu.classList.remove('closing');menu.close();if(opener&&opener.focus)opener.focus({preventScroll:true})};
+ if(reduced())return done();menu.classList.add('closing');setTimeout(done,160)}
+$('menuBtn').onclick=()=>openMenu();$('mWords').onclick=()=>setMode('words');$('mSent').onclick=()=>setMode('sent');$('menuClose').onclick=closeMenu;
+menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
+menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
+$('menuBack').onclick=()=>selectTab('home',true);
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,meet,guardN,ctxOn});save();
+renderChips();stats();next();bkShow();

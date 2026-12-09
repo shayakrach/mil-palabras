@@ -13,7 +13,8 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const APP_FILES = ['index.html', 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js'];
+const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
 function versions(html, sw) {
@@ -26,41 +27,42 @@ function versions(html, sw) {
 }
 
 const html = read('index.html');
+const wordsJs = read('data/words.js'), examplesJs = read('data/examples.js');
 const sw = read('sw.js');
 
 // 1. Word list: exactly 1,000 "spanish|english" entries, no duplicate Spanish words.
-const rawLine = html.match(/const RAW=(\[.*?\]);/);
-if (!rawLine) fail('index.html: could not find the RAW word list (const RAW=[...];).');
+const rawLine = wordsJs.match(/const RAW=(\[.*?\]);/);
+if (!rawLine) fail('data/words.js: could not find the RAW word list (const RAW=[...];).');
 else {
   let raw;
-  try { raw = JSON.parse(rawLine[1]); } catch (e) { fail('index.html: RAW is not a plain list of strings: ' + e.message); }
+  try { raw = JSON.parse(rawLine[1]); } catch (e) { fail('data/words.js: RAW is not a plain list of strings: ' + e.message); }
   if (raw) {
-    if (raw.length !== 1000) fail(`index.html: RAW has ${raw.length} words, it must have exactly 1,000.`);
+    if (raw.length !== 1000) fail(`data/words.js: RAW has ${raw.length} words, it must have exactly 1,000.`);
     const seen = new Map();
     raw.forEach((entry, i) => {
       const parts = typeof entry === 'string' ? entry.split('|') : [];
-      if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) { fail(`index.html: RAW entry ${i + 1} is not "spanish|english": ${JSON.stringify(entry)}`); return; }
+      if (parts.length !== 2 || !parts[0].trim() || !parts[1].trim()) { fail(`data/words.js: RAW entry ${i + 1} is not "spanish|english": ${JSON.stringify(entry)}`); return; }
       const es = parts[0].trim().toLowerCase();
-      if (seen.has(es)) fail(`index.html: "${parts[0]}" appears twice in RAW (entries ${seen.get(es) + 1} and ${i + 1}).`);
+      if (seen.has(es)) fail(`data/words.js: "${parts[0]}" appears twice in RAW (entries ${seen.get(es) + 1} and ${i + 1}).`);
       else seen.set(es, i);
     });
   }
 }
 
 // 1b. One example sentence per word (EX), same order as RAW, each "spanish|english" and containing its word.
-const exLine = html.match(/const EX=(\[.*?\]);/);
-if (!exLine) fail('index.html: could not find the example sentences (const EX=[...];).');
+const exLine = examplesJs.match(/const EX=(\[.*?\]);/);
+if (!exLine) fail('data/examples.js: could not find the example sentences (const EX=[...];).');
 else {
   let ex, raw2;
-  try { ex = JSON.parse(exLine[1]); raw2 = JSON.parse(rawLine[1]); } catch (e) { fail('index.html: EX or RAW is not a plain list of strings: ' + e.message); }
+  try { ex = JSON.parse(exLine[1]); raw2 = JSON.parse(rawLine[1]); } catch (e) { fail('data: EX or RAW is not a plain list of strings: ' + e.message); }
   if (ex && raw2) {
-    if (ex.length !== raw2.length) fail(`index.html: EX has ${ex.length} sentences, it must have one per word (${raw2.length}).`);
+    if (ex.length !== raw2.length) fail(`data/examples.js: EX has ${ex.length} sentences, it must have one per word (${raw2.length}).`);
     const toks = t => ' ' + t.toLowerCase().replace(/[¿?¡!.,;:"()]/g, ' ').split(/\s+/).filter(Boolean).join(' ') + ' ';
     ex.forEach((line, i) => {
       const p = typeof line === 'string' ? line.split('|') : [];
-      if (p.length !== 2 || !p[0].trim() || !p[1].trim()) { fail(`index.html: EX entry ${i + 1} is not "spanish|english": ${JSON.stringify(line)}`); return; }
+      if (p.length !== 2 || !p[0].trim() || !p[1].trim()) { fail(`data/examples.js: EX entry ${i + 1} is not "spanish|english": ${JSON.stringify(line)}`); return; }
       const w = raw2[i].split('|')[0].toLowerCase();
-      if (!toks(p[0]).includes(' ' + w + ' ')) fail(`index.html: EX entry ${i + 1} ("${p[0]}") does not contain its word "${w}".`);
+      if (!toks(p[0]).includes(' ' + w + ' ')) fail(`data/examples.js: EX entry ${i + 1} ("${p[0]}") does not contain its word "${w}".`);
     });
   }
 }
@@ -81,8 +83,15 @@ scripts.forEach((s, i) => {
   try { new vm.Script(s[1], { filename: `index.html (script ${i + 1}, from line ${line})` }); }
   catch (e) { fail(`index.html: script ${i + 1} (from line ${line}) does not parse: ${e.message}`); }
 });
+CODE_FILES.filter(f => f.endsWith('.js')).forEach(f => { try { new vm.Script(read(f), { filename: f }); } catch (e) { fail(`${f} does not parse: ${e.message}`); } });
 try { new vm.Script(sw, { filename: 'sw.js' }); } catch (e) { fail('sw.js does not parse: ' + e.message); }
 try { JSON.parse(read('manifest.json')); } catch (e) { fail('manifest.json is not valid JSON: ' + e.message); }
+
+// 3b. index.html loads every code file, and sw.js caches them (offline).
+for (const f of CODE_FILES) {
+  if (!html.includes(f)) fail(`index.html does not load ${f}.`);
+  if (!sw.includes(`'${f}'`)) fail(`sw.js CORE does not cache ${f}, so the app would break offline.`);
+}
 
 // 4. With --base <ref>: if app files changed since that ref, the version must have changed too.
 const bi = process.argv.indexOf('--base');
