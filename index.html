@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.45.0</title>
+<title>Mil palabras v1.46.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <script>try{var t=JSON.parse(localStorage.getItem('milpalabras-v1-ui')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="artSun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--art-sun1)"/><circle cx="100" cy="100" r="54" fill="var(--art-sun2)"/></symbol><symbol id="artHills" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 22C40 -6 80 0 120 20S180 34 200 14V60H0Z" fill="var(--art-hill1)"/><path d="M0 44C50 22 100 30 150 48S190 55 200 42V60H0Z" fill="var(--art-hill2)"/></symbol></defs></svg>
 <svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.45.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.46.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mQuick" class="linkbtn">Just 5 cards ›</button><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -78,6 +78,8 @@
 <p class="hint" style="text-align:center;margin-top:10px">Progress for <b id="progDir"></b> · change direction in Settings</p>
 <div class="kpis"><div class="kpi"><b id="kLearned">0</b><span>learned</span></div><div class="kpi"><b id="kLearning">0</b><span>learning</span></div><div class="kpi"><b id="kNew">0</b><span>new</span></div></div>
 <p class="hint" id="kLine" style="text-align:center"></p>
+<button type="button" id="shareBtn" class="pri wide">Share my progress</button>
+<p class="hint" id="shareMsg" aria-live="polite" style="text-align:center;margin:6px 0 10px"></p>
 <div class="pcard" id="weekCard"><div class="chead"><h3>Last 7 days</h3></div><div class="kpis" id="weekK"></div><p class="hint" id="weekNote"></p></div>
 <div class="pcard"><div class="chead"><h3>Words learned</h3><span class="sample hide" id="sampleA">Sample</span></div><div class="chart" id="chLearned"></div><p class="hint" id="noteA"></p></div>
 <div class="pcard"><div class="chead"><h3>Answers, last 14 days</h3><span class="sample hide" id="sampleB">Sample</span></div><div class="legend" id="legB"></div><div class="chart" id="chAnswers"></div><p class="hint" id="noteB"></p></div>
@@ -111,4 +113,5 @@
 <script src="js/store.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/stories.js"></script>
+<script src="js/share.js"></script>
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
