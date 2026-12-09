@@ -195,4 +195,16 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){.meter i{transition:none}}
 @media(max-width:600px){.opts{grid-template-columns:1fr}}
-.topicrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px}.topicrow label{font-size:14px;font-weight:600;color:var(--muted)}.topicrow select{min-height:44px;max-width:70%;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 14px}.topicrow select:focus-visible{outline:3px solid var(--rust);outline-offset:2px}.topicrow.hide{display:none}
+.topicrow{display:flex;justify-content:center;margin:0 0 10px}.topicrow.hide{display:none}
+.topicrow button{display:inline-flex;align-items:center;gap:8px;max-width:100%;border-radius:999px;font-size:14px;font-weight:600;padding:0 16px;color:var(--ink);box-shadow:0 2px 8px var(--line)}
+.topicrow button .tl{color:var(--muted);font-weight:500}.topicrow button span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.topicrow button.on{background:color-mix(in srgb,var(--rust) 14%,var(--card));border-color:var(--rust)}
+dialog#topicDlg{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-width:100%;margin:auto 0 0;inset:auto 0 0 0;border-radius:24px 24px 0 0;max-height:85dvh;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+dialog#topicDlg::backdrop{background:rgba(42,26,20,.5)}
+@media(min-width:640px){dialog#topicDlg{max-width:520px;margin:auto;inset:0;border-radius:24px;height:fit-content}}
+.tsheet{padding:20px 18px 18px}.tsheet h2{margin:0 0 4px;font-size:20px}.tsheet .hint{margin:0 0 12px}
+#topicChips button small{opacity:.65;font-size:12px;margin-left:2px}
+.tsum{margin:14px 0 10px;font-weight:600;color:var(--muted)}.tbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog#topicDlg[open]{animation:tsIn .22s ease-out}dialog#topicDlg.closing{animation:tsOut .16s ease-in forwards}dialog#topicDlg[open]::backdrop{animation:fadeIn .22s ease-out}
+@keyframes tsIn{from{transform:translateY(40px);opacity:0}}@keyframes tsOut{to{transform:translateY(40px);opacity:0}}
+@media(prefers-reduced-motion:reduce){dialog#topicDlg[open],dialog#topicDlg.closing,dialog#topicDlg[open]::backdrop{animation:none}}

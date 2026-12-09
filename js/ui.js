@@ -196,7 +196,8 @@ function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goa
  if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
 function revBtn(){$('mQuick').textContent=quick?'Stop 5 cards ✕':'Just 5 cards ›';const b=$('mRev'),n=missedWords().length;
  b.textContent=revQ?'Leave mistakes ✕':'Review '+n+' mistake'+(n===1?'':'s')+' ›';b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
-function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode==='sent');let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
+const renderTopicsBtn=()=>{$('topicBtnT').textContent=topicLabel();$('topicBtn').classList.toggle('on',topics.length>0)};
+function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode==='sent');renderTopicsBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
  document.body.classList.toggle('sentmode',S);document.body.classList.toggle('revmode',!!revQ);
@@ -204,7 +205,7 @@ function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode=
  const TW=topicWords();let bn=0,bl=0,bd=0;if(TW)for(const w of TW){const c=status(w.i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}else if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
  const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
  const v=S?scs:(TW||deck)?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:TW?TW.length:deck?decks[deck].b-decks[deck].a:tot;
- $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?'Topic: '+topicOf(topic).n+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
+ $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?(topics.length<=2?'Topics: '+topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics')+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'About 1,000 of the most common Spanish words';
  if(quick&&!revQ)$('progSub').textContent='Just 5 cards · '+(quick.left>0?quick.left+' left':'done');
  else if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
  $('prog').textContent=v.d+' / '+T+(S?' sentences learned':' learned')+' · '+v.l+' learning';$('bar').style.width=(T?v.d/T*100:0)+'%';
@@ -349,7 +350,22 @@ menu.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
 menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
-$('topicSel').innerHTML='<option value="">All words</option>'+TOPICS.map(t=>'<option value="'+t.id+'">'+esc(t.n)+' ('+t.i.length+')</option>').join('');$('topicSel').value=topic;
-$('topicSel').onchange=()=>{topic=$('topicSel').value;revQ=null;logSettings();saveUI();stats();renderChips();next()};
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topic,meet,guardN,ctxOn});save();
+/* Topics: a button on the practice screen opens a sheet where any number of topics can be ticked. */
+const topicLabel=()=>!topics.length?'All words':topics.length<=2?topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics';
+function topicSummary(){const n=topics.length?topicIdx(topics).length:W.length;$('topicSum').textContent=(topics.length?topics.length+' topic'+(topics.length===1?'':'s')+' · ':'')+n+' words'}
+function renderTopics(){$('topicBtnT').textContent=topicLabel();$('topicBtn').classList.toggle('on',topics.length>0);
+ $('topicChips').innerHTML=TOPICS.map(t=>'<button type="button" data-id="'+t.id+'" aria-pressed="'+topics.includes(t.id)+'">'+esc(t.n)+' <small>'+t.i.length+'</small></button>').join('');
+ $('topicAll').disabled=!topics.length;topicSummary()}
+let topicsBefore='';
+function openTopics(){topicsBefore=topics.join();renderTopics();$('topicDlg').showModal();$('topicChips').querySelector('button').focus()}
+function closeTopics(){const d=$('topicDlg');if(!d.open||d.classList.contains('closing'))return;const done=()=>{d.classList.remove('closing');d.close();$('topicBtn').focus();
+  if(topics.join()!==topicsBefore){revQ=null;logSettings();saveUI();stats();renderChips();next()}};
+ if(reduced())done();else{d.classList.add('closing');setTimeout(done,160)}}
+$('topicBtn').onclick=openTopics;$('topicDone').onclick=closeTopics;
+$('topicAll').onclick=()=>{topics=[];renderTopics();$('topicChips').querySelector('button').focus()};
+$('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;topics=topics.includes(id)?topics.filter(x=>x!==id):[...topics,id];b.setAttribute('aria-pressed',String(topics.includes(id)));$('topicAll').disabled=!topics.length;topicSummary()};
+$('topicDlg').addEventListener('cancel',e=>{e.preventDefault();closeTopics()});
+$('topicDlg').addEventListener('click',e=>{if(e.target===$('topicDlg'))closeTopics()});
+renderTopics();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();
