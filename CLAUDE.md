@@ -11,10 +11,10 @@ Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Use
 - `tools/drive-backup-tunnel.gs` – **no longer used since v1.3.0**. The old Google Apps Script tunnel to Drive; kept until Shay approves deleting it (twice).
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.32.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.32.0`
-2. `index.html` header badge – `<span class="ver">v1.32.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.32.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.32.1**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.32.1`
+2. `index.html` header badge – `<span class="ver">v1.32.1</span>`
+3. `sw.js` `VERSION` – `'mp-v1.32.1'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -47,7 +47,7 @@ Follow musiclingo:
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
 - Spanish voice (v1.31.0, Shay: "make the Spanish speaking Argentinian"): speech asks for `es-AR`; `pickVoice()` takes the phone's es-AR voice if it has one, else es-419, es-US, es-MX, then any Spanish voice; if the phone refuses the language it retries once with es-ES. Android's Google voices often have no es-AR, so the result may be a Latin American voice, not a true Argentine one.
 - Hear it: a round speaker icon under the word, shown on every card in every mode and direction (v1.13.0, Shay asked) (no text, `aria-label`), uses the phone's Spanish voice. The **Auto** switch (v1.9.0; moved in v1.28.0 out of the card to the row next to the Words / Sentences switch, because Shay said it is a page-level setting, not part of the word; speaker icon + "Auto") (the card's top-left shows the word number and a coloured status badge (v1.14.0): New (peach), Learning with 3 dots for the steps to learned (saffron), Learned (green); key A, saved in UI state as `auto`): on = each card's Spanish is read aloud once by itself – when the card appears if the question is Spanish, otherwise when the answer shows; off = only when you tap the speaker. Turning it on also reads the current word if its Spanish is on screen.
-- Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know" (v1.32.0, Shay: "30 sec, button to continue, controlled in settings"): the correct answer stays for **30 s** by default (Settings → Wait after a miss: 4 / 10 / 30 / 60 s / Manual, UI state `missWait`, 0 = Manual = until tapped), then the next card comes by itself. The full-width **Continue** button (was Next; label counts down, `Continue · 27 s`) skips the wait; it replaces the answer buttons (never overlaps them) and is scrolled into view. Right answers are unchanged (0.7 s / the 3 s bar).
+- Correct answer: auto-advance after 0.7 s. Wrong answer or "Don't know" (v1.32.0, Shay: "30 sec, button to continue, controlled in settings"): the correct answer stays for **30 s** by default (Settings → Wait after a miss: 4 / 10 / 30 / 60 s / Manual, UI state `missWait`, 0 = Manual = until tapped), then the next card comes by itself. The full-width **Continue** button (was Next; label counts down, `Continue · 27 s`) skips the wait; it replaces the answer buttons (never overlaps them) and is scrolled into view. Right answers are unchanged (0.7 s / the 3 s bar). v1.32.1 (Shay: a second tap on Continue pressed the next card's button): taps on the card's controls (options, Don't know, Show answer, grades, peek, clue) are ignored for 0.5 s after a card appears (capture-phase click listener keyed on `cardT`).
 - No suspend feature (Shay asked to remove it).
 - Search ranks exact matches first, then whole-word, then partial; ignores accents. Word-list filters: All / New / Learning / Learned / Tricky.
 - **Progress tab** (v1.15.0): three tiles (learned / learning / new), a streak + answers-today line, a "Words learned" line chart (from `days`), an "Answers, last 14 days" stacked bar chart (from `log`; knew blue, wrong orange, from options aqua, didn't know yellow – validated with the dataviz palette checker, legend with totals, tap a bar for numbers) and a learned/learning bar per deck. Until there are 3 days of real history, each chart shows clearly labelled **sample** data (Shay said made-up data is fine for now); real data replaces it by itself.
