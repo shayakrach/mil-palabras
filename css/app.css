@@ -224,5 +224,12 @@ dialog#storyDlg::backdrop{background:rgba(42,26,20,.5)}
 .stnote{min-height:22px;margin:0;font-weight:600}
 dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{animation:tsOut .16s ease-in forwards}
 @media(prefers-reduced-motion:reduce){dialog#storyDlg[open],dialog#storyDlg.closing{animation:none}}
-.speak.slowt[aria-pressed=true]{background:var(--pri);box-shadow:0 0 0 3px var(--rust)}
-.stbtns.stlisten{grid-template-columns:44px 1fr 1fr;align-items:center}
+/* Listen and Slow are one control: the speaker plays, the turtle next to it switches slow speech on and off. */
+.listenpill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--tint)}
+.listenpill .speak{background:transparent}
+.listenpill .slowt{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;padding:0 14px;border-radius:999px;font-size:20px;line-height:1}
+.listenpill .slowt small{font-size:13px;font-weight:600;color:var(--ink)}
+.listenpill .speak.slowt[aria-pressed=true]{background:var(--pri)!important;box-shadow:inset 0 0 0 2px var(--rust)}
+.listenpill .slowt[aria-pressed=true] small{color:var(--pri-ink)}
+.listenpill .speak.wideS{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 16px;border-radius:999px;font-weight:600;color:var(--ink)}
+.stlisten{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.stlisten>.pri{flex:1;min-width:140px}
