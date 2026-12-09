@@ -2,20 +2,27 @@
 
 Offline flashcard app for the ~1,000 most common Spanish words. Owner: Shay. Used on his Android phone in Chrome.
 
-## Files
-- `index.html` – the whole app (HTML, CSS, JS in one file). Word list is the `RAW` array (`"spanish|english"`, ordered by frequency, exactly 1,000 entries, no duplicates).
-- `index.html` also holds `EX`, one simple example sentence per word (`"spanish|english"`, same order as `RAW`, written by Claude in v1.22.0; the Check validates 1,000 entries and that each contains its word).
-- `manifest.json`, `sw.js`, `icon-192.png`, `icon-512.png` (round icon on a transparent background, purpose `any`), `icon-maskable-192.png`, `icon-maskable-512.png` (full-bleed peach, purpose `maskable`; Android crops it to a circle) – make it installable (PWA) and offline.
-- `tools/check.js` + `.github/workflows/check.yml` – the **Check** GitHub Action on every PR and push to `main`: fails if `RAW` isn't exactly 1,000 `spanish|english` entries or has duplicates, the three version numbers disagree, a PR changes app files without a version bump, the inline scripts or `sw.js` don't parse, or `manifest.json` isn't valid JSON. Run it locally with `node tools/check.js --base origin/main` before pushing.
+## Files (split into code, rules and data in v1.40.0 – Shay: "clear separation between the code base and the business logic")
+Still one page, still offline (plain `<script src>` files, no build step, no modules; they share one global scope, so **load order matters**, see `index.html`).
+- `index.html` – only the page: HTML structure and the `<script>` tags. `css/app.css` – all styling.
+- `data/words.js` – `RAW`, the 1,000 words (`"spanish|english"`, ordered by frequency, exactly 1,000, no duplicates). `data/examples.js` – `EX`, one simple example sentence per word (same order; the Check validates 1,000 entries and that each contains its word). Content only, no logic.
+- `js/config.js` – every tunable number and list: `CFG` (learned step 3, recall step 2, last step 5, clue cap 2, deck size 100, first-100 context words, Just 5 cards = 5, summary days 7, known-word miss wait 10 s, day length), `DEFAULTS` (daily goal 20, forgive misses 2, miss wait 30, backlog guard 40, brake/cap Off), `GAP` (the 6 step gaps), `DEF_W` (60/25/15), `RIGHT_MS`/`SELF_MS`, `LEVELS`, `dirs`, `filters`, `STATK`, `LOGF`, `VOICE_PREF`, `KEY`. **To change a rule, change it here.**
+- `js/state.js` – the runtime state shared by all files (current card, mode, direction, settings values).
+- `js/engine.js` – business logic with no DOM: `nextBox` (the scheduling rule: steps, lapses, clue cap), `pickCalc`/`pickGen` (which card next), word/sentence status, pool and decks, `weekStats`, streak/goal (`dayInfo`), missed words, backlog guard, search scoring, sentence tokens. Reads state and config only.
+- `js/store.js` – saving and loading: `localStorage` progress and UI state, migration of old saves (`fix`), the event log, backup text and the last-backup/sentence-file records. No screen code.
+- `js/ui.js` – everything that touches the page (card rendering, menu, charts, speech, buttons, keyboard) and the start-up calls at the end.
+- `sw.js` (`CORE` lists every file above so the app works offline; never caches `sentences/`), `manifest.json`, `icon-192.png`, `icon-512.png` (round icon on a transparent background, purpose `any`), `icon-maskable-192.png`, `icon-maskable-512.png` (full-bleed peach, purpose `maskable`; Android crops it to a circle) – make it installable (PWA) and offline. **A new code file must be added to `index.html`, `sw.js` CORE and `tools/check.js` `CODE_FILES`** (the Check fails if one is missing).
+- Still not fully separated (honest list): `ui.js` also holds some calculations used only by the screen (chart data, sample data), and `engine.js` still reads the shared globals (`st`, `dir`, `mode`) instead of taking them as arguments; `nextBox` and `weekStats` are the first pure functions. Next steps if wanted: pass state into the engine functions, move the picker's `Math.random` behind a parameter so it can be unit-tested.
+- `tools/check.js` + `.github/workflows/check.yml` – the **Check** GitHub Action on every PR and push to `main`: fails if `RAW` isn't exactly 1,000 `spanish|english` entries or has duplicates, the three version numbers disagree, a PR changes app files (any file listed above) without a version bump, any code file doesn't parse or isn't loaded by `index.html` / cached by `sw.js`, or `manifest.json` isn't valid JSON. Run it locally with `node tools/check.js --base origin/main` before pushing.
 - `sentences/` – the sentence files, kept apart from the app: `index.json` (`{"files":[...]}`) lists them, each file is `{"sentences":[...]}`. Adding a sentence file is not an app change: no version bump. `sentences/starter.json` holds the three starter sentences that used to be built into the HTML.
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.39.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.39.0`
-2. `index.html` header badge – `<span class="ver">v1.39.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.39.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.40.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.40.0`
+2. `index.html` header badge – `<span class="ver">v1.40.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.40.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
-Bump all three in the same commit, on **every** commit that changes `index.html`, `sw.js`, `manifest.json` or the icons:
+Bump all three in the same commit, on **every** commit that changes `index.html`, `css/`, `data/`, `js/`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
 - small fix or removal → PATCH (v1.2.0 → v1.2.1)
 - notes-only commits (`CLAUDE.md`, `README.md`) → no bump, no version in the subject.

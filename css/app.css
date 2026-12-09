@@ -1,0 +1,197 @@
+/* VOICE: friendly, quick, a pocket drill for a long flight
+   IDEA: a warm "club" app: cream page with a faint pattern of line icons, soft white cards, peach buttons
+   PICTURE: the card itself, large, at the top
+   COLOUR and TYPE: cream / peach / deep brown (dark: espresso); Oswald wordmark, Rubik words, Inter text
+   LAYOUT: logo + progress, card, answer buttons, stats, with a round menu button at the top right */
+:root{color-scheme:light dark;--bg:light-dark(#fbf3ee,#1a1411);--ink:light-dark(#2a1a14,#f6ece6);--card:light-dark(#fffbf8,#241d19);--line:light-dark(#efdcd2,#3a2f29);--muted:light-dark(#7a6158,#b8a59b);--pri:#f4a27a;--pri-ink:#2a1a14;--rust:light-dark(#b0502a,#f4a27a);--tint:light-dark(#fbe3d6,#3a2a22);--acc:#f2b705;--ok:light-dark(#1d7a4a,#5fd39a);--bad:light-dark(#b3261e,#ff8a80);--shadow:light-dark(rgba(120,60,30,.10),rgba(0,0,0,.35));
+ --art-sun1:light-dark(#f9dccb,#2b1f19);--art-sun2:light-dark(#f8c9ac,#3a2920);--art-hill1:light-dark(#f6dccd,#241a15);--art-hill2:light-dark(#f0c3a9,#2f2019)}
+.art{position:fixed;pointer-events:none;z-index:-1}.art-sun{top:-48px;right:-48px;width:210px;height:210px}.art-hills{left:0;right:0;bottom:0;width:100%;height:120px}
+dialog#menu .art{z-index:-1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h2,.big{font-family:Rubik,system-ui,sans-serif}
+header{padding:16px max(5vw,16px) 8px}
+header .row{max-width:760px;margin:auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.menubtn{width:48px;min-height:48px;flex:none;background:var(--card);box-shadow:0 4px 12px var(--shadow)}
+.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:50%;flex:none;box-shadow:0 4px 12px var(--shadow)}
+h1{margin:0;font:600 clamp(24px,6.5vw,30px)/1.1 Oswald,Rubik,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.sub{color:var(--muted);font-size:14px}
+.ver{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:var(--tint);color:var(--rust);font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none}
+.progrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:12px}
+.meter{max-width:760px;margin:6px auto 0;height:8px;border-radius:6px;background:var(--tint);overflow:hidden}
+.goalrow{max-width:760px;margin:2px auto 0;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.linkbtn{border:0;background:none;box-shadow:none;color:var(--rust);font-size:13px;font-weight:600;text-decoration:underline;padding:0 4px;margin-left:auto}.goalrow b{color:var(--ink)}
+.meter i{display:block;height:100%;width:0;background:var(--pri);border-radius:6px;transition:width .4s}
+main{max-width:760px;margin:8px auto 0;padding:0 max(4vw,12px) 32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 32px var(--shadow);padding:46px 22px 24px;min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;position:relative}
+/* Progress tab. Chart colours: validated categorical slots (blue, orange, aqua, yellow), stepped per mode. */
+:root{--c1:light-dark(#257de0,#338ced);--c2:light-dark(#f47230,#e76624);--c3:light-dark(#00b894,#00a888);--c4:light-dark(#f2a600,#d28e05);--c1s:light-dark(#b8d5f7,#22476f);--c3s:light-dark(#a8e8d8,#11564a)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 8px;text-align:center}
+.kpi b{display:block;font:700 28px/1.1 Rubik,system-ui,sans-serif}.kpi span{font-size:13px;color:var(--muted)}
+.chead{display:flex;align-items:center;justify-content:space-between;gap:8px}.chead h3{margin:0}
+.sample{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;background:var(--tint);color:var(--rust)}
+.chart{position:relative;margin-top:8px}.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--muted);font:12px Inter,system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:10px;white-space:pre-line;width:max-content;max-width:100%;transform:translate(-50%,-100%);z-index:2}
+.drow{display:grid;grid-template-columns:4.6em 1fr auto;align-items:center;gap:10px;margin-top:8px;font-size:13px}
+.drow .trk{height:10px;border-radius:5px;background:var(--line);display:flex;gap:2px;overflow:hidden}
+.drow .trk i{display:block;height:100%}.drow b{font-weight:600}.drow span:last-child{color:var(--muted);text-align:right}
+/* Card corner: word number and a coloured status badge (New / Learning with steps / Learned). */
+.meta{position:absolute;top:10px;left:14px;max-width:calc(100% - 84px);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;text-align:left}
+.rank{font-size:13px;color:var(--muted)}
+.box{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;line-height:1.6}
+.box:empty{display:none}
+.box.new{background:var(--tint);color:var(--rust)}
+.box.learning{background:color-mix(in srgb,var(--acc) 30%,var(--card));color:light-dark(#5c4300,#ffd75e)}
+.box.learned{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.pips{display:inline-flex;gap:3px}.pips b{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.3}.pips b.on{opacity:1}
+.big{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:700;word-break:break-word}
+.ans{font-size:20px;color:var(--muted);min-height:30px}
+.ans.show{color:var(--ink)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+button.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600;box-shadow:0 6px 16px rgba(229,129,90,.28)}
+.selfq{margin-top:14px;display:grid;gap:8px}
+.selfq .big{min-height:64px;font-size:18px;border-radius:18px}
+.selfq .count{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.selfq .count i{display:block;height:100%;background:var(--rust);transform-origin:left;animation:fill 3s linear forwards}
+.selfq #sqOpt{border-color:var(--rust);color:var(--rust);font-weight:600}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.selfq .count i{animation:none}}
+#after{scroll-margin-bottom:16px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:10px;margin-top:14px}
+.acts button:not(.pri){border-color:var(--rust);color:var(--rust);background:var(--card)}
+.acts .bad{color:var(--bad)!important;border-color:var(--bad)!important}.acts .ok{color:var(--ok)!important;border-color:var(--ok)!important}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin-top:6px}
+.opts button{min-height:56px;line-height:1.2;padding:8px}
+.opts button.right{background:var(--ok);color:#fff;border-color:transparent}
+.opts button.wrong{background:var(--bad);color:#fff;border-color:transparent}
+/* Don't know: point out the answer without the green that means "you got it right". */
+.opts button.shown{border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--ink);font-weight:600}
+section{margin-top:22px}
+h2{font-size:18px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 14px;font-size:14px;border-radius:999px}
+.chips button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink);border-color:transparent;font-weight:600}
+/* Sentences mode: aqua accents so it is clear you are practising sentences, not words. */
+body.sentmode .meter i{background:var(--c3)}
+body.sentmode .card{border:2px solid var(--c3)}
+body.sentmode .pills .seg button[aria-pressed=true]{background:color-mix(in srgb,var(--c3) 22%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 2px var(--c3)}
+body.sentmode #progSub{color:var(--ink);font-weight:600}
+#list{width:100%;border-collapse:collapse;margin-top:10px;font-size:15px}
+#list td{padding:7px 6px;border-bottom:1px solid var(--line)}
+#list td:first-child{color:var(--muted);width:3.5em;text-align:right}
+#list td.w{font-weight:600}
+.wst{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.lv{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line)}
+.lv.l1,.lv.l2{background:var(--acc)}.lv.l3,.lv.l4,.lv.l5{background:var(--ok)}
+.hint{font-size:13px;color:var(--muted);margin-top:8px}
+.big.long{font-size:clamp(24px,6vw,34px);line-height:1.2}
+.tools{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.note{font-size:14px;color:var(--muted);text-align:center;min-height:0;margin-top:8px}
+.note .speak{display:inline;min-height:0;padding:0 4px}
+.mini{min-height:32px;padding:0 8px;font-size:13px;border-radius:8px}
+#list tr.off td{opacity:.45}#list tr.off td:last-child{opacity:1}
+.field{width:100%;min-height:44px;border-radius:14px;border:1px solid var(--line);padding:0 12px;background:var(--card);color:var(--ink);margin-top:8px}
+/* Text only for screen readers. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lbl{display:block;font-size:14px;font-weight:600;margin-top:12px}
+.lbl+.field{margin-top:4px}
+.field.area{min-height:88px;padding:10px 12px;font:14px/1.4 ui-monospace,monospace}
+.err{color:var(--bad);font-size:14px;margin:4px 0 0;min-height:0}
+.err:empty{display:none}
+[aria-invalid=true]{border-color:var(--bad)!important;outline-color:var(--bad)}
+/* Every button: hover (mouse only), pressed and disabled looks. */
+button{transition:background-color .15s,border-color .15s,filter .15s,transform .08s}
+@media(hover:hover){button:hover:not(:disabled){border-color:var(--rust)}button.pri:hover:not(:disabled),.chips button[aria-pressed=true]:hover,.opts button.right:hover,.opts button.wrong:hover{filter:brightness(1.06)}.acts button:not(.pri):hover:not(:disabled){background:var(--tint)}}
+button:active:not(:disabled){transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+/* Auto-play switch next to the speaker: on = every Spanish word is read aloud by itself. */
+.auto{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:44px;padding:0 10px;border:0;background:none;font-size:14px;color:var(--muted)}
+.auto .sw{width:26px;height:15px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background-color .15s}
+.auto .sw::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--card);transition:transform .15s}
+.pills .auto{border:0;box-shadow:none;background:none;font-weight:500;padding:0 8px;color:var(--muted)}.pills .auto[aria-pressed=true]{color:var(--rust);font-weight:700}
+.auto[aria-pressed=true]{color:var(--rust);font-weight:600}
+.auto[aria-pressed=true] .sw{background:var(--rust)}
+.auto[aria-pressed=true] .sw::after{transform:translateX(11px)}
+@media(prefers-reduced-motion:reduce){.auto .sw,.auto .sw::after{transition:none}}
+.wrow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;margin-top:8px}.wrow output{font-weight:600}.wrow input{grid-column:1/-1;width:100%;min-height:44px;accent-color:var(--pri)}
+.hintbox.ctxbox{margin:4px 0 0;padding:6px 10px;font-size:15px}
+.hintbox{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--tint);font-size:16px;line-height:1.35}
+.hintbox{display:flex;gap:10px;align-items:flex-start}.hintbox .hbody{flex:1;min-width:0;align-self:center}.hintbox .hsay{order:2;flex:none}.hintbox b{color:var(--rust)}.hintbox small{display:block;margin-top:6px;color:var(--muted);font-size:13px}
+#hint[aria-expanded=true]{background:var(--pri);color:var(--pri-ink)}
+.speak.big{width:68px;min-height:68px}.speak.big svg{width:30px;height:30px}
+.speak{display:inline-grid;place-items:center;width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:var(--tint);color:var(--rust)}
+/* One switch above the card: Words (adaptive: options first, then recall) or Sentences. */
+.pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 12px}
+.pills button{display:inline-flex;align-items:center;gap:5px;border-radius:999px;font-size:14px;font-weight:600;padding:0 11px;color:var(--rust);border-color:var(--line);box-shadow:0 2px 8px var(--shadow)}
+.pills svg{flex:none;opacity:.8}
+.pills{position:relative}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 8px var(--shadow)}
+.seg{max-width:100%}
+.pills .seg button{justify-content:center;border:0;box-shadow:none;background:none;min-width:0;padding:0 14px}
+.pills .seg button:disabled{opacity:.45;cursor:default}
+body.revmode .card{border:2px solid var(--rust)}body.revmode .meter i{background:var(--rust)}
+body.revmode .pills .seg button[aria-pressed=true]{background:color-mix(in srgb,var(--rust) 22%,var(--card));color:var(--ink);box-shadow:inset 0 0 0 2px var(--rust)}
+body.revmode #progSub{color:var(--ink);font-weight:600}
+@media(max-width:340px){.seg{grid-template-columns:1fr;border-radius:24px;width:100%}.pills .seg button{min-width:0}}
+.pills .seg button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+/* After a missed sentence: which words tripped you up? */
+.review{margin-top:12px;text-align:center}.review .revq{margin:0 0 8px;font-weight:600}.review .chips{justify-content:center}
+.pills button[aria-expanded=true]{border-color:var(--rust);background:var(--tint)}
+@keyframes popIn{from{opacity:0;transform:translateY(-4px)}}
+/* Menu: full screen on phones (dvh, so Chrome's address bar never hides the bottom), a centred panel on wider screens. */
+dialog#menu{border:0;padding:0;isolation:isolate;background:var(--bg);color:var(--ink);width:100%;max-width:100%;height:100%;max-height:100%;height:100dvh;max-height:100dvh;margin:0;inset:0;border-radius:0;box-shadow:0 10px 40px rgba(0,0,0,.3);overflow:auto;overflow-x:hidden;overscroll-behavior:contain}
+dialog#menu::backdrop{background:rgba(42,26,20,.5)}
+@media(min-width:640px){dialog#menu{max-width:600px;margin:auto;border-radius:24px;height:auto;max-height:85vh;max-height:85dvh}}
+.mtop{position:sticky;top:0;z-index:1;background:var(--bg);border-bottom:1px solid var(--line)}
+.mhead{display:flex;align-items:center;gap:8px;padding:10px 12px 10px 16px;background:var(--bg)}
+.mhead h2{flex:1;min-width:0}
+.mhead #menuBack:not(.hide)+h2{margin-left:-4px}
+.mhead h2{margin:0;font:600 22px/1.2 Oswald,Rubik,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.03em;padding-bottom:4px;border-bottom:3px solid var(--pri)}
+.iconbtn{width:44px;padding:0;display:inline-grid;place-items:center;border-radius:50%}
+.mhead h2{border-bottom:0;padding-bottom:0}
+/* Menu home: one row per section (icon, name, what's inside); a row opens its section, Back returns here. */
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:10px;margin-top:12px}
+.mrow{width:100%;min-height:72px;display:flex;align-items:center;gap:14px;text-align:left;border-radius:20px;padding:12px 14px}
+.mrow .mic{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--rust)}
+.mrow .mtx{flex:1;min-width:0;display:grid;gap:2px}.mrow b{font-size:16px}.mrow small{color:var(--mute);font-size:13px;line-height:1.3}
+.mrow .chev{flex:none;width:9px;height:9px;border-right:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-right:4px;opacity:.6}
+.panel{padding:6px 16px calc(24px + env(safe-area-inset-bottom))}
+@media(max-width:300px){.mrow .mic{display:none}.mrow{gap:10px}}
+.panel section,.panel>.block,.panel>.pcard{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px}
+h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
+.block{margin-top:12px}
+/* Backup tab: one status card on top, everything else folded under "More options". */
+.sync{display:flex;align-items:flex-start;gap:12px}.sync h3{margin:0}.sync .hint{margin-top:2px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;margin-top:4px;background:var(--line)}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.off{background:var(--acc)}
+.wide{width:100%;margin-top:14px;min-height:48px}
+/* Reminder on the practice screen when the last backup is a week old (or there is none yet). */
+.nudge{width:100%;margin-top:14px;min-height:48px;border:2px solid var(--acc);border-radius:16px;background:color-mix(in srgb,var(--acc) 12%,var(--card));text-align:left;font-size:15px}
+.more summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
+.more[open] summary::after{transform:rotate(-135deg)}
+.more summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px;border-radius:8px}
+.more h3{margin-top:18px}
+@media(prefers-reduced-motion:reduce){.more summary::after{transition:none}}
+.badbtn{color:var(--bad)!important;border-color:var(--bad)!important}
+@media(prefers-reduced-motion:no-preference){
+ dialog#menu[open]{animation:sheetIn .22s ease-out}
+ dialog#menu.closing{animation:sheetOut .16s ease-in forwards}
+ dialog#menu[open]::backdrop{animation:fadeIn .22s ease-out}
+ .panel:not([hidden]){animation:fadeIn .18s ease-out}
+ .card.enter>*{animation:fadeIn .18s ease-out}
+}
+@keyframes sheetIn{from{transform:translateY(-24px);opacity:0}}
+@keyframes sheetOut{to{transform:translateY(-24px);opacity:0}}
+@keyframes fadeIn{from{opacity:0}}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+@media(max-width:600px){.opts{grid-template-columns:1fr}}
