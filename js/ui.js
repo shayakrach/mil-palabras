@@ -161,7 +161,7 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
 function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
  rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
 $('sqOpt').onclick=()=>selfRate(false);
-function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i});save()}speakText(cur.es)}
+function say(manual,rate){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i,...(rate?{extra:{slow:1}}:{})});save()}speakText(cur.es,false,rate)}
 /* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
    and needs a Spanish voice. So: cancel only if something is playing and wait a moment, pick an es voice, and tell the
    person (on a listen card) to tap the speaker when it did not start or was blocked. */
@@ -169,16 +169,16 @@ let spkTmr=0;
 function speakHelp(msg){if(cur&&lis&&!answerShown())$('note').textContent=msg}
 function pickVoice(){const vs=speechSynthesis.getVoices(),n=x=>x.lang.replace('_','-').toLowerCase();
  for(const p of VOICE_PREF){const v=vs.find(x=>p==='es'?n(x).startsWith('es'):n(x)===p.toLowerCase());if(v)return v}return null}
-function speakText(t,fallback){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=speechRate;
+function speakText(t,fallback,rate){try{const ss=speechSynthesis,u=new SpeechSynthesisUtterance(t);u.rate=rate||speechRate;
  const v=fallback?null:pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang=fallback?'es-ES':'es-AR';
  let started=false;u.onstart=()=>{started=true;clearTimeout(spkTmr)};
- u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};
+ u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true,rate);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};
  clearTimeout(spkTmr);spkTmr=setTimeout(()=>{if(!started)speakHelp('No sound? Tap the speaker. If it stays silent, tap Show text.')},1500);
  const busy=ss.speaking||ss.pending;if(busy)ss.cancel();ss.resume();setTimeout(()=>ss.speak(u),busy?90:0)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
 function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
 function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI();logSettings()}
-$('say').onclick=()=>say(true);
+$('say').onclick=()=>say(true);$('slow').onclick=()=>say(true,SLOW_RATE);
 $('auto').onclick=()=>{setAuto(!auto);if(auto&&cur&&(dir==='es'||$('a').classList.contains('show')))say()};
 $('auto').setAttribute('aria-pressed',String(auto));
 
