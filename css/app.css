@@ -227,10 +227,17 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 /* Listen and Slow are one control: the speaker plays, the turtle next to it switches slow speech on and off. */
 .listenpill{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--tint)}
 .listenpill .speak{background:transparent}
-.listenpill .slowt{display:inline-flex;align-items:center;justify-content:center;gap:5px;width:auto;padding:0 14px;border-radius:999px;font-size:20px;line-height:1}
-.listenpill .slowt small{font-size:13px;font-weight:600;color:var(--ink)}
-.listenpill .speak.slowt[aria-pressed=true]{background:var(--pri)!important;box-shadow:inset 0 0 0 2px var(--rust)}
-.listenpill .slowt[aria-pressed=true] small{color:var(--pri-ink)}
+.ratewrap{display:inline-block}.tools,.stlisten{position:relative}
+.listenpill .rateb{width:auto;min-width:56px;padding:0 12px;border-radius:999px;font-weight:700;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.listenpill .rateb[aria-expanded=true]{background:var(--card);box-shadow:inset 0 0 0 2px var(--rust)}
+.ratepop{position:absolute;z-index:20;top:calc(100% + 8px);left:50%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px);gap:2px;padding:6px 6px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgb(0 0 0 / .25);white-space:nowrap}
+.ratepop.hide{display:none}
+.ratepop .ratet{flex-basis:100%;text-align:center;font-size:12px;font-weight:600;color:var(--muted);padding:2px 0 4px}
+.ratepop button{min-width:44px;min-height:44px;padding:0 6px;border:0;border-radius:12px;background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.ratepop button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+@media (hover:hover){.ratepop button:hover:not([aria-pressed=true]){background:var(--tint)}}
+.ratepop button:active{transform:scale(.96)}
+.stlisten .ratepop{left:0;transform:none}
 .listenpill .speak.wideS{display:inline-flex;align-items:center;gap:6px;width:auto;padding:0 16px;border-radius:999px;font-weight:600;color:var(--ink)}
 .stlisten{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}.stlisten>.pri{flex:1;min-width:140px}
 /* The word being read aloud. */

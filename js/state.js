@@ -1,5 +1,5 @@
 /* Runtime state shared by the other files: current card, settings, mode. Defaults come from config.js. */
-let pickW={...DEF_W},brakeN=DEFAULTS.brakeN,capN=DEFAULTS.capN,goalN=DEFAULTS.goalN,revQ=null,theme='auto',listen=true,lis=false,peeked=false,missWait=DEFAULTS.missWait,speechRate=DEFAULTS.speechRate,slowOn=false,topics=[],meet=true,meetOn=false,quick=null,guardN=DEFAULTS.guardN,ctxOn=true,ctx=false;
+let pickW={...DEF_W},brakeN=DEFAULTS.brakeN,capN=DEFAULTS.capN,goalN=DEFAULTS.goalN,revQ=null,theme='auto',listen=true,lis=false,peeked=false,missWait=DEFAULTS.missWait,speechRate=DEFAULTS.speechRate,topics=[],meet=true,meetOn=false,quick=null,guardN=DEFAULTS.guardN,ctxOn=true,ctx=false;
 let mode='words',lapseX=DEFAULTS.lapseX,qz=false,dir='es',deck=0,slevel='all',filter='all',cur=null,answered=false,tmr=0,recall=false,auto=false,spoken=false;
 let missB0=0;/* step before the miss: words you already know (step 2+) wait at most 10 s, new ones the full wait */
 let cardT=0,audioN=0,revealMs=null,lastSet='';

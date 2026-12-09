@@ -14,7 +14,6 @@ const CFG={
  DAY_MS:864e5};
 /* Defaults of the settings (what is saved from the menu overrides them). */
 const RATES=[[0.5,'0.5×'],[0.6,'0.6×'],[0.7,'0.7×'],[0.8,'0.8×'],[0.9,'0.9×'],[1,'1×']]; /* speaking speed of the Spanish voice (slower is the point) */
-const SLOW_RATE=0.5; /* speed while the turtle switch is on (always clearly slower than the chosen speed) */
 const DEFAULTS={goalN:20,lapseX:2,missWait:30,speechRate:0.9,guardN:40,brakeN:0,capN:0};
 const KEY='milpalabras-v1';
 /* Log columns. One row per event, so the whole history can be loaded into a table or database later. */
