@@ -1,0 +1,186 @@
+{
+ "sentences": [
+  {
+   "es": "El vino es frío.",
+   "en": "The wine is cold.",
+   "level": "easy",
+   "words": [
+    "el",
+    "vino",
+    "es",
+    "frío"
+   ]
+  },
+  {
+   "es": "El restaurante es muy frío.",
+   "en": "The restaurant is very cold.",
+   "level": "easy",
+   "words": [
+    "el",
+    "restaurante",
+    "es",
+    "muy",
+    "frío"
+   ]
+  },
+  {
+   "es": "La sal es para la mesa.",
+   "en": "The salt is for the table.",
+   "level": "easy",
+   "words": [
+    "la",
+    "sal",
+    "es",
+    "para",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "¿Es la sal o el azúcar?",
+   "en": "Is it the salt or the sugar?",
+   "level": "easy",
+   "words": [
+    "es",
+    "la",
+    "sal",
+    "o",
+    "el",
+    "azúcar"
+   ]
+  },
+  {
+   "es": "Uno es de sal y otro es de azúcar.",
+   "en": "One is made of salt and the other of sugar.",
+   "level": "easy",
+   "words": [
+    "uno",
+    "es",
+    "de",
+    "sal",
+    "y",
+    "otro",
+    "es",
+    "de",
+    "azúcar"
+   ]
+  },
+  {
+   "es": "Es más frío que el vino.",
+   "en": "It is colder than the wine.",
+   "level": "easy",
+   "words": [
+    "es",
+    "más",
+    "frío",
+    "que",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Uno es más frío que el otro.",
+   "en": "One is colder than the other.",
+   "level": "easy",
+   "words": [
+    "uno",
+    "es",
+    "más",
+    "frío",
+    "que",
+    "el",
+    "otro"
+   ]
+  },
+  {
+   "es": "Su restaurante es muy frío.",
+   "en": "His restaurant is very cold.",
+   "level": "easy",
+   "words": [
+    "su",
+    "restaurante",
+    "es",
+    "muy",
+    "frío"
+   ]
+  },
+  {
+   "es": "Es el vino de su restaurante.",
+   "en": "It is the wine from his restaurant.",
+   "level": "easy",
+   "words": [
+    "es",
+    "el",
+    "vino",
+    "de",
+    "su",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "La mesa es de un restaurante y la silla también.",
+   "en": "The table is from a restaurant and so is the chair.",
+   "level": "easy",
+   "words": [
+    "la",
+    "mesa",
+    "es",
+    "de",
+    "un",
+    "restaurante",
+    "y",
+    "la",
+    "silla",
+    "también"
+   ]
+  },
+  {
+   "es": "Es otro deporte.",
+   "en": "It is another sport.",
+   "level": "easy",
+   "words": [
+    "es",
+    "otro",
+    "deporte"
+   ]
+  },
+  {
+   "es": "Ya es muy frío.",
+   "en": "It is already very cold.",
+   "level": "easy",
+   "words": [
+    "ya",
+    "es",
+    "muy",
+    "frío"
+   ]
+  },
+  {
+   "es": "Es la sal de la mesa.",
+   "en": "It is the salt from the table.",
+   "level": "easy",
+   "words": [
+    "es",
+    "la",
+    "sal",
+    "de",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "El azúcar también es para la mesa.",
+   "en": "The sugar is also for the table.",
+   "level": "easy",
+   "words": [
+    "el",
+    "azúcar",
+    "también",
+    "es",
+    "para",
+    "la",
+    "mesa"
+   ]
+  }
+ ]
+}
