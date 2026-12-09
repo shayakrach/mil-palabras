@@ -1,6 +1,6 @@
 // Offline support for Mil palabras. VERSION is the cache name: keep it equal to
 // the app version in index.html (<title> and the .ver badge) and bump all three together.
-const VERSION = 'mp-v1.47.0';
+const VERSION = 'mp-v1.48.0';
 const CORE = ['./', 'index.html', 'css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/share.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE.map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting()));
