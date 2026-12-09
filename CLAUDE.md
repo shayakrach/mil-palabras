@@ -17,10 +17,10 @@ Still one page, still offline (plain `<script src>` files, no build step, no mod
 - `sentences/` – the sentence files, kept apart from the app: `index.json` (`{"files":[...]}`) lists them, each file is `{"sentences":[...]}`. Adding a sentence file is not an app change: no version bump. `sentences/starter.json` holds the three starter sentences that used to be built into the HTML.
 
 ## Versioning (same scheme as musiclingo)
-The app version (`vMAJOR.MINOR.PATCH`, currently **v1.41.0**) lives in three places that must always match:
-1. `index.html` `<title>` – `Mil palabras v1.41.0`
-2. `index.html` header badge – `<span class="ver">v1.41.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.41.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+The app version (`vMAJOR.MINOR.PATCH`, currently **v1.42.0**) lives in three places that must always match:
+1. `index.html` `<title>` – `Mil palabras v1.42.0`
+2. `index.html` header badge – `<span class="ver">v1.42.0</span>`
+3. `sw.js` `VERSION` – `'mp-v1.42.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `css/`, `data/`, `js/`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
@@ -52,6 +52,7 @@ Follow musiclingo:
 - Right pick, simplified (v1.27.0, Shay: "too much to read… the default is that I knew it"): the note is just "Right!", a 3 s bar fills and the word counts as **knew** and moves on by itself (logged `selfRated:auto`); the one button, **I needed the options** (key O/2), grades it like Hard (stays at its step, counted "from options", `selfRated:options`). This replaces the v1.21.0 big "I knew it" button and the timeout-counts-as-Not-sure rule; recognising the answer among four options therefore counts as knowing it unless Shay says otherwise. A clue still caps the step.
 - Answer counts per word (v1.7.0) in progress `stat`: `{index: {k: knew, o: from options, w: wrong, d: didn't know}}`. Flashcards/recall: Again = wrong, Hard/Knew it = knew; Don't know = didn't know. Sentences aren't counted. Shown under each word in the Words tab; the **Tricky** filter lists words with wrong + didn't know ≥ 2 and more than knew.
 - Multiple choice colours: your right pick turns green; a wrong pick turns red and the right answer green; "Don't know" marks the right answer with a saffron outline (not green, which Shay found confusing).
+- Sentence repeats (v1.42.0, Shay: a sentence he is unsure of kept coming back): in Sentences mode a sentence is shown at most twice within the last 8 sentence cards (`CFG.SENT_REPEAT_MAX` / `SENT_REPEAT_WINDOW`, `recentS` in engine.js), unless it is the only choice. Words are unchanged.
 - Speaking speed (v1.41.0, Shay: adjust the listening speed, slower): Settings → Speaking speed 0.5×–1× (`speechRate`, default 0.9, list `RATES` in config.js, UI state); `speakText` uses it for every Spanish playback; tapping a speed plays a sample.
 - Spanish voice (v1.31.0, Shay: "make the Spanish speaking Argentinian"): speech asks for `es-AR`; `pickVoice()` takes the phone's es-AR voice if it has one, else es-419, es-US, es-MX, then any Spanish voice; if the phone refuses the language it retries once with es-ES. Android's Google voices often have no es-AR, so the result may be a Latin American voice, not a true Argentine one.
 - Hear it: a round speaker icon under the word, shown on every card in every mode and direction (v1.13.0, Shay asked) (no text, `aria-label`), uses the phone's Spanish voice. The **Auto** switch (v1.9.0; moved in v1.28.0 out of the card to the row next to the Words / Sentences switch, because Shay said it is a page-level setting, not part of the word; speaker icon + "Auto") (the card's top-left shows the word number and a coloured status badge (v1.14.0): New (peach), Learning with 3 dots for the steps to learned (saffron), Learned (green); key A, saved in UI state as `auto`): on = each card's Spanish is read aloud once by itself – when the card appears if the question is Spanish, otherwise when the answer shows; off = only when you tap the speaker. Turning it on also reads the current word if its Spanish is on screen.

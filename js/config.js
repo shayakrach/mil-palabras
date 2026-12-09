@@ -9,6 +9,8 @@ const CFG={
  QUICK_CARDS:5,       /* cards in one Just 5 cards round */
  WEEK_DAYS:7,         /* days in the Progress summary */
  KNOWN_MISS_MAX_S:10, /* longest wait after a miss on a word you already know */
+ SENT_REPEAT_MAX:2,    /* a sentence is shown at most this many times... */
+ SENT_REPEAT_WINDOW:8, /* ...within the last this many sentence cards (when other sentences exist) */
  DAY_MS:864e5};
 /* Defaults of the settings (what is saved from the menu overrides them). */
 const RATES=[[0.5,'0.5×'],[0.6,'0.6×'],[0.7,'0.7×'],[0.8,'0.8×'],[0.9,'0.9×'],[1,'1×']]; /* speaking speed of the Spanish voice (slower is the point) */

@@ -54,6 +54,7 @@ let msgDone=0;
 function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');clearTimeout(tmr);clearInterval(tick);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
  if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
  cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:pickGen(pool(),P().box,P().seen,true);
+ if(S&&cur)noteSentence(cur.k);
  if(quick&&quick.left<=0)cur=null;
  $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');

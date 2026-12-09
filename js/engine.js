@@ -33,8 +33,11 @@ function pickCalc(p,B,S,words){const now=Date.now();
  let wn=pickW.new;
  if(words){const un=p.filter(x=>S[x.k]&&(B[x.k]||0)<CFG.RECALL_BOX).length;if(guardN&&un>=guardN)wn=0;else if(capN&&newToday()>=capN)wn=0;else if(brakeN)wn*=Math.max(.1,1-un/brakeN)}
  return{lists:[due,fresh,learn],w:[pickW.due,wn,pickW.learn]}}
+const recentS=[];/* keys of the last sentence cards shown */
+function noteSentence(k){recentS.push(k);if(recentS.length>CFG.SENT_REPEAT_WINDOW)recentS.shift()}
 function pickGen(p,B,S,words){if(!p.length)return null;
  if(p.length>1)p=p.filter(x=>x!==cur);/* never show the same card twice in a row */
+ if(!words){const n=k=>recentS.filter(x=>x===k).length,q=p.filter(x=>n(x.k)<CFG.SENT_REPEAT_MAX);if(q.length)p=q}/* a sentence you are unsure of does not keep coming back */
  const c=pickCalc(p,B,S,words),g=[0,1,2].filter(i=>c.lists[i].length&&c.w[i]>0);
  if(!g.length){const sp=p.filter(x=>S[x.k]);return sp.length?rnd(sp):p[0]}
  let r=Math.random()*g.reduce((t,i)=>t+c.w[i],0),k=g[g.length-1];for(const i of g){if((r-=c.w[i])<=0){k=i;break}}
