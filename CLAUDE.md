@@ -21,7 +21,7 @@ Still one page, still offline (plain `<script src>` files, no build step, no mod
 The app version (`vMAJOR.MINOR.PATCH`, currently **v1.43.0**) lives in three places that must always match:
 1. `index.html` `<title>` – `Mil palabras v1.43.0`
 2. `index.html` header badge – `<span class="ver">v1.43.0</span>`
-3. `sw.js` `VERSION` – `'mp-v1.42.0'` (the cache name; changing it is what makes installed phones fetch the new app)
+3. `sw.js` `VERSION` – `'mp-v1.43.0'` (the cache name; changing it is what makes installed phones fetch the new app)
 
 Bump all three in the same commit, on **every** commit that changes `index.html`, `css/`, `data/`, `js/`, `sw.js`, `manifest.json` or the icons:
 - new feature or behaviour change → MINOR (v1.1.0 → v1.2.0)
