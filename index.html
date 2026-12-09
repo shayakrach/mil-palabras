@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.40.0</title>
+<title>Mil palabras v1.41.0</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -13,7 +13,7 @@
 <script>try{var t=JSON.parse(localStorage.getItem('milpalabras-v1-ui')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="artSun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--art-sun1)"/><circle cx="100" cy="100" r="54" fill="var(--art-sun2)"/></symbol><symbol id="artHills" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 22C40 -6 80 0 120 20S180 34 200 14V60H0Z" fill="var(--art-hill1)"/><path d="M0 44C50 22 100 30 150 48S190 55 200 42V60H0Z" fill="var(--art-hill2)"/></symbol></defs></svg>
 <svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.40.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.41.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mQuick" class="linkbtn">Just 5 cards ›</button><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -50,6 +50,7 @@
 <div class="panel" id="p-practice" hidden>
 <section><h3 id="hDir">Direction</h3><div class="chips" id="dirs" role="group" aria-labelledby="hDir"></div><p class="hint">Each direction keeps its own progress. Switching starts the other direction from its own start.</p></section>
 <section><h3 id="hDeck">Words</h3><div class="chips" id="decks" role="group" aria-labelledby="hDeck"></div><p class="hint">Roughly in order of how common they are. Start at 1–100 and move on when most are green.</p></section>
+<section><h3 id="hRate">Speaking speed</h3><div class="chips" id="rates" role="group" aria-labelledby="hRate"></div><p class="hint">How fast the Spanish voice speaks. Pick a lower number to hear it slower; tapping a speed plays a sample.</p></section>
 <section><h3 id="hMiss">Wait after a miss</h3><div class="chips" id="misses" role="group" aria-labelledby="hMiss"></div><p class="hint">After a wrong answer or Don't know, the right answer stays this long (seconds); words you already know (step 2 and up) wait at most 10 s. Tap Continue to skip the wait. Manual = it waits until you tap Continue.</p></section>
 <section><h3 id="hCtx">Sentence for the first 100 words</h3><div class="chips" id="ctxs" role="group" aria-labelledby="hCtx"></div><p class="hint">The most common words (de, que, se…) are hard to learn alone, so their example sentence shows on the card. It does not count as a clue. Off = only when you tap ?.</p></section>
 <section><h3 id="hGuard">Pause new words when behind</h3><div class="chips" id="guards" role="group" aria-labelledby="hGuard"></div><p class="hint">When this many words are unfinished (steps 0–1), no new word is started until you review some; the header says so. Off = new words keep coming.</p></section>
