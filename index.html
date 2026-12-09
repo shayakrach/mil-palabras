@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mil palabras v1.37.0</title>
+<title>Mil palabras v1.37.1</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#fbf3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1a1411" media="(prefers-color-scheme: dark)">
@@ -210,7 +210,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 </style><script>try{var t=JSON.parse(localStorage.getItem('milpalabras-v1-ui')||'{}').theme;if(t==='light'||t==='dark')document.documentElement.style.colorScheme=t}catch(e){}</script></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="artSun" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="var(--art-sun1)"/><circle cx="100" cy="100" r="54" fill="var(--art-sun2)"/></symbol><symbol id="artHills" viewBox="0 0 200 60" preserveAspectRatio="none"><path d="M0 22C40 -6 80 0 120 20S180 34 200 14V60H0Z" fill="var(--art-hill1)"/><path d="M0 44C50 22 100 30 150 48S190 55 200 42V60H0Z" fill="var(--art-hill2)"/></symbol></defs></svg>
 <svg class="art art-sun" aria-hidden="true" focusable="false"><use href="#artSun"/></svg><svg class="art art-hills" aria-hidden="true" focusable="false" preserveAspectRatio="none"><use href="#artHills"/></svg>
-<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.37.0</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
+<header><div class="row"><div class="top"><div class="brand"><img class="logo" src="icon-192.png" alt="" width="40" height="40"><h1>Mil palabras <span class="ver">v1.37.1</span></h1></div><button type="button" class="iconbtn menubtn" id="menuBtn" aria-label="Menu" title="Menu" aria-haspopup="dialog" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button></div>
 <div class="progrow"><span class="sub" id="progSub">About 1,000 of the most common Spanish words</span><span class="sub" id="prog">0 / 1000 learned</span></div>
 <div class="meter"><i id="bar"></i></div><div class="sub goalrow"><span id="goalLine"></span><button type="button" id="mQuick" class="linkbtn">Quick 5 ›</button><button type="button" id="mRev" class="linkbtn hide"></button></div></div></header>
 <main>
@@ -251,7 +251,7 @@ h3{font-family:Rubik,system-ui,sans-serif;font-size:16px;margin:0 0 8px}
 <section><h3 id="hCtx">Sentence for the first 100 words</h3><div class="chips" id="ctxs" role="group" aria-labelledby="hCtx"></div><p class="hint">The most common words (de, que, se…) are hard to learn alone, so their example sentence shows on the card. It does not count as a clue. Off = only when you tap ?.</p></section>
 <section><h3 id="hGuard">Pause new words when behind</h3><div class="chips" id="guards" role="group" aria-labelledby="hGuard"></div><p class="hint">When this many words are unfinished (steps 0–1), no new word is started until you review some; the header says so. Off = new words keep coming.</p></section>
 <section><h3 id="hMeet">Meet new words first</h3><div class="chips" id="meets" role="group" aria-labelledby="hMeet"></div><p class="hint">A new word first shows its answer, example sentence and sound with a Got it button, and is quizzed a few cards later. Off = a new word is quizzed straight away.</p></section>
-<section><h3 id="hListen">Listen-only sentences</h3><div class="chips" id="listens" role="group" aria-labelledby="hListen"></div><p class="hint">For sentences you have learned (Spanish → English), the sentence is only played, not shown. Say what it means, then check. Show text is allowed but caps the grade at Barely.</p></section>
+<section><h3 id="hListen">Listen-only sentences</h3><div class="chips" id="listens" role="group" aria-labelledby="hListen"></div><p class="hint">For sentences you have learned (Spanish → English), the sentence is only played, not shown (just a big speaker). Say what it means, then check. Show text is allowed but caps the grade at Barely.</p></section>
 <section><h3 id="hTheme">Appearance</h3><div class="chips" id="themes" role="group" aria-labelledby="hTheme"></div><p class="hint">Auto follows your phone. Light or Dark stays as you choose.</p></section>
 <section><h3 id="hGoal">Daily goal</h3><div class="chips" id="goals" role="group" aria-labelledby="hGoal"></div><p class="hint">Answers per day. The line under the progress bar shows today's count, and your streak counts the days you reached the goal. Off = any answer keeps the streak.</p></section>
 <section><h3 id="hLapse">Forgive misses</h3><div class="chips" id="lapses" role="group" aria-labelledby="hLapse"></div><p class="hint">A word you already know goes back to Learning only after this many misses (it comes back at step 2). Before that it stays learned and returns in about an hour. 1 = right after the first miss.</p></section>
@@ -444,7 +444,8 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
  lis=S&&listen&&dir==='es'&&(P().sbox[cur.k]||0)>=3&&'speechSynthesis' in window;peeked=false;
- if(lis){$('q').textContent='Listen';$('q').className='big';$('rank').textContent+=' · Listen';$('note').textContent='Say what it means, then check.'}
+ show('q',true);
+ if(lis){$('q').textContent='';show('q',false)}
  show('peek',lis);$('say').classList.toggle('big',lis);
  show('say',true);show('hint',!S&&!!EXS[cur.i]);
  /* Auto-play: read the Spanish as soon as it is on screen (here when the question is in Spanish, otherwise with the answer). */
@@ -507,7 +508,7 @@ function endReview(saved){if(!revFor)return;const c=revFor;revFor=null;
  show('review',false);save();next()}
 $('revChips').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
 $('revDone').onclick=()=>endReview(true);$('revSkip').onclick=()=>endReview(false);
-function showAnswer(html){if(lis){$('q').textContent=cur.es;$('q').className='big long'}show('peek',false);if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';renderHint();show('say',true);if(auto)autoSay()}
+function showAnswer(html){if(lis){$('q').textContent=cur.es;$('q').className='big long';show('q',true)}show('peek',false);if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';renderHint();show('say',true);if(auto)autoSay()}
 let tick=0;
 /* After a miss the answer stays for missWait seconds (default 30; 0 = until you tap Continue). Continue skips the wait. */
 function finish(ms,miss){clearInterval(tick);show('acts',false);show('grade',false);show('after',true);const nb=$('nextb');nb.textContent='Continue';nb.focus({preventScroll:true});setTimeout(()=>nb.scrollIntoView({block:'nearest'}),60);clearTimeout(tmr);
