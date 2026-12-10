@@ -230,9 +230,9 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').op
 
 function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goalN:'')+'</b>'+(goalN&&d.today>=goalN?' ✓':goalN?'':' answers');
  if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
-function revBtn(){$('mQuick').textContent=quick?'Stop 5 cards ✕':'Just 5 cards ›';const b=$('mRev'),n=missedWords().length;
- b.textContent=revQ?'Leave mistakes ✕':'Review '+n+' mistake'+(n===1?'':'s')+' ›';b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
-const renderTopicsBtn=()=>{$('topicBtnT').textContent=topicLabel();$('topicBtn').classList.toggle('on',topics.length>0)};
+function revBtn(){$('mQuick').textContent=quick?'Stop 5 cards ✕':'Just 5 cards';$('mQuick').classList.toggle('on',!!quick);$('mRev').classList.toggle('on',!!revQ);const b=$('mRev'),n=missedWords().length;
+ b.textContent=revQ?'Leave mistakes ✕':n+' mistake'+(n===1?'':'s');b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
+const renderTopicsBtn=()=>{$('topicBtnT').textContent=topics.length?topicLabel():'Topics';$('topicBtn').classList.toggle('on',topics.length>0)};
 function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode==='sent');renderTopicsBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
@@ -244,7 +244,7 @@ function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode=
  $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?(topics.length<=2?'Topics: '+topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics')+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'';
  if(quick&&!revQ)$('progSub').textContent='Just 5 cards · '+(quick.left>0?quick.left+' left':'done');
  else if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
- $('prog').innerHTML='<b>'+v.d+'</b> / '+T+(S?' sentences':'')+' learned<span class="sub"> · '+v.l+' learning</span>';$('progSub').classList.toggle('hide',!$('progSub').textContent);$('bar').style.width=(T?v.d/T*100:0)+'%';
+ $('prog').innerHTML='<b>'+v.d+'</b> / '+T+(S?' sentences':'')+' learned';$('progL').textContent=v.l+' learning';$('progSub').classList.toggle('hide',!$('progSub').textContent);$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
 
