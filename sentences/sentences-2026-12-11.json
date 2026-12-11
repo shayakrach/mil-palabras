@@ -1,0 +1,349 @@
+{
+ "sentences": [
+  {
+   "es": "Mi mesa es azul.",
+   "en": "My table is blue.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "mesa",
+    "es",
+    "azul"
+   ]
+  },
+  {
+   "es": "El azúcar es blanco.",
+   "en": "Sugar is white.",
+   "level": "easy",
+   "words": [
+    "el",
+    "azúcar",
+    "es",
+    "blanco"
+   ]
+  },
+  {
+   "es": "Gracias por el vino.",
+   "en": "Thanks for the wine.",
+   "level": "easy",
+   "words": [
+    "gracias",
+    "por",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Perdón, esta mesa no tiene sal.",
+   "en": "Excuse me, this table has no salt.",
+   "level": "easy",
+   "words": [
+    "perdón",
+    "esta",
+    "mesa",
+    "no",
+    "tiene",
+    "sal"
+   ]
+  },
+  {
+   "es": "Hola, bienvenido a mi restaurante.",
+   "en": "Hello, welcome to my restaurant.",
+   "level": "easy",
+   "words": [
+    "hola",
+    "bienvenido",
+    "a",
+    "mi",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Dijo que no tiene tiempo.",
+   "en": "He said he doesn't have time.",
+   "level": "easy",
+   "words": [
+    "dijo",
+    "que",
+    "no",
+    "tiene",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Es un día frío.",
+   "en": "It's a cold day.",
+   "level": "easy",
+   "words": [
+    "es",
+    "un",
+    "día",
+    "frío"
+   ]
+  },
+  {
+   "es": "Adiós, y gracias por todo.",
+   "en": "Goodbye, and thanks for everything.",
+   "level": "easy",
+   "words": [
+    "adiós",
+    "y",
+    "gracias",
+    "por",
+    "todo"
+   ]
+  },
+  {
+   "es": "El presidente dijo que no.",
+   "en": "The president said no.",
+   "level": "easy",
+   "words": [
+    "el",
+    "presidente",
+    "dijo",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "¿Dónde está mi silla?",
+   "en": "Where is my chair?",
+   "level": "medium",
+   "words": [
+    "dónde",
+    "está",
+    "mi",
+    "silla"
+   ]
+  },
+  {
+   "es": "¿Cuánto vale este vino?",
+   "en": "How much is this wine?",
+   "level": "medium",
+   "words": [
+    "cuánto",
+    "vale",
+    "este",
+    "vino"
+   ]
+  },
+  {
+   "es": "Por favor, una mesa para dos.",
+   "en": "A table for two, please.",
+   "level": "medium",
+   "words": [
+    "por",
+    "favor",
+    "una",
+    "mesa",
+    "para",
+    "dos"
+   ]
+  },
+  {
+   "es": "¿Dónde está el restaurante?",
+   "en": "Where is the restaurant?",
+   "level": "medium",
+   "words": [
+    "dónde",
+    "está",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Ella no tiene tiempo para el deporte.",
+   "en": "She has no time for sport.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "no",
+    "tiene",
+    "tiempo",
+    "para",
+    "el",
+    "deporte"
+   ]
+  },
+  {
+   "es": "Ayer vino a mi restaurante.",
+   "en": "Yesterday he came to my restaurant.",
+   "level": "medium",
+   "words": [
+    "ayer",
+    "vino",
+    "a",
+    "mi",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "¿Qué día es hoy?",
+   "en": "What day is today?",
+   "level": "medium",
+   "words": [
+    "qué",
+    "día",
+    "es",
+    "hoy"
+   ]
+  },
+  {
+   "es": "Ella dijo que sí.",
+   "en": "She said yes.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "dijo",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Mi casa no tiene mesa.",
+   "en": "My house has no table.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "casa",
+    "no",
+    "tiene",
+    "mesa"
+   ]
+  },
+  {
+   "es": "No hay nada más bonito que una historia que empieza con una casualidad.",
+   "en": "There is nothing more beautiful than a story that begins with a coincidence.",
+   "level": "hard",
+   "words": [
+    "no",
+    "hay",
+    "nada",
+    "más",
+    "bonito",
+    "que",
+    "una",
+    "historia",
+    "empieza",
+    "con",
+    "casualidad"
+   ]
+  },
+  {
+   "es": "Ayer el presidente dijo algo sobre la historia del país.",
+   "en": "Yesterday the president said something about the history of the country.",
+   "level": "hard",
+   "words": [
+    "ayer",
+    "el",
+    "presidente",
+    "dijo",
+    "algo",
+    "sobre",
+    "la",
+    "historia",
+    "del",
+    "país"
+   ]
+  },
+  {
+   "es": "¿Cuándo empieza el trabajo en la casa del presidente?",
+   "en": "When does the work on the president's house begin?",
+   "level": "hard",
+   "words": [
+    "cuándo",
+    "empieza",
+    "el",
+    "trabajo",
+    "en",
+    "la",
+    "casa",
+    "del",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Antes era presidente, pero ahora solo es un hombre más.",
+   "en": "He used to be president, but now he is just one more man.",
+   "level": "hard",
+   "words": [
+    "antes",
+    "era",
+    "presidente",
+    "pero",
+    "ahora",
+    "solo",
+    "es",
+    "un",
+    "hombre",
+    "más"
+   ]
+  },
+  {
+   "es": "Si hace frío, ella siempre está en casa.",
+   "en": "If it's cold, she is always at home.",
+   "level": "hard",
+   "words": [
+    "si",
+    "hace",
+    "frío",
+    "ella",
+    "siempre",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Según el gobierno, el país va a construir mil casas.",
+   "en": "According to the government, the country is going to build a thousand houses.",
+   "level": "hard",
+   "words": [
+    "según",
+    "el",
+    "gobierno",
+    "país",
+    "va",
+    "a",
+    "construir",
+    "mil",
+    "casas"
+   ]
+  },
+  {
+   "es": "Era un día muy bonito, pero ella estaba en casa.",
+   "en": "It was a very nice day, but she was at home.",
+   "level": "hard",
+   "words": [
+    "era",
+    "un",
+    "día",
+    "muy",
+    "bonito",
+    "pero",
+    "ella",
+    "estaba",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Hoy hay mucho trabajo, así que no puede ir con nosotros.",
+   "en": "Today there is a lot of work, so he can't go with us.",
+   "level": "hard",
+   "words": [
+    "hoy",
+    "hay",
+    "mucho",
+    "trabajo",
+    "así",
+    "que",
+    "no",
+    "puede",
+    "ir",
+    "con",
+    "nosotros"
+   ]
+  }
+ ]
+}
