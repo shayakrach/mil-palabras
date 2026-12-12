@@ -141,3 +141,14 @@ Use it like a real user
 - Keep the app offline and a single page.
 - Never delete anything without his explicit approval, given twice.
 - Number questions when asking him questions.
+
+## Working in a cloud session (Claude Code on the web, Claude Duet)
+Shay also works on this repo from cloud sessions, with his PC off. Everything needed is in this repo; nothing on his PC is required.
+- The cloud machine has Node 22 and Python 3. Run the Check exactly as CI does: `node tools/check.js --base origin/main`.
+- Serve the app with `python3 -m http.server 8765` and test it with Playwright's headless Chromium (installed by the environment's setup script) in place of the PC's built-in browser: viewport 375x812, also with text at 200%. Real audio, the share sheet and installing the PWA can't be tested there; say so in the PR.
+- Progress backups and sentence files: read them from Google Drive through the Drive connector (folder `05 Spanish/Mil palabras`, subfolders `Backups` and `Sentences`). Never ask Shay to paste a backup or a token into the chat.
+- No keys are needed. GitHub access comes from the Claude GitHub App; don't add a personal access token to the environment.
+
+## PR and merge habits (moved here from Claude's notes on Shay's PC, so cloud sessions follow them too)
+- Whenever a PR is mentioned, say which app version it uploads, e.g. "PR 89 (v1.53.0)". For notes-only or sentence-file PRs, say there is no new app version and which version stays live.
+- End with a merge question naming the PR and its app version. Shay approves in chat; then Claude merges with `gh pr merge N --merge`. Never merge without that approval.
