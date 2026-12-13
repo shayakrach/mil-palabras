@@ -3,6 +3,7 @@ const CFG={
  LEARNED_BOX:3,       /* a word at this step or higher counts as learned */
  RECALL_BOX:2,        /* from this step on a word is asked without the four options */
  LAST_BOX:5,          /* highest step */
+ COACH_DAYS:14,         /* days of listening summarised at the start of the backup */
  CLUE_MAX_BOX:2,      /* a clue used before the answer caps the step here */
  DECK_SIZE:100,       /* words per batch in Settings */
  FREQ_WORDS:100,      /* the most frequent words show their example sentence by default */

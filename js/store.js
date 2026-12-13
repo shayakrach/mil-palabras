@@ -31,6 +31,8 @@ const stOf=(d,i)=>{const q=st.dirs[d];return!q.seen[i]?'new':(q.box[i]||0)>=CFG.
 const hasProgress=()=>Object.keys(st.dirs.es.seen).length+Object.keys(st.dirs.en.seen).length>0;
 const listsOf=d=>({learned:W.filter(w=>stOf(d,w.i)==='learned').map(w=>w.es),learning:W.filter(w=>stOf(d,w.i)==='learning').map(w=>w.es)});
 const backupText=()=>JSON.stringify({app:'milpalabras',v:4,logFields:LOGF,appVersion:appVersion(),at:new Date().toISOString(),
+ /* coach comes before the long parts on purpose (see listenSummary). */
+ coach:{speed:speechRate,autoPlay:auto,listenCards:listen,...listenSummary(st.log,st.dirs.es,getSL(),W,Date.now())},
  ...listsOf('es'),byDirection:{es:listsOf('es'),en:listsOf('en')},
  sentenceCount:getSL().length,st});
 const today=()=>new Date().toISOString().slice(0,10);
