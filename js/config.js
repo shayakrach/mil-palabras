@@ -3,6 +3,8 @@ const CFG={
  LEARNED_BOX:3,       /* a word at this step or higher counts as learned */
  RECALL_BOX:2,        /* from this step on a word is asked without the four options */
  LAST_BOX:5,          /* highest step */
+ SOON_CARDS:3,          /* "Ask me again soon": how many cards later the word returns */
+ LISTEN_WORD_BOXES:[2,3],/* listen-first words: heard, not shown, at these steps */
  COACH_DAYS:14,         /* days of listening summarised at the start of the backup */
  CLUE_MAX_BOX:2,      /* a clue used before the answer caps the step here */
  DECK_SIZE:100,       /* words per batch in Settings */
