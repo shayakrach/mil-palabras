@@ -11,6 +11,10 @@ function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,
  $('pickInfo').textContent='Right now in Words: '+c.lists[0].length+' due, '+c.lists[1].length+' new, '+c.lists[2].length+' learning. Next card: due '+pc(0)+'%, new '+pc(1)+'%, learning '+pc(2)+'%. New words started today: '+newToday()+(capN?' of '+capN:'')+'.'}
 for(const [id,k] of wIds){$(id).oninput=()=>{setW(k,+$(id).value);syncW();renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
 $('wReset').onclick=()=>{pickW={...DEF_W};syncW();renderPickInfo();logSettings();saveUI()};
+/* Settings explanations: the (i) button opens its note, one at a time; a tap elsewhere or Esc closes it. */
+function closeTips(focus){for(const b of document.querySelectorAll('.info[aria-expanded=true]')){b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).classList.add('hide');if(focus)b.focus()}}
+document.addEventListener('click',e=>{const b=e.target.closest('.info');if(b){const was=b.getAttribute('aria-expanded')==='true';closeTips();if(!was){b.setAttribute('aria-expanded','true');$(b.getAttribute('aria-controls')).classList.remove('hide')}return}if(!e.target.closest('.itip'))closeTips()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.querySelector('.info[aria-expanded=true]')){e.preventDefault();e.stopPropagation();closeTips(true)}},true);
 function renderChips(){
  const go=()=>{logSettings();saveUI();renderChips();stats();next()};
  chips($('dirs'),dirs,dir,k=>dir=k,go);
@@ -305,7 +309,7 @@ $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSen
 function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
 /* Menu: a modal with a home list of sections; a row opens its section, Back returns to the list.
    Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
-const menu=$('menu'),SECS={home:'Menu',practice:'Practice',words:'Words',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
+const menu=$('menu'),SECS={home:'Menu',practice:'Settings',words:'Words',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Progress tab: three tiles, learned over time, answers per day, and a bar per deck.
    Until there are 3 days of real history the two charts show clearly labelled sample data. */

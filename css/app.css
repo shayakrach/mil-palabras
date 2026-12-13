@@ -258,3 +258,24 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .chiprow .chip.on,.topicrow button.chip.on{background:color-mix(in srgb,var(--rust) 16%,var(--card));border-color:var(--rust);color:var(--rust)}
 .chiprow .chip.hide{display:none}
 .menuver{margin:18px 4px 4px;text-align:center;font-size:12px;color:var(--muted)}.menuver .ver{margin:0}
+
+/* Settings (v1.56.0): compact rows; the explanations open from the (i) button, one at a time. */
+#p-practice section{position:relative;margin-top:8px;padding:10px 12px;border-radius:16px}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.shead h3{margin:0;font-size:15px}
+.shead .info{flex:none;width:44px;min-height:44px;padding:0;margin:-9px -10px -9px 0;border:0;background:transparent;box-shadow:none}
+.info span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;color:var(--rust);font:italic 700 13px/1 Georgia,serif}
+.info[aria-expanded=true] span{background:var(--rust);color:var(--card)}
+.itip{position:absolute;z-index:20;top:46px;left:8px;right:8px;margin:0;padding:12px 14px;border-radius:14px;background:var(--card);border:1.5px solid var(--rust);box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:13px;line-height:1.45}
+#p-practice .chips{gap:6px}#p-practice .chips button{flex:1 0 auto;min-width:44px;padding:0 10px}
+#p-practice .grid5 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}#p-practice .grid5 .chips button{padding:0 2px;font-size:13px}
+#p-practice .row6 .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:5px}#p-practice .row6 .chips button{padding:0}
+#p-practice .two .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+#p-practice section.inline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-block:8px}#p-practice section.inline .shead{margin:0}
+#p-practice section.inline .shead{flex:1 1 130px;justify-content:flex-start;gap:0}#p-practice section.inline .info{margin:0}
+#p-practice section.inline .chips{flex:0 0 auto;margin-left:auto}#p-practice section.inline .chips button{min-width:52px}
+.sub-set{position:relative;margin-top:10px}.sub-set .shead h3{font-size:14px}
+.rules>summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center;justify-content:space-between;list-style:none;margin-top:12px;padding:0 14px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.rules>summary::-webkit-details-marker{display:none}
+.rules>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.rules[open]>summary::after{transform:rotate(-135deg)}
+.rules>summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
