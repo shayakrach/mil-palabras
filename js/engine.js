@@ -93,3 +93,27 @@ function weekStats(log,dirv,now){const from=now-CFG.WEEK_DAYS*CFG.DAY_MS,A=log.f
  const miss={};for(const r of A)if(r[7]==='w'||r[7]==='d')miss[r[6]]=(miss[r[6]]||0)+1;
  const top=Object.entries(miss).filter(e=>e[1]>=2&&W[e[0]]).sort((a,b)=>b[1]-a[1]).slice(0,3);
  return{n:A.length,ok,days:days.size,got:got.size,top}}
+
+/* Listening summary for the coach chat: the last CFG.COACH_DAYS days of Spanish → English listening. It goes at the
+   START of the backup, because the reader that chat uses stops after about 100,000 characters. Pure: everything
+   comes in as arguments. `names` turns a log item (sentence ID, word number) into its Spanish text. */
+function listenSummary(log,dirState,sentences,words,now){
+ const from=now-CFG.COACH_DAYS*CFG.DAY_MS,byId={};for(const x of sentences)if(x&&x.id)byId[x.id]=x;
+ const name=i=>typeof i==='number'?(words[i]||{}).es:byId[i]?byId[i].es:i;
+ const zero=()=>({knew:0,barely:0,missed:0,dontKnow:0,peeks:0,replays:0});
+ const total={listen:zero(),speakerTaps:0,slowTaps:0,storyRight:0,storyAnswers:0},days={},sent={},taps={};
+ const day=t=>{const k=dayKey(t);return days[k]||(days[k]={date:k,answers:0,listen:zero(),speakerTaps:0})};
+ for(const r of log){const [t,,event,dirv,,,item,result,,b,,,audio,x]=r;if(t<from||dirv!=='es')continue;const e=x||{};
+  if(event==='answer'){const d=day(t);d.answers++;
+   if(e.fmt==='listen'){const s=sent[item]||(sent[item]={id:item,es:name(item),step:0,heard:0,...zero()});s.heard++;s.step=b;
+    const k=result==='d'?'dontKnow':e.grade===2?'knew':e.grade===1?'barely':'missed',re=Math.max(0,(audio||0)-1);
+    for(const o of [s,d.listen,total.listen]){o[k]++;o.replays+=re;if(e.peek)o.peeks++}}}
+  else if(event==='audio'&&!e.story){day(t).speakerTaps++;total.speakerTaps++;if(e.rate)total.slowTaps++;const n=name(item);if(n)taps[n]=(taps[n]||0)+1}
+  else if(event==='story_answer'){total.storyAnswers++;if(result==='k')total.storyRight++}}
+ const top=(o,n)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n);
+ const miss=c=>(c.w||0)+(c.d||0);
+ return{days:CFG.COACH_DAYS,total,byDay:Object.values(days).sort((a,b)=>b.date<a.date?-1:1),
+  listenSentences:Object.values(sent).sort((a,b)=>(b.missed+b.dontKnow+b.peeks)-(a.missed+a.dontKnow+a.peeks)).slice(0,30),
+  mostTapped:top(taps,15).map(([es,n])=>({es,taps:n})),
+  hardestSentences:Object.entries(dirState.sstat).filter(([,c])=>miss(c)).sort((a,b)=>miss(b[1])-miss(a[1])).slice(0,10).map(([id,c])=>({id,es:name(id),missed:miss(c),knew:c.k||0})),
+  trippedWords:top(dirState.sprob,15).map(([word,n])=>({word:word==='*'?'(sentence structure)':word,times:n}))}}
