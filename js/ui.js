@@ -165,7 +165,8 @@ function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv
 /* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
    and needs a Spanish voice. So: cancel only if something is playing and wait a moment, pick an es voice, and tell the
    person (on a listen card) to tap the speaker when it did not start or was blocked. */
-let spkTmr=0;
+let spkTmr=0,spkGo=0;
+function stopSpeech(){clearTimeout(spkGo);clearTimeout(spkTmr);try{speechSynthesis.cancel()}catch(e){}hlClear()}
 function speakHelp(msg){if(cur&&lis&&!answerShown())$('note').textContent=msg}
 function pickVoice(){const vs=speechSynthesis.getVoices(),n=x=>x.lang.replace('_','-').toLowerCase();
  for(const p of VOICE_PREF){const v=vs.find(x=>p==='es'?n(x).startsWith('es'):n(x)===p.toLowerCase());if(v)return v}return null}
@@ -196,7 +197,8 @@ function speakText(t,fallback,rate){lastSpoken=t;try{const ss=speechSynthesis,u=
  let started=false;u.onstart=()=>{started=true;clearTimeout(spkTmr)};
  u.onerror=e=>{if(e.error==='canceled'||e.error==='interrupted')return;clearTimeout(spkTmr);if(!fallback&&(e.error==='language-unavailable'||e.error==='voice-unavailable'||e.error==='synthesis-failed')){speakText(t,true,rate);return}speakHelp(e.error==='not-allowed'?'Tap the speaker to listen.':'No Spanish voice found on this phone. Tap Show text.')};
  clearTimeout(spkTmr);spkTmr=setTimeout(()=>{if(!started)speakHelp('No sound? Tap the speaker. If it stays silent, tap Show text.')},1500);
- const busy=ss.speaking||ss.pending;if(busy)ss.cancel();ss.resume();setTimeout(()=>ss.speak(u),busy?90:0)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
+ if($('storyDlg').open)storyPlaying(u);
+ const busy=ss.speaking||ss.pending;if(busy)ss.cancel();ss.resume();clearTimeout(spkGo);spkGo=setTimeout(()=>ss.speak(u),busy?90:0)}catch(e){$('note').textContent='Audio isn’t available on this device.'}}
 /* Read each card's Spanish once by itself; the short wait lets the card change first. */
 function autoSay(){if(spoken||!cur)return;spoken=true;const c=cur;setTimeout(()=>{if(cur===c)say()},150)}
 function setAuto(on){auto=on;$('auto').setAttribute('aria-pressed',String(on));saveUI();logSettings()}

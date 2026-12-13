@@ -14,7 +14,12 @@ async function loadStories(){if(stBusy||!navigator.onLine)return;stBusy=true;
  catch(e){/* offline: the saved stories stay */}
  finally{stBusy=false}}
 let stView='list';
-function stShow(v){stView=v;for(const id of['stList','stRead','stQuiz','stDone'])$(id).classList.toggle('hide',id!=='st'+{list:'List',read:'Read',quiz:'Quiz',done:'Done'}[v]);$('stBack').classList.toggle('hide',v==='list');$('stTitle').textContent=v==='list'||!stCur?'Stories':stCur.title}
+/* While the story is being read, Listen is a Stop button. stUtt is the reading in progress (null = silent). */
+let stUtt=null;
+function storyPlaying(u){stUtt=u;const b=$('stSay');b.textContent=u?'■ Stop':'🔊 Listen';b.setAttribute('aria-label',u?'Stop reading':'Hear the story');
+ if(u){const done=()=>{if(stUtt===u)storyPlaying(null)};u.addEventListener('end',done);u.addEventListener('error',done)}}
+function stopStory(){if(!stUtt)return;stopSpeech();storyPlaying(null)}
+function stShow(v){stopStory();stView=v;for(const id of['stList','stRead','stQuiz','stDone'])$(id).classList.toggle('hide',id!=='st'+{list:'List',read:'Read',quiz:'Quiz',done:'Done'}[v]);$('stBack').classList.toggle('hide',v==='list');$('stTitle').textContent=v==='list'||!stCur?'Stories':stCur.title}
 function renderStoryList(){stShow('list');
  $('stList').innerHTML=stories.length?stories.map(s=>{const r=sres[s.id];return '<button type="button" class="strow" data-id="'+esc(s.id)+'"><b>'+esc(s.title)+'</b><span>'+esc(s.level||'easy')+' · '+s.questions.length+' questions'+(r?' · best '+r.best+'/'+s.questions.length:' · new')+'</span></button>'}).join(''):'<p class="hint">No stories yet. Connect to the internet once and they arrive by themselves.</p>'}
 function openStory(id){stCur=stories.find(s=>s.id===id);if(!stCur)return;stShow('read');
@@ -31,11 +36,11 @@ function nextQ(){if(stQ<stCur.questions.length-1){stQ++;showQ();return}
  logEv('story_done',{item:stCur.id,result:stRight===T?'k':'w',extra:{right:stRight,of:T}});save();
  stShow('done');$('stScore').textContent=stRight+' of '+T+' right';$('stMsg').textContent=stRight===T?'Perfect.':stRight>=T/2?'Good. Read it once more and try again?':'Read it again, then try the questions once more.'}
 function openStories(){$('storyDlg').showModal();renderStoryList();loadStories()}
-function closeStories(){const d=$('storyDlg');if(!d.open||d.classList.contains('closing'))return;const done=()=>{d.classList.remove('closing');d.close();$('mStory').focus()};if(reduced())done();else{d.classList.add('closing');setTimeout(done,160)}}
+function closeStories(){const d=$('storyDlg');if(!d.open||d.classList.contains('closing'))return;stopStory();const done=()=>{d.classList.remove('closing');d.close();$('mStory').focus()};if(reduced())done();else{d.classList.add('closing');setTimeout(done,160)}}
 $('mStory').onclick=openStories;$('stClose').onclick=closeStories;
 $('stBack').onclick=()=>{if(stView==='quiz'||stView==='done')stShow('read');else renderStoryList()};
 $('stList').onclick=e=>{const b=e.target.closest('.strow');if(b)openStory(b.dataset.id)};
-$('stSay').onclick=()=>{if(stCur)speakText(stCur.es.join(' '));logEv('audio',{item:stCur&&stCur.id,extra:{story:1}})};
+$('stSay').onclick=()=>{if(stUtt){stopStory();return}if(!stCur)return;speakText(stCur.es.join(' '));logEv('audio',{item:stCur.id,extra:{story:1}})};
 $('stGo').onclick=startQuiz;$('stOpts').onclick=e=>{const b=e.target.closest('button');if(b)pickAnswer(+b.dataset.i)};$('stNext').onclick=nextQ;
 $('stAgain').onclick=()=>stShow('read');$('stTry').onclick=startQuiz;$('stAll').onclick=renderStoryList;
 $('storyDlg').addEventListener('cancel',e=>{e.preventDefault();closeStories()});
