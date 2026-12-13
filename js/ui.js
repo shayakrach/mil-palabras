@@ -59,7 +59,7 @@ function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.co
  if(open&&!answerShown()&&!hinted&&!ctx){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall',...(hintPhrase?{phrase:1}:{})}});save()}
  show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
 $('hint').onclick=toggleHint;
-$('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;quick=null;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
+$('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
 $('hintbox').addEventListener('click',e=>{if(!cur||cur.s)return;
  if(e.target.closest('.hmore')){hintPhrase=false;renderHint();logEv('hint_more',{item:cur.i});save();return}
  if(e.target.closest('.hsay')){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(hintPhrase?memoOf(cur).p[0]:EXS[cur.i].es)}});
@@ -80,13 +80,9 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(notWaiting(soon,pool(),dir),P().box,P().seen,true);
  hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur&&x.d===dir)));show('soon',!S&&!!cur);
  if(S&&cur)noteSentence(cur.k);
- if(quick&&quick.left<=0)cur=null;
  $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');
  show('opts',false);$('opts').innerHTML='';show('selfq',false);show('grade',false);show('after',false);
- if(!cur&&quick&&quick.left<=0){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';$('q').textContent='5 cards done';$('q').className='big';
-  $('a').textContent=quick.right+' of '+quick.total+' right. Nice.';$('a').className='ans show';show('acts',false);show('say',false);show('hint',false);
-  show('after',true);const nb=$('nextb');nb.textContent='Another 5';nb.focus({preventScroll:true});stats();return}
  if(!cur){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';
   $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
   $('a').textContent=S?'Sentences are added as you learn more words.':'This deck is empty.';
@@ -138,7 +134,6 @@ function rec(g,kind,extra){if(cur.s&&peeked&&g>1)g=1;const B=cur.s?P().sbox:P().
  logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(ctx&&!cur.s?{ctx:1}:{}),...(cur.s?(lis?{fmt:'listen'}:{}):{fmt:qz?'options':'recall'}),...(lis&&!cur.s?{listen:1}:{}),...(peeked?{peek:1}:{}),...(lapseX2||{}),...(extra||{})}});
  if(lapseX2&&lapseX2.demoted)logEv('demote',{item:cur.i,b0,b,extra:{lapses:lapseX2.lapse,limit:lapseX}});
  if(revQ&&!cur.s){const j=revQ.indexOf(cur.i);if(j>=0){revQ.splice(j,1);if(g===0)revQ.push(cur.i)}}
- if(quick&&quick.left>0){quick.left--;if(g>0)quick.right++}
  stats();save()}
 function grade(g){rec(g,g===0?'w':'k');if(g===1&&!cur.s&&soonR!=='off'){queueSoon(cur);logEv('soon',{item:cur.i,extra:{notSure:1}});save()}if(g===0&&cur.s)startReview();else if(g===0&&showMemo())finish(wrongMs(),true);else next()}
 /* Review after a missed sentence: tap the words (or the structure) that tripped you up. Logged as `sentence_review`
@@ -168,11 +163,8 @@ $('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$
 /* A second tap on Continue (or on a card that just auto-advanced) must not hit the NEW card's buttons: ignore card taps for 0.5 s after a card appears. */
 document.addEventListener('click',e=>{if(Date.now()-cardT<500&&e.target.closest('#opts,#dk,#flip,#grade,#peek,#hint,#soon,#memo')){e.stopPropagation();e.preventDefault()}},true);
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;function meetDone(){const Se=P().seen,B=P().box;if(!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
- B[cur.k]=B[cur.k]||0;Se[cur.k]=Date.now();if(quick&&quick.left>0){quick.left--;quick.right++}logEv('meet',{item:cur.i,ms:Date.now()-cardT,audio:audioN});stats();save();next()}
-function startQuick(){quick={left:CFG.QUICK_CARDS,right:0,total:CFG.QUICK_CARDS};revQ=null;logEv('quick',{extra:{n:5}});saveQ();stats();renderChips();next()}
-function saveQ(){save()}
-$('mQuick').onclick=()=>{if(quick){quick=null;stats();renderChips();next();return}startQuick()};
-$('nextb').onclick=()=>{if(quick&&quick.left<=0&&!cur){startQuick();return}if(meetOn){meetDone();return}logEv('next_early',{item:cur&&(cur.s?cur.id:cur.i)});next()};
+ B[cur.k]=B[cur.k]||0;Se[cur.k]=Date.now();logEv('meet',{item:cur.i,ms:Date.now()-cardT,audio:audioN});stats();save();next()}
+$('nextb').onclick=()=>{if(meetOn){meetDone();return}logEv('next_early',{item:cur&&(cur.s?cur.id:cur.i)});next()};
 $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=+b.dataset.i===cur.i;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
@@ -257,7 +249,7 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').op
 
 function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goalN:'')+'</b>'+(goalN&&d.today>=goalN?' ✓':goalN?'':' answers');
  if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
-function revBtn(){$('mQuick').textContent=quick?'Stop 5 cards ✕':'Just 5 cards';$('mQuick').classList.toggle('on',!!quick);$('mRev').classList.toggle('on',!!revQ);const b=$('mRev'),n=missedWords().length;
+function revBtn(){$('mRev').classList.toggle('on',!!revQ);const b=$('mRev'),n=missedWords().length;
  b.textContent=revQ?'Leave mistakes ✕':n+' mistake'+(n===1?'':'s');b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
 const renderTopicsBtn=()=>{$('topicBtnT').textContent=topics.length?topicLabel():'Topics';$('topicBtn').classList.toggle('on',topics.length>0)};
 function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode==='sent');renderTopicsBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
@@ -269,8 +261,7 @@ function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode=
  const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
  const v=S?scs:(TW||deck)?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:TW?TW.length:deck?decks[deck].b-decks[deck].a:tot;
  $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?(topics.length<=2?'Topics: '+topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics')+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'';
- if(quick&&!revQ)$('progSub').textContent='Just 5 cards · '+(quick.left>0?quick.left+' left':'done');
- else if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
+ if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
  $('prog').innerHTML='<b>'+v.d+'</b> / '+T+(S?' sentences':'')+' learned';$('progL').textContent=v.l+' learning';$('progSub').classList.toggle('hide',!$('progSub').textContent);$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
@@ -385,7 +376,7 @@ function chartAnswers(){const box=$('chAnswers');box.innerHTML='';
 /* Last 7 days (v1.39.0), from the log, for the current direction: answers, share right, words that reached learned, days practised, trickiest words. */
 function weekSummary(){const w=weekStats(st.log,dir,Date.now()),kp=(v,l)=>'<div class="kpi"><b>'+v+'</b><span>'+l+'</span></div>';
  $('weekK').innerHTML=w.n?kp(w.n,'answers')+kp(Math.round(w.ok/w.n*100)+'%','right')+kp(w.got,'reached learned'):'';
- $('weekNote').textContent=w.n?'Practised on '+w.days+' of the last '+CFG.WEEK_DAYS+' days.'+(w.top.length?' Trickiest: '+w.top.map(e=>W[e[0]].es+' (missed '+e[1]+'×)').join(', ')+'.':' No word was missed twice.'):'No answers in the last '+CFG.WEEK_DAYS+' days yet. Do a round of Just '+CFG.QUICK_CARDS+' cards.'}
+ $('weekNote').textContent=w.n?'Practised on '+w.days+' of the last '+CFG.WEEK_DAYS+' days.'+(w.top.length?' Trickiest: '+w.top.map(e=>W[e[0]].es+' (missed '+e[1]+'×)').join(', ')+'.':' No word was missed twice.'):'No answers in the last '+CFG.WEEK_DAYS+' days yet.'}
 function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);if(c==='new')n++;else if(c==='learned')d++;else if(c!=='susp')l++}
  $('kLearned').textContent=d;$('kLearning').textContent=l;$('kNew').textContent=n;
  const ans=st.log.filter(r=>r[2]==='answer'),days=new Set(ans.map(r=>dayKey(r[0])));let streak=0;const t=new Date();t.setHours(12,0,0,0);let ms=t.getTime();if(!days.has(dayKey(ms)))ms-=864e5;while(days.has(dayKey(ms))){streak++;ms-=864e5}
