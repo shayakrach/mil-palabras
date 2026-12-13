@@ -8,7 +8,6 @@ const CFG={
  CLUE_MAX_BOX:2,      /* a clue used before the answer caps the step here */
  DECK_SIZE:100,       /* words per batch in Settings */
  FREQ_WORDS:100,      /* the most frequent words show their example sentence by default */
- QUICK_CARDS:5,       /* cards in one Just 5 cards round */
  WEEK_DAYS:7,         /* days in the Progress summary */
  KNOWN_MISS_MAX_S:10, /* longest wait after a miss on a word you already know */
  SENT_REPEAT_MAX:2,    /* a sentence is shown at most this many times... */
