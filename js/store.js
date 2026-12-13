@@ -12,8 +12,8 @@ let st={};
 try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
 st=fix(st);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:DEFAULTS.lapseX;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:DEFAULTS.brakeN;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:DEFAULTS.capN;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:DEFAULTS.goalN;theme=['light','dark'].includes(p.theme)?p.theme:'auto';listen=p.listen!==false;listenW=p.listenW!==false;meet=p.meet!==false;guardN=[0,20,40,60].includes(+p.guardN)&&p.guardN!==undefined?+p.guardN:DEFAULTS.guardN;ctxOn=p.ctxOn!==false;missWait=[0,4,10,30,60].includes(+p.missWait)&&p.missWait!==undefined?+p.missWait:DEFAULTS.missWait;topics=(Array.isArray(p.topics)?p.topics:p.topic?[p.topic]:[]).filter(id=>topicOf(id));slowOn=p.slowOn===true;speechRate=RATES.some(r=>r[0]===+p.speechRate)?+p.speechRate:DEFAULTS.speechRate}catch(e){}
-const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,listenW,missWait,speechRate,topics,meet,guardN,ctxOn}))}catch(e){}};
+try{const p=JSON.parse(localStorage.getItem(KEY+'-ui')||'{}');mode=p.mode==='sent'?'sent':'words';dir=p.dir||dir;deck=p.deck??deck;slevel=p.slevel||slevel;auto=!!p.auto;lapseX=[1,2,3,4,5].includes(+p.lapseX)?+p.lapseX:DEFAULTS.lapseX;if(p.pickW&&['due','new','learn'].every(k=>p.pickW[k]>=0&&p.pickW[k]<=100))pickW={due:+p.pickW.due,new:+p.pickW.new,learn:+p.pickW.learn};normW();brakeN=[0,10,20,30].includes(+p.brakeN)?+p.brakeN:DEFAULTS.brakeN;capN=[0,5,10,20,30,50].includes(+p.capN)?+p.capN:DEFAULTS.capN;goalN=[0,10,20,50,100].includes(+p.goalN)?+p.goalN:DEFAULTS.goalN;theme=['light','dark'].includes(p.theme)?p.theme:'auto';listen=p.listen!==false;listenW=p.listenW!==false;soonR=SOON_RANGES.some(r=>r[0]===p.soonR)?p.soonR:DEFAULTS.soonR;meet=p.meet!==false;guardN=[0,20,40,60].includes(+p.guardN)&&p.guardN!==undefined?+p.guardN:DEFAULTS.guardN;ctxOn=p.ctxOn!==false;missWait=[0,4,10,30,60].includes(+p.missWait)&&p.missWait!==undefined?+p.missWait:DEFAULTS.missWait;topics=(Array.isArray(p.topics)?p.topics:p.topic?[p.topic]:[]).filter(id=>topicOf(id));slowOn=p.slowOn===true;speechRate=RATES.some(r=>r[0]===+p.speechRate)?+p.speechRate:DEFAULTS.speechRate}catch(e){}
+const saveUI=()=>{try{localStorage.setItem(KEY+'-ui',JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,listenW,soonR,missWait,speechRate,topics,meet,guardN,ctxOn}))}catch(e){}};
 if(!decks[deck])deck=0;
 const SESSION=Date.now().toString(36);
 /* st.log keeps every word answer as [time (s), word index, kind k/o/w/d, step before, step after, mode, direction]:
@@ -22,7 +22,7 @@ const SESSION=Date.now().toString(36);
    audio plays, reveal time, the wrong option picked or the wrong text typed), audio taps, early Next, setting
    changes, app opened / hidden / shown, backup and reset (restore rows only in older logs). */
 function logEv(event,o={}){st.log.push([Date.now(),SESSION,event,dir,mode,deck,o.item??null,o.result??null,o.b0??null,o.b??null,o.ms??null,o.since??null,o.audio??null,o.extra??null])}
-function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,listenW,missWait,speechRate,topics,meet,guardN,ctxOn});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
+function logSettings(){const now=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,listenW,soonR,missWait,speechRate,topics,meet,guardN,ctxOn});if(lastSet&&now!==lastSet){logEv('settings',{extra:JSON.parse(now)});save()}lastSet=now}
 /* Backup. Restoring is done outside the app (Claude reads the backup). The backup also lists learned words in plain text, for the sentence skill. */
 /* v3 adds st.log (every word answer) and P().days (daily learned/learning snapshot); logFields names the log columns. */
 /* v4: progress per direction (st.dirs.es / st.dirs.en) and the event log (logFields names its columns).
@@ -40,4 +40,7 @@ const today=()=>new Date().toISOString().slice(0,10);
 /* Back up: Android's share sheet (pick Drive), or a download where sharing files isn't possible.
    The file is .txt because Chrome won't share .json files; the content is the same JSON. */
 const BKEY=KEY+'-backup';let bk={};try{bk=JSON.parse(localStorage.getItem(BKEY)||'{}')||{}}catch(e){}
+/* Words waiting to come back, kept so they survive closing the app. */
+const SOONKEY=KEY+'-soon';try{const a=JSON.parse(localStorage.getItem(SOONKEY)||'[]');if(Array.isArray(a))soon=a.filter(x=>x&&W[x.i]&&x.left<99).map(x=>({w:W[x.i],left:x.left,d:x.d}))}catch(e){}
+const saveSoon=()=>{try{localStorage.setItem(SOONKEY,JSON.stringify(soon.map(x=>({i:x.w.i,left:x.left,d:x.d}))))}catch(e){}};
 const SFKEY=KEY+'-sentfiles';let sf={};try{sf=JSON.parse(localStorage.getItem(SFKEY)||'{}')||{}}catch(e){}

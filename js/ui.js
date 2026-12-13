@@ -28,6 +28,7 @@ function renderChips(){
  chips($('listens'),[[1,'On'],[0,'Off']],listen?1:0,k=>listen=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('themes'),[['auto','Auto'],['light','Light'],['dark','Dark']],theme,k=>theme=k,()=>{applyTheme();logSettings();saveUI();renderChips()});
  chips($('goals'),[[0,'Off'],[10,'10'],[20,'20'],[50,'50'],[100,'100']],goalN,k=>goalN=+k,()=>{logSettings();saveUI();renderChips();goalLine()});
+ chips($('soons'),SOON_RANGES,soonR,k=>soonR=k,()=>{logSettings();saveUI();renderChips()});
  chips($('lapses'),[1,2,3,4,5].map(n=>[n,String(n)]),lapseX,k=>lapseX=+k,()=>{logSettings();saveUI();renderChips()});
  chips($('brakes'),[[0,'Off'],[10,'10'],[20,'20'],[30,'30']],brakeN,k=>brakeN=+k,()=>{logSettings();saveUI();renderChips()});
  chips($('caps'),[[0,'Off'],[5,'5'],[10,'10'],[20,'20'],[30,'30'],[50,'50']],capN,k=>capN=+k,()=>{logSettings();saveUI();renderChips()});
@@ -69,14 +70,15 @@ function showMemo(){const m=memoOf(cur),ps=partners(cur);if(!(m&&m.h)&&!ps.lengt
  $('memo').innerHTML=(m&&m.h?'<p class="mhook">💡 '+esc(m.h)+'</p>':'')+(ps.length?'<p class="mhead2">Don’t mix up</p>'+[cur,...ps.slice(0,2)].map(row).join(''):'');
  show('memo',true);logEv('memo',{item:cur.i});return true}
 $('memo').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{pair:1}});save();speakText(W[+b.dataset.i].es)}};
-$('soon').onclick=()=>{if(!cur||cur.s)return;const on=!soon.some(x=>x.w===cur);soon=soon.filter(x=>x.w!==cur);if(on)soon.push({w:cur,left:CFG.SOON_CARDS});
+function queueSoon(w){soon=soon.filter(x=>!(x.w===w&&x.d===dir));soon.push({w,left:soonDelay(soonR,Math.random()),d:dir});saveSoon()}
+$('soon').onclick=()=>{if(!cur||cur.s)return;const on=!soon.some(x=>x.w===cur&&x.d===dir);soon=soon.filter(x=>!(x.w===cur&&x.d===dir));if(on)queueSoon(cur);else saveSoon();
  $('soon').setAttribute('aria-pressed',String(on));if(on){logEv('soon',{item:cur.i});save()}$('note').textContent=on?'It comes back in a few cards.':''};
 let msgDone=0;
 function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');clearTimeout(tmr);clearInterval(tick);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
  if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
- const again=!S&&!revQ?takeSoon(soon,pool(),cur):null;
- cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(pool(),P().box,P().seen,true);
- hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur)));show('soon',!S&&!!cur);
+ const again=!S&&!revQ?takeSoon(soon,pool(),cur,dir):null;if(!S&&!revQ)saveSoon();
+ cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(notWaiting(soon,pool(),dir),P().box,P().seen,true);
+ hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur&&x.d===dir)));show('soon',!S&&!!cur);
  if(S&&cur)noteSentence(cur.k);
  if(quick&&quick.left<=0)cur=null;
  $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
@@ -138,7 +140,7 @@ function rec(g,kind,extra){if(cur.s&&peeked&&g>1)g=1;const B=cur.s?P().sbox:P().
  if(revQ&&!cur.s){const j=revQ.indexOf(cur.i);if(j>=0){revQ.splice(j,1);if(g===0)revQ.push(cur.i)}}
  if(quick&&quick.left>0){quick.left--;if(g>0)quick.right++}
  stats();save()}
-function grade(g){rec(g,g===0?'w':'k');if(g===0&&cur.s)startReview();else if(g===0&&showMemo())finish(wrongMs(),true);else next()}
+function grade(g){rec(g,g===0?'w':'k');if(g===1&&!cur.s&&soonR!=='off'){queueSoon(cur);logEv('soon',{item:cur.i,extra:{notSure:1}});save()}if(g===0&&cur.s)startReview();else if(g===0&&showMemo())finish(wrongMs(),true);else next()}
 /* Review after a missed sentence: tap the words (or the structure) that tripped you up. Logged as `sentence_review`
    and counted per word in sprob, so the problem words show up in Progress. */
 let revFor=null,revT=0;
@@ -162,7 +164,7 @@ function reveal(){if(!cur||answered)return;revealMs=Date.now()-cardT;showAnswer(
 function dontKnow(){if(!cur||answered)return;answered=true;rec(0,'d');
  if(qz){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
  showAnswer();if(cur.s)startReview();else{showMemo();finish(wrongMs(),true)}}
-$('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$('q').textContent=cur.es;$('q').className=cur.s?'big long':'big';show('peek',false);logEv('peek',{item:cur.s?cur.id:cur.i});if(!cur.s)hinted=true;save();$('note').textContent=cur.s?'Text shown: the best grade is now Barely.':'Text shown: it counts as a clue.'};
+$('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$('q').textContent=cur.es;$('q').className=cur.s?'big long':'big';show('peek',false);logEv('peek',{item:cur.s?cur.id:cur.i});if(!cur.s)hinted=true;save();$('note').textContent=cur.s?'Text shown: the best grade is now Not sure.':'Text shown: it counts as a clue.'};
 /* A second tap on Continue (or on a card that just auto-advanced) must not hit the NEW card's buttons: ignore card taps for 0.5 s after a card appears. */
 document.addEventListener('click',e=>{if(Date.now()-cardT<500&&e.target.closest('#opts,#dk,#flip,#grade,#peek,#hint,#soon,#memo')){e.stopPropagation();e.preventDefault()}},true);
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;function meetDone(){const Se=P().seen,B=P().box;if(!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
