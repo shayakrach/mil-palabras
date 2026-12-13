@@ -47,6 +47,8 @@ function pickGen(p,B,S,words){if(!p.length)return null;
  let r=Math.random()*g.reduce((t,i)=>t+c.w[i],0),k=g[g.length-1];for(const i of g){if((r-=c.w[i])<=0){k=i;break}}
  return k===1?c.lists[1][0]:rnd(c.lists[k])}
 
+/* Words marked "ask me again soon": each new card counts them down; returns the first one that is due and in the pool. */
+function takeSoon(list,p,current){for(const x of list)x.left--;const i=list.findIndex(x=>x.left<=0&&x.w!==current&&p.includes(x.w));return i<0?null:list.splice(i,1)[0].w}
 const qText=w=>dir==='es'?w.es:w.en, aText=w=>dir==='es'?w.en:w.es;
 function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(!qz)return aText(cur);return cur.es+' = '+cur.en}
 
@@ -111,7 +113,8 @@ function listenSummary(log,dirState,sentences,words,now){
    for(const o of [d,total]){o.cards++;o[ok?'right':'wrong']++}
    if(!ok&&typeof id==='number'){missed[es]=(missed[es]||0)+1;d.missed[es]=(d.missed[es]||0)+1}
    if(re){item(items,es).replays+=re;item(d.items,es).replays+=re}
-   if(e.fmt==='listen'){const s=sent[id]||(sent[id]={id,es,step:0,heard:0,...zero()});s.heard++;s.step=b;
+   const byEar=e.fmt==='listen'||e.listen;
+   if(byEar){const s=e.fmt!=='listen'?{heard:0,...zero()}:sent[id]||(sent[id]={id,es,step:0,heard:0,...zero()});s.heard++;s.step=b;
     const k=result==='d'?'dontKnow':e.grade===2?'knew':e.grade===1?'barely':'missed';
     for(const o of [s,d.listen,total.listen]){o[k]++;o.replays+=re;if(e.peek)o.peeks++}}}
   else if(event==='audio'&&!e.story){const d=day(dayKey(t)),es=name(id);d.speakerTaps++;total.speakerTaps++;d.speeds.add(e.rate||1);if(e.rate)total.slowTaps++;

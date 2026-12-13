@@ -24,6 +24,7 @@ function renderChips(){
  chips($('ctxs'),[[1,'On'],[0,'Off']],ctxOn?1:0,k=>ctxOn=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('guards'),[[0,'Off'],[20,'20'],[40,'40'],[60,'60']],guardN,k=>guardN=+k,()=>{logSettings();saveUI();renderChips();stats()});
  chips($('meets'),[[1,'On'],[0,'Off']],meet?1:0,k=>meet=+k===1,()=>{logSettings();saveUI();renderChips()});
+ chips($('listenws'),[[1,'On'],[0,'Off']],listenW?1:0,k=>listenW=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('listens'),[[1,'On'],[0,'Off']],listen?1:0,k=>listen=+k===1,()=>{logSettings();saveUI();renderChips()});
  chips($('themes'),[['auto','Auto'],['light','Light'],['dark','Dark']],theme,k=>theme=k,()=>{applyTheme();logSettings();saveUI();renderChips()});
  chips($('goals'),[[0,'Off'],[10,'10'],[20,'20'],[50,'50'],[100,'100']],goalN,k=>goalN=+k,()=>{logSettings();saveUI();renderChips();goalLine()});
@@ -38,26 +39,44 @@ function renderChips(){
 /* Clue: the word in a simple sentence. Opening it before the answer means you needed a clue, so the word can't reach
    "learned" this time (rec() caps its step). Opening it after the answer is free. */
 const EXS=EX.map(l=>{const p=l.split('|');return{es:p[0],en:p[1]}});
-let hinted=false;
+let hinted=false,hintPhrase=false;
+const memoOf=w=>w&&!w.s?MEMO[w.es]:null;
+const spkBtn=(cls,label,data)=>'<button type="button" class="speak '+cls+'" aria-label="'+label+'" title="'+label+'"'+(data||'')+'><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
 const answerShown=()=>answered||$('a').classList.contains('show');
 function hintHTML(){const e=cur&&!cur.s&&EXS[cur.i];if(!e)return'';
  const spk='<button type="button" class="speak hsay" aria-label="Hear the sentence" title="Hear the sentence"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
  const hi=t=>esc(t).replace(new RegExp('(^|[^\\p{L}])('+reEsc(esc(cur.es))+')(?=[^\\p{L}]|$)','giu'),'$1<b>$2</b>');
- const full=answerShown();let h;
+ const full=answerShown(),m=memoOf(cur);let h;
+ if(hintPhrase&&m&&m.p){const[pe,pn]=m.p,a=dir==='es'?hi(pe):esc(pn),z=dir==='es'?esc(pn):hi(pe);
+  return spkBtn('hsay','Hear the phrase')+'<div class="hbody">'+a+(full?'<small>'+z+'</small>':'')+'<button type="button" class="linkbtn hmore">Show the sentence</button></div>'}
  if(dir==='es')h=hi(e.es)+(full?'<small>'+esc(e.en)+'</small>':'');
  else h=esc(e.en)+(full?'<small>'+hi(e.es)+'</small>':'');
  return spk+'<div class="hbody">'+h+'</div>'}
 function renderHint(){if($('hintbox').classList.contains('hide'))return;$('hintbox').innerHTML=hintHTML()}
 function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.contains('hide');
- if(open&&!answerShown()&&!hinted&&!ctx){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall'}});save()}
+ if(open)hintPhrase=!!(memoOf(cur)||{}).p&&!ctx&&!meetOn;
+ if(open&&!answerShown()&&!hinted&&!ctx){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall',...(hintPhrase?{phrase:1}:{})}});save()}
  show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
 $('hint').onclick=toggleHint;
 $('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;quick=null;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
-$('hintbox').addEventListener('click',e=>{if(e.target.closest('.hsay')&&cur&&!cur.s){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(EXS[cur.i].es)}});
+$('hintbox').addEventListener('click',e=>{if(!cur||cur.s)return;
+ if(e.target.closest('.hmore')){hintPhrase=false;renderHint();logEv('hint_more',{item:cur.i});save();return}
+ if(e.target.closest('.hsay')){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(hintPhrase?memoOf(cur).p[0]:EXS[cur.i].es)}});
+/* After a miss: the memory hook and any word it is easy to mix up with, side by side. Returns false if the word has neither. */
+const partners=w=>w&&!w.s?PAIRS.filter(p=>p.includes(w.es)).map(p=>W.find(x=>x.es===p[p[0]===w.es?1:0])).filter(Boolean):[];
+function showMemo(){const m=memoOf(cur),ps=partners(cur);if(!(m&&m.h)&&!ps.length)return false;
+ const row=w=>'<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+w.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+'</span></div>';
+ $('memo').innerHTML=(m&&m.h?'<p class="mhook">💡 '+esc(m.h)+'</p>':'')+(ps.length?'<p class="mhead2">Don’t mix up</p>'+[cur,...ps.slice(0,2)].map(row).join(''):'');
+ show('memo',true);logEv('memo',{item:cur.i});return true}
+$('memo').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{pair:1}});save();speakText(W[+b.dataset.i].es)}};
+$('soon').onclick=()=>{if(!cur||cur.s)return;const on=!soon.some(x=>x.w===cur);soon=soon.filter(x=>x.w!==cur);if(on)soon.push({w:cur,left:CFG.SOON_CARDS});
+ $('soon').setAttribute('aria-pressed',String(on));if(on){logEv('soon',{item:cur.i});save()}$('note').textContent=on?'It comes back in a few cards.':''};
 let msgDone=0;
 function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');clearTimeout(tmr);clearInterval(tick);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
  if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
- cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:pickGen(pool(),P().box,P().seen,true);
+ const again=!S&&!revQ?takeSoon(soon,pool(),cur):null;
+ cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(pool(),P().box,P().seen,true);
+ hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur)));show('soon',!S&&!!cur);
  if(S&&cur)noteSentence(cur.k);
  if(quick&&quick.left<=0)cur=null;
  $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
@@ -82,7 +101,7 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  else{bl.textContent=stt==='learned'?'Learned':'New';bl.removeAttribute('aria-label')}
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
- lis=S&&listen&&dir==='es'&&(P().sbox[cur.k]||0)>=CFG.LEARNED_BOX&&'speechSynthesis' in window;peeked=false;
+ lis=dir==='es'&&'speechSynthesis' in window&&(S?listen&&(P().sbox[cur.k]||0)>=CFG.LEARNED_BOX:listenW&&!!Se[cur.k]&&CFG.LISTEN_WORD_BOXES.includes(b));peeked=false;
  show('q',true);
  if(lis){$('q').textContent='';show('q',false)}
  show('peek',lis);$('say').classList.toggle('big',lis);
@@ -94,7 +113,7 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
     It is quizzed a few cards later. Nothing is graded here, so it can't be a guess that fails. */
  /* The ~100 most frequent words (de, que, se...) have no clean translation, so their example sentence is shown by default (v1.36.0).
     Shown on its own it is not a clue: no step cap (ctx), unlike opening the ? yourself. */
- if(!S&&ctxOn&&!revQ&&cur.i<CFG.FREQ_WORDS&&EXS[cur.i]&&!(meet&&!Se[cur.k])){ctx=true;$('hintbox').classList.add('ctxbox');show('hintbox',true);$('hint').setAttribute('aria-expanded','true');renderHint()}
+ if(!S&&!lis&&ctxOn&&!revQ&&cur.i<CFG.FREQ_WORDS&&EXS[cur.i]&&!(meet&&!Se[cur.k])){ctx=true;$('hintbox').classList.add('ctxbox');show('hintbox',true);$('hint').setAttribute('aria-expanded','true');renderHint()}
  if(!S&&meet&&!revQ&&!Se[cur.k]){meetOn=true;qz=false;recall=false;answered=true;show('acts',false);show('hint',false);show('opts',false);
   $('a').textContent=aText(cur);$('a').className='ans show';show('hintbox',!!EXS[cur.i]);renderHint();
   $('note').textContent='New word. Read it, listen, then tap Got it.';spoken=false;autoSay();
@@ -114,12 +133,12 @@ function rec(g,kind,extra){if(cur.s&&peeked&&g>1)g=1;const B=cur.s?P().sbox:P().
  if(hinted&&!cur.s){const c=P().stat[cur.k]||(P().stat[cur.k]={});c.c=(c.c||0)+1}
  if(!cur.s&&!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
  B[cur.k]=b;Se[cur.k]=Date.now();
- logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(ctx&&!cur.s?{ctx:1}:{}),...(cur.s?(lis?{fmt:'listen'}:{}):{fmt:qz?'options':'recall'}),...(peeked?{peek:1}:{}),...(lapseX2||{}),...(extra||{})}});
+ logEv('answer',{item:cur.s?cur.id:cur.i,result:kind||(g?'k':'w'),b0,b,ms:Date.now()-cardT,since,audio:audioN,extra:{grade:g,...(revealMs!=null?{revealMs}:{}),...(recall?{recall:1}:{}),...(hinted&&!cur.s?{hint:1}:{}),...(ctx&&!cur.s?{ctx:1}:{}),...(cur.s?(lis?{fmt:'listen'}:{}):{fmt:qz?'options':'recall'}),...(lis&&!cur.s?{listen:1}:{}),...(peeked?{peek:1}:{}),...(lapseX2||{}),...(extra||{})}});
  if(lapseX2&&lapseX2.demoted)logEv('demote',{item:cur.i,b0,b,extra:{lapses:lapseX2.lapse,limit:lapseX}});
  if(revQ&&!cur.s){const j=revQ.indexOf(cur.i);if(j>=0){revQ.splice(j,1);if(g===0)revQ.push(cur.i)}}
  if(quick&&quick.left>0){quick.left--;if(g>0)quick.right++}
  stats();save()}
-function grade(g){rec(g,g===0?'w':'k');if(g===0&&cur.s)startReview();else next()}
+function grade(g){rec(g,g===0?'w':'k');if(g===0&&cur.s)startReview();else if(g===0&&showMemo())finish(wrongMs(),true);else next()}
 /* Review after a missed sentence: tap the words (or the structure) that tripped you up. Logged as `sentence_review`
    and counted per word in sprob, so the problem words show up in Progress. */
 let revFor=null,revT=0;
@@ -133,7 +152,7 @@ function endReview(saved){if(!revFor)return;const c=revFor;revFor=null;
  show('review',false);save();next()}
 $('revChips').onclick=e=>{const b=e.target.closest('button');if(b)b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))};
 $('revDone').onclick=()=>endReview(true);$('revSkip').onclick=()=>endReview(false);
-function showAnswer(html){if(lis){$('q').textContent=cur.es;$('q').className='big long';show('q',true)}show('peek',false);if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';renderHint();show('say',true);if(auto)autoSay()}
+function showAnswer(html){if(lis){$('q').textContent=cur.es;$('q').className=cur.s?'big long':'big';show('q',true)}show('peek',false);if(html)$('a').innerHTML=html;else $('a').textContent=answerText();$('a').className='ans show';renderHint();show('say',true);if(auto)autoSay()}
 let tick=0;
 /* After a miss the answer stays for missWait seconds (default 30; 0 = until you tap Continue). Continue skips the wait. */
 function finish(ms,miss){clearInterval(tick);show('acts',false);show('grade',false);show('after',true);const nb=$('nextb');nb.textContent='Continue';nb.focus({preventScroll:true});setTimeout(()=>nb.scrollIntoView({block:'nearest'}),60);clearTimeout(tmr);
@@ -142,10 +161,10 @@ function finish(ms,miss){clearInterval(tick);show('acts',false);show('grade',fal
 function reveal(){if(!cur||answered)return;revealMs=Date.now()-cardT;showAnswer();$('note').textContent='How did you do?';show('acts',false);show('grade',true);$('good').focus({preventScroll:true})}
 function dontKnow(){if(!cur||answered)return;answered=true;rec(0,'d');
  if(qz){const r=$('opts').querySelector(`[data-i="${cur.i}"]`);if(r)r.classList.add('shown')}
- showAnswer();if(cur.s)startReview();else finish(wrongMs(),true)}
-$('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$('q').textContent=cur.es;$('q').className='big long';show('peek',false);logEv('peek',{item:cur.id});save();$('note').textContent='Text shown: the best grade is now Barely.'};
+ showAnswer();if(cur.s)startReview();else{showMemo();finish(wrongMs(),true)}}
+$('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$('q').textContent=cur.es;$('q').className=cur.s?'big long':'big';show('peek',false);logEv('peek',{item:cur.s?cur.id:cur.i});if(!cur.s)hinted=true;save();$('note').textContent=cur.s?'Text shown: the best grade is now Barely.':'Text shown: it counts as a clue.'};
 /* A second tap on Continue (or on a card that just auto-advanced) must not hit the NEW card's buttons: ignore card taps for 0.5 s after a card appears. */
-document.addEventListener('click',e=>{if(Date.now()-cardT<500&&e.target.closest('#opts,#dk,#flip,#grade,#peek,#hint')){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('click',e=>{if(Date.now()-cardT<500&&e.target.closest('#opts,#dk,#flip,#grade,#peek,#hint,#soon,#memo')){e.stopPropagation();e.preventDefault()}},true);
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;function meetDone(){const Se=P().seen,B=P().box;if(!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
  B[cur.k]=B[cur.k]||0;Se[cur.k]=Date.now();if(quick&&quick.left>0){quick.left--;quick.right++}logEv('meet',{item:cur.i,ms:Date.now()-cardT,audio:audioN});stats();save();next()}
 function startQuick(){quick={left:CFG.QUICK_CARDS,right:0,total:CFG.QUICK_CARDS};revQ=null;logEv('quick',{extra:{n:5}});saveQ();stats();renderChips();next()}
@@ -156,7 +175,7 @@ $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=+b.dataset.i===cur.i;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
  showAnswer();show('acts',false);
- if(!ok){rec(0,'w',{picked:+b.dataset.i});finish(wrongMs(),true);return}
+ if(!ok){rec(0,'w',{picked:+b.dataset.i});showMemo();finish(wrongMs(),true);return}
  if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='';finish(2500);return}
  /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
     countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */

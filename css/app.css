@@ -279,3 +279,9 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .rules>summary::after{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
 .rules[open]>summary::after{transform:rotate(-135deg)}
 .rules>summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+/* After a miss: memory hook and easy-to-mix-up words (v1.58.0). */
+#soon[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
+.memo{margin:10px 0 0;padding:10px 12px;border-radius:14px;background:var(--tint);text-align:left;font-size:15px;line-height:1.4}
+.memo p{margin:0}.memo .mhead2{margin-top:6px;font-size:12px;font-weight:600;color:var(--muted)}
+.mpair{display:flex;align-items:center;gap:10px;margin-top:6px}.mpair span{min-width:0}.mpair b{color:var(--rust)}
+.hbody .hmore{display:block;min-height:44px;padding:0;margin:0}
