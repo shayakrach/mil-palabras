@@ -47,8 +47,13 @@ function pickGen(p,B,S,words){if(!p.length)return null;
  let r=Math.random()*g.reduce((t,i)=>t+c.w[i],0),k=g[g.length-1];for(const i of g){if((r-=c.w[i])<=0){k=i;break}}
  return k===1?c.lists[1][0]:rnd(c.lists[k])}
 
-/* Words marked "ask me again soon": each new card counts them down; returns the first one that is due and in the pool. */
-function takeSoon(list,p,current){for(const x of list)x.left--;const i=list.findIndex(x=>x.left<=0&&x.w!==current&&p.includes(x.w));return i<0?null:list.splice(i,1)[0].w}
+/* Unsure words waiting to come back (one list per direction, `d`). Each new word card counts them down; returns the first
+   one that is due and in the pool. */
+function takeSoon(list,p,current,d){for(const x of list)if(x.d===d)x.left--;const i=list.findIndex(x=>x.d===d&&x.left<=0&&x.w!==current&&p.includes(x.w));return i<0?null:list.splice(i,1)[0].w}
+/* The pool without the words still waiting, so the normal picker does not show them early (unless nothing else is left). */
+function notWaiting(list,p,d){const q=p.filter(x=>!list.some(y=>y.w===x&&y.d===d&&y.left>0));return q.length?q:p}
+/* A random number of cards within a range like '8-13'. */
+function soonDelay(range,r){const[lo,hi]=(range==='off'?DEFAULTS.soonR:range).split('-').map(Number);return lo+Math.floor(r*(hi-lo+1))}
 const qText=w=>dir==='es'?w.es:w.en, aText=w=>dir==='es'?w.en:w.es;
 function answerText(){if(cur.s)return dir==='es'?cur.en:cur.es;if(!qz)return aText(cur);return cur.es+' = '+cur.en}
 

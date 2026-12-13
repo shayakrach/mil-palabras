@@ -3,7 +3,6 @@ const CFG={
  LEARNED_BOX:3,       /* a word at this step or higher counts as learned */
  RECALL_BOX:2,        /* from this step on a word is asked without the four options */
  LAST_BOX:5,          /* highest step */
- SOON_CARDS:3,          /* "Ask me again soon": how many cards later the word returns */
  LISTEN_WORD_BOXES:[2,3],/* listen-first words: heard, not shown, at these steps */
  COACH_DAYS:14,         /* days of listening summarised at the start of the backup */
  CLUE_MAX_BOX:2,      /* a clue used before the answer caps the step here */
@@ -17,7 +16,9 @@ const CFG={
  DAY_MS:864e5};
 /* Defaults of the settings (what is saved from the menu overrides them). */
 const RATES=[[0.5,'0.5×'],[0.6,'0.6×'],[0.7,'0.7×'],[0.8,'0.8×'],[0.9,'0.9×'],[1,'1×']]; /* speaking speed of the Spanish voice (slower is the point) */
-const DEFAULTS={goalN:20,lapseX:2,missWait:30,speechRate:0.9,guardN:40,brakeN:0,capN:0};
+const DEFAULTS={goalN:20,lapseX:2,missWait:30,speechRate:0.9,guardN:40,brakeN:0,capN:0,soonR:'8-13'};
+/* Unsure words (Not sure, or the ↻ button) come back a random number of word cards later, within the chosen range. */
+const SOON_RANGES=[['off','Off'],['4-7','4–7'],['8-13','8–13'],['15-25','15–25']];
 const KEY='milpalabras-v1';
 /* Log columns. One row per event, so the whole history can be loaded into a table or database later. */
 const LOGF=['time','session','event','dir','mode','deck','item','result','stepBefore','stepAfter','responseMs','sinceLastMs','audioPlays','extra'];
