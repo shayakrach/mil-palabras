@@ -66,7 +66,7 @@ $('hintbox').addEventListener('click',e=>{if(!cur||cur.s)return;
 /* After a miss: the memory hook and any word it is easy to mix up with, side by side. Returns false if the word has neither. */
 const partners=w=>w&&!w.s?PAIRS.filter(p=>p.includes(w.es)).map(p=>W.find(x=>x.es===p[p[0]===w.es?1:0])).filter(Boolean):[];
 function showMemo(){const m=memoOf(cur),ps=partners(cur);if(!(m&&m.h)&&!ps.length)return false;
- const row=w=>'<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+w.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+'</span></div>';
+ const row=w=>'<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+w.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+(MEMO[w.es]&&MEMO[w.es].p?'<small>'+esc(MEMO[w.es].p[0])+' · '+esc(MEMO[w.es].p[1])+'</small>':'')+'</span></div>';
  $('memo').innerHTML=(m&&m.h?'<p class="mhook">💡 '+esc(m.h)+'</p>':'')+(ps.length?'<p class="mhead2">Don’t mix up</p>'+[cur,...ps.slice(0,2)].map(row).join(''):'');
  show('memo',true);logEv('memo',{item:cur.i});return true}
 $('memo').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{pair:1}});save();speakText(W[+b.dataset.i].es)}};

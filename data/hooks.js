@@ -49,7 +49,7 @@ const MEMO={
  'sido':{p:['ha sido','it has been']},
  'nada':{h:'nada → nada, nothing at all',p:['de nada','you’re welcome']},
  'algo':{h:'algo → algorithm does something',p:['algo más','something else']},
- 'ayer':{h:'ayer → yesterday’s air',p:['ayer por la noche','last night']},
+ 'ayer':{h:'ayer → “ani er” (I’m awake): yesterday I was awake',p:['ayer por la noche','last night']},
  'además':{h:'además → “a de más”: and more on top, besides',p:['y además','and besides']},
  'hombre':{h:'hombre → homo sapiens: a man',p:['un hombre','a man']},
  'padre':{h:'padre → paternal: father',p:['mi padre','my father']},
@@ -66,6 +66,17 @@ const MEMO={
  'espacio':{h:'espacio → space',p:['hay espacio','there is room']},
  'eres':{h:'eres → “you are” (to one friend)',p:['tú eres','you are']},
  'ella':{h:'ella → Ella is a woman’s name: she',p:['ella es','she is']},
+ 'temprano':{h:'temprano → “tempo”: get going early',p:['muy temprano','very early']},
+ 'tarde':{h:'tarde → “tardy”: late, and late noon is the afternoon',p:['buenas tardes','good afternoon']},
+ 'mes':{h:'mes → “mess”: a whole month of mess',p:['este mes','this month']},
+ 'hora':{h:'hora → hour (the h is silent)',p:['una hora','one hour']},
+ 'nosotros':{h:'nosotros → “nos… oui!”: yes, us, we',p:['con nosotros','with us']},
+ 'usted':{h:'usted → the polite you, once “vuestra merced” (your grace)',p:['¿y usted?','and you?']},
+ 'ellos':{h:'ellos → they (men or a mixed group)',p:['ellos son','they are']},
+ 'bienvenido':{h:'bienvenido → bien + venido = “well come”: welcome',p:['muy bienvenido','very welcome']},
+ 'tiene':{h:'tiene → no s: he or she has',p:['ella tiene','she has']},
+ 'tienes':{h:'tienes → ends in s, like tú: you have',p:['tú tienes','you have']},
+ 'hijo':{h:'hijo → son (with d, dijo, it is “said”)',p:['mi hijo','my son']},
  'mal':{h:'mal → malfunction: bad',p:['muy mal','very bad']}
 };
-const PAIRS=[['muy','más'],['pero','perro'],['soy','voy'],['tiene','tienes'],['cada','hace'],['mucho','muy'],['esa','eso'],['antes','después'],['nada','algo'],['ser','estar'],['hay','ahí'],['como','cómo']];
+const PAIRS=[['hay','hace'],['dijo','hijo'],['muy','más'],['pero','perro'],['soy','voy'],['tiene','tienes'],['cada','hace'],['mucho','muy'],['esa','eso'],['antes','después'],['nada','algo'],['ser','estar'],['hay','ahí'],['como','cómo']];
