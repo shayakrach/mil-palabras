@@ -21,6 +21,15 @@ Still one page, still offline (plain `<script src>` files, no build step, no mod
 - `stories/` – story files, like `sentences/`: `index.json` (`{"files":[...]}`) and files `{"stories":[{id, title, level, es:[paragraphs], questions:[{q, options:[...], a: index of the right option}]}]}`; the Check validates them; `sw.js` never caches `stories/`. Adding a story file is not an app change: no version bump.
 - `sentences/` – the sentence files, kept apart from the app: `index.json` (`{"files":[...]}`) lists them, each file is `{"sentences":[...]}`. Adding a sentence file is not an app change: no version bump. `sentences/starter.json` holds the three starter sentences that used to be built into the HTML.
 
+## Coach notes first (Shay's rule)
+Before starting any change or PR, read the listening coach notes not seen yet, in Drive `05 Language Learning/Mil palabras/Listening/` (read-only: never edit anything there):
+1. `coach-notes-main` (standing instructions, summary, review words, requests for the app). The older `coach-notes` is its archive.
+2. In the `Lessons` folder, only the `lesson-NN-YYYY-MM-DD` docs newer than the last one recorded below.
+3. Use them to decide what to improve: hard words and sentences, hay vs hace, "Requests for the app".
+4. Record the newest lesson file used here. This repo is public: record the file name only, never what the notes say about Shay.
+
+Last lesson read: `lesson-09-2026-12-14`
+
 ## Versioning (same scheme as musiclingo)
 The app version (`vMAJOR.MINOR.PATCH`, currently **v1.61.0**) lives in three places that must always match:
 1. `index.html` `<title>` – `Mil palabras v1.61.0`
