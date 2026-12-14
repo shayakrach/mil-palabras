@@ -173,11 +173,12 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='';finish(2500);return}
  /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
     countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */
- $('note').textContent='';show('selfq',true);
+ $('note').textContent='';show('selfq',true);$('sqGo').focus({preventScroll:true});setTimeout(()=>$('selfq').scrollIntoView({block:'nearest'}),60);
  clearTimeout(tmr);tmr=setTimeout(()=>selfRate(true,true),SELF_MS)};
 function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
+ if(!knew&&soonR!=='off'){queueSoon(cur);logEv('soon',{item:cur.i,extra:{notSure:1}})}
  rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
-$('sqOpt').onclick=()=>selfRate(false);
+$('sqOpt').onclick=()=>selfRate(false);$('sqGo').onclick=()=>selfRate(true);
 function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i,...(speechRate<1?{extra:{rate:speechRate}}:{})});save()}speakText(cur.es)}
 /* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
    and needs a Spanish voice. So: cancel only if something is playing and wait a moment, pick an es voice, and tell the
@@ -285,13 +286,23 @@ function bkShow(){const n=getSL().length,days=bk.last?Math.floor((Date.now()-bk.
  const due=has&&(!bk.last||days>=7);$('bkDot').className='dot '+(due?'off':'ok');
  $('nudge').textContent=bk.last?'Time for a backup – the last one was '+when+'.':'Back up your progress – tap to save it to Drive.';show('nudge',due)}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function fileStamp(){const t=new Date(),p=n=>String(n).padStart(2,'0');return t.getFullYear()+'-'+p(t.getMonth()+1)+'-'+p(t.getDate())+'-'+p(t.getHours())+p(t.getMinutes())}
 $('bkNow').onclick=async()=>{const b=$('bkNow'),m=t=>{$('bkNowMsg').textContent=t};b.disabled=true;m('Preparing the backup…');
- const nowD=new Date(),pad2=n=>String(n).padStart(2,'0'),name='mil-palabras-backup-'+nowD.getFullYear()+'-'+pad2(nowD.getMonth()+1)+'-'+pad2(nowD.getDate())+'-'+pad2(nowD.getHours())+pad2(nowD.getMinutes())+'.txt',f=new File([backupText()],name,{type:'text/plain'});
+ const name='mil-palabras-backup-'+fileStamp()+'.txt',f=new File([backupText()],name,{type:'text/plain'});
  const ok=t=>{bk.last=Date.now();logEv('backup');save();try{localStorage.setItem(BKEY,JSON.stringify(bk))}catch(e){}bkShow();m(t)};
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});ok('Backed up.')}
   else{download(f,name);ok('Saved to Downloads as '+name+'. Move it to Drive › Mil palabras › Backups.')}}
  catch(e){if(e&&e.name==='AbortError')m('Not backed up – you closed the share menu.');
   else{try{download(f,name);ok('Saved to Downloads as '+name+'.')}catch(e2){m('Could not back up on this device.')}}}
+ finally{b.disabled=false}};
+$('wdNow').onclick=async()=>{const b=$('wdNow'),m=t=>{$('wdMsg').textContent=t},r=wordsExport(st.dirs,W,WORDS_MAX_BYTES);
+ if(!r.n){m('No words seen yet. Practise first, then export.');return}
+ const name='mil-palabras-words-'+fileStamp()+'.txt',f=new File([r.text],name,{type:'text/plain'}),count=r.n+' word'+(r.n===1?'':'s')+(r.left?' ('+r.left+' best-known left out to stay small)':'');
+ const ok=t=>{logEv('words_export',{extra:{n:r.n,left:r.left}});save();m(t)};b.disabled=true;m('Preparing the list…');
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});ok('Exported '+count+'.')}
+  else{download(f,name);ok('Saved '+count+' to Downloads as '+name+'.')}}
+ catch(e){if(e&&e.name==='AbortError')m('Not exported – you closed the share menu.');
+  else{try{download(f,name);ok('Saved to Downloads as '+name+'.')}catch(e2){m('Could not export on this device.')}}}
  finally{b.disabled=false}};
 $('nudge').onclick=()=>openMenu('backup');
 function addSentences(txt,auto){let d;try{d=JSON.parse(String(txt).trim())}catch(e){if(!auto)$('snMsg').textContent=' That isn’t a sentences file.';return 0}

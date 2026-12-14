@@ -60,6 +60,9 @@ button.pri{background:var(--pri);color:var(--pri-ink);border-color:transparent;f
 .selfq .big{min-height:64px;font-size:18px;border-radius:18px}
 .selfq .count{height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .selfq .count i{display:block;height:100%;background:var(--rust);transform-origin:left;animation:fill 3s linear forwards}
+.selfq .sqrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.selfq .sqrow button{min-height:56px}
+#selfq{scroll-margin-bottom:16px}
 .selfq #sqOpt{border-color:var(--rust);color:var(--rust);font-weight:600}
 @keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.selfq .count i{animation:none}}

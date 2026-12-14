@@ -9,6 +9,17 @@ const nextSid=()=>'S'+(1+Math.max(0,...st.sent.map(x=>+String(x.id||'').slice(1)
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const decks=[{n:'All',a:0,b:W.length}];for(let k=0;k<W.length;k+=CFG.DECK_SIZE)decks.push({n:(k+1)+'–'+Math.min(k+CFG.DECK_SIZE,W.length),a:k,b:Math.min(k+CFG.DECK_SIZE,W.length)});
 const wstat=i=>P().stat[i]||{};
+/* The words file for the listening coach: only words already seen, tab separated (the English has commas). Learning words
+   and the most missed come first. A direction column is added only when English → Spanish has words. Over the size limit,
+   English is cut to its first meaning, then rows are dropped from the end (the best-known words). Returns {text,n,left}. */
+function wordsExport(dirs,words,max){const two=Object.keys(dirs.en.seen).length>0,rows=[];
+ for(const d of two?['es','en']:['es']){const q=dirs[d];for(const w of words)if(q.seen[w.i]){const s=q.box[w.i]||0,c=q.stat[w.i]||{};rows.push({w,d,s,x:(c.w||0)+(c.d||0)})}}
+ rows.sort((a,b)=>(a.s>=CFG.LEARNED_BOX)-(b.s>=CFG.LEARNED_BOX)||b.x-a.x||a.w.i-b.w.i);
+ const size=t=>new TextEncoder().encode(t).length,head=['spanish','english','status','step','times_wrong',...(two?['direction']:[])].join('\t');
+ const line=(r,short)=>[r.w.es,short?r.w.en.split(/[,;]/)[0].trim():r.w.en,r.s>=CFG.LEARNED_BOX?'learned':'learning',r.s,r.x,...(two?[r.d==='es'?'es-en':'en-es']:[])].join('\t');
+ let lines=rows.map(r=>line(r));if(size([head,...lines].join('\n'))>max)lines=rows.map(r=>line(r,true));
+ let n=lines.length,used=size([head,...lines].join('\n')+'\n');while(used>max&&n)used-=size(lines[--n]+'\n');
+ return{text:[head,...lines.slice(0,n)].join('\n')+'\n',n,left:lines.length-n}}
 const tricky=i=>{const c=wstat(i);return (c.w||0)+(c.d||0)>=2&&(c.w||0)+(c.d||0)>(c.k||0)};
 const bx=i=>P().box[i]||0, sus=i=>false;
 const status=i=>sus(i)?'susp':!P().seen[i]?'new':bx(i)>=CFG.LEARNED_BOX?'learned':'learning';

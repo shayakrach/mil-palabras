@@ -30,5 +30,6 @@ const STATK=[['k','knew'],['o','from options'],['w','wrong'],['d',"didn't know"]
 /* Argentine Spanish: use an es-AR voice if the phone has one, else the closest Latin American voice, else any Spanish one. */
 const VOICE_PREF=['es-AR','es-419','es-US','es-MX','es'];
 const DEF_W={due:60,new:25,learn:15};
+const WORDS_MAX_BYTES=20000; /* the words file for the coach stays under 20 KB */
 const RIGHT_MS=700,SELF_MS=3000;
 const DAY=CFG.DAY_MS;
