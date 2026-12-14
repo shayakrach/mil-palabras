@@ -28,6 +28,8 @@ Before starting any change or PR, read the listening coach notes not seen yet, i
 3. Use them to decide what to improve: hard words and sentences, hay vs hace, "Requests for the app".
 4. Record the newest lesson file used here. This repo is public: record the file name only, never what the notes say about Shay.
 
+Direction (Shay, 2026-12-14): the app leads and the coach follows it. The coach is based on the app’s data (words export, backup), not the app on the coach’s lists; don’t build features that load the coach’s word lists into the app.
+
 Last lesson read: `lesson-09-2026-12-14`
 
 ## Versioning (same scheme as musiclingo)
