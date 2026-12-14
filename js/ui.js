@@ -173,11 +173,11 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  if(hinted){rec(1,'o',{selfRated:'clue'});$('note').textContent='';finish(2500);return}
  /* Right: a big "I knew it" button with a 3 s countdown. Tapping it moves the word on; "Not sure" or letting the
     countdown run out counts as right from the options and keeps the word at its step (then the next word comes by itself). */
- $('note').textContent='';show('selfq',true);
+ $('note').textContent='';show('selfq',true);$('sqGo').focus({preventScroll:true});setTimeout(()=>$('selfq').scrollIntoView({block:'nearest'}),60);
  clearTimeout(tmr);tmr=setTimeout(()=>selfRate(true,true),SELF_MS)};
 function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
  rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
-$('sqOpt').onclick=()=>selfRate(false);
+$('sqOpt').onclick=()=>selfRate(false);$('sqGo').onclick=()=>selfRate(true);
 function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i,...(speechRate<1?{extra:{rate:speechRate}}:{})});save()}speakText(cur.es)}
 /* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
    and needs a Spanish voice. So: cancel only if something is playing and wait a moment, pick an es voice, and tell the
