@@ -1,0 +1,445 @@
+{
+ "sentences": [
+  {
+   "es": "Mi silla es verde.",
+   "en": "My chair is green.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "silla",
+    "es",
+    "verde"
+   ]
+  },
+  {
+   "es": "El vino es rojo.",
+   "en": "The wine is red.",
+   "level": "easy",
+   "words": [
+    "el",
+    "vino",
+    "es",
+    "rojo"
+   ]
+  },
+  {
+   "es": "El azúcar es blanco y la sal también.",
+   "en": "The sugar is white and so is the salt.",
+   "level": "easy",
+   "words": [
+    "el",
+    "azúcar",
+    "es",
+    "blanco",
+    "y",
+    "la",
+    "sal",
+    "también"
+   ]
+  },
+  {
+   "es": "¿Es azul o verde?",
+   "en": "Is it blue or green?",
+   "level": "easy",
+   "words": [
+    "es",
+    "azul",
+    "o",
+    "verde"
+   ]
+  },
+  {
+   "es": "No es negro, es azul.",
+   "en": "It's not black, it's blue.",
+   "level": "easy",
+   "words": [
+    "no",
+    "es",
+    "negro",
+    "es",
+    "azul"
+   ]
+  },
+  {
+   "es": "Este restaurante es como mi mundo.",
+   "en": "This restaurant is like my world.",
+   "level": "easy",
+   "words": [
+    "este",
+    "restaurante",
+    "es",
+    "como",
+    "mi",
+    "mundo"
+   ]
+  },
+  {
+   "es": "Dijo adiós y nada más.",
+   "en": "He said goodbye and nothing more.",
+   "level": "easy",
+   "words": [
+    "dijo",
+    "adiós",
+    "y",
+    "nada",
+    "más"
+   ]
+  },
+  {
+   "es": "Gracias, muy bien.",
+   "en": "Thank you, very good.",
+   "level": "easy",
+   "words": [
+    "gracias",
+    "muy",
+    "bien"
+   ]
+  },
+  {
+   "es": "Este vino no tiene azúcar.",
+   "en": "This wine has no sugar.",
+   "level": "easy",
+   "words": [
+    "este",
+    "vino",
+    "no",
+    "tiene",
+    "azúcar"
+   ]
+  },
+  {
+   "es": "El presidente no tiene voz.",
+   "en": "The president has no voice.",
+   "level": "easy",
+   "words": [
+    "el",
+    "presidente",
+    "no",
+    "tiene",
+    "voz"
+   ]
+  },
+  {
+   "es": "¿Dónde en el mundo?",
+   "en": "Where in the world?",
+   "level": "easy",
+   "words": [
+    "dónde",
+    "en",
+    "el",
+    "mundo"
+   ]
+  },
+  {
+   "es": "El día en que dijo adiós.",
+   "en": "The day he said goodbye.",
+   "level": "easy",
+   "words": [
+    "el",
+    "día",
+    "en",
+    "que",
+    "dijo",
+    "adiós"
+   ]
+  },
+  {
+   "es": "No tiene nada contra mi deporte.",
+   "en": "He has nothing against my sport.",
+   "level": "easy",
+   "words": [
+    "no",
+    "tiene",
+    "nada",
+    "contra",
+    "mi",
+    "deporte"
+   ]
+  },
+  {
+   "es": "Uno, dos y tres.",
+   "en": "One, two and three.",
+   "level": "easy",
+   "words": [
+    "uno",
+    "dos",
+    "y",
+    "tres"
+   ]
+  },
+  {
+   "es": "Mi casa es blanca.",
+   "en": "My house is white.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "casa",
+    "es",
+    "blanca"
+   ]
+  },
+  {
+   "es": "Ahora no puede responder.",
+   "en": "He can't answer right now.",
+   "level": "medium",
+   "words": [
+    "ahora",
+    "no",
+    "puede",
+    "responder"
+   ]
+  },
+  {
+   "es": "Gracias, pero ya hay sal en la mesa.",
+   "en": "Thanks, but there's already salt on the table.",
+   "level": "medium",
+   "words": [
+    "gracias",
+    "pero",
+    "ya",
+    "hay",
+    "sal",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "¿Está abierto hoy?",
+   "en": "Is it open today?",
+   "level": "medium",
+   "words": [
+    "está",
+    "abierto",
+    "hoy"
+   ]
+  },
+  {
+   "es": "Perdón, ¿dónde está el agua?",
+   "en": "Excuse me, where is the water?",
+   "level": "medium",
+   "words": [
+    "perdón",
+    "dónde",
+    "está",
+    "el",
+    "agua"
+   ]
+  },
+  {
+   "es": "El vino blanco está muy frío.",
+   "en": "The white wine is very cold.",
+   "level": "medium",
+   "words": [
+    "el",
+    "vino",
+    "blanco",
+    "está",
+    "muy",
+    "frío"
+   ]
+  },
+  {
+   "es": "Hace un año no había nada.",
+   "en": "A year ago there was nothing.",
+   "level": "medium",
+   "words": [
+    "hace",
+    "un",
+    "año",
+    "no",
+    "había",
+    "nada"
+   ]
+  },
+  {
+   "es": "Ella tiene tres casas.",
+   "en": "She has three houses.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "tiene",
+    "tres",
+    "casas"
+   ]
+  },
+  {
+   "es": "¿Cuánto tiempo hay para responder?",
+   "en": "How much time is there to answer?",
+   "level": "medium",
+   "words": [
+    "cuánto",
+    "tiempo",
+    "hay",
+    "para",
+    "responder"
+   ]
+  },
+  {
+   "es": "Anoche dijo adiós sin decir nada más.",
+   "en": "Last night he said goodbye without saying anything else.",
+   "level": "hard",
+   "words": [
+    "anoche",
+    "dijo",
+    "adiós",
+    "sin",
+    "decir",
+    "nada",
+    "más"
+   ]
+  },
+  {
+   "es": "¿Cuánto puede costar construir una casa así?",
+   "en": "How much can it cost to build a house like this?",
+   "level": "hard",
+   "words": [
+    "cuánto",
+    "puede",
+    "costar",
+    "construir",
+    "una",
+    "casa",
+    "así"
+   ]
+  },
+  {
+   "es": "El gobierno ha hecho poco por la gente de la comunidad.",
+   "en": "The government has done little for the people of the community.",
+   "level": "hard",
+   "words": [
+    "el",
+    "gobierno",
+    "ha",
+    "hecho",
+    "poco",
+    "por",
+    "la",
+    "gente",
+    "de",
+    "la",
+    "comunidad"
+   ]
+  },
+  {
+   "es": "Ayer me dijo que las obras van bien.",
+   "en": "Yesterday he told me that the works are going well.",
+   "level": "hard",
+   "words": [
+    "ayer",
+    "me",
+    "dijo",
+    "que",
+    "las",
+    "obras",
+    "van",
+    "bien"
+   ]
+  },
+  {
+   "es": "En general, la gente está mejor que antes.",
+   "en": "In general, people are better off than before.",
+   "level": "hard",
+   "words": [
+    "en",
+    "general",
+    "la",
+    "gente",
+    "está",
+    "mejor",
+    "que",
+    "antes"
+   ]
+  },
+  {
+   "es": "Puede ir después, pero tiene que responder hoy.",
+   "en": "He can go later, but he has to answer today.",
+   "level": "hard",
+   "words": [
+    "puede",
+    "ir",
+    "después",
+    "pero",
+    "tiene",
+    "que",
+    "responder",
+    "hoy"
+   ]
+  },
+  {
+   "es": "Cada año hay más gente y menos agua.",
+   "en": "Every year there are more people and less water.",
+   "level": "hard",
+   "words": [
+    "cada",
+    "año",
+    "hay",
+    "más",
+    "gente",
+    "y",
+    "menos",
+    "agua"
+   ]
+  },
+  {
+   "es": "Desde que es presidente, casi no está en casa.",
+   "en": "Since becoming president, he is hardly at home.",
+   "level": "hard",
+   "words": [
+    "desde",
+    "que",
+    "es",
+    "presidente",
+    "casi",
+    "no",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Hoy el agua está muy fría.",
+   "en": "The water is very cold today.",
+   "level": "hard",
+   "words": [
+    "hoy",
+    "el",
+    "agua",
+    "está",
+    "muy",
+    "fría"
+   ]
+  },
+  {
+   "es": "Después de dos años, el restaurante está abierto.",
+   "en": "After two years, the restaurant is open.",
+   "level": "hard",
+   "words": [
+    "después",
+    "de",
+    "dos",
+    "años",
+    "el",
+    "restaurante",
+    "está",
+    "abierto"
+   ]
+  },
+  {
+   "es": "Hace mucho tiempo, este lugar era una sola casa.",
+   "en": "A long time ago, this place was a single house.",
+   "level": "hard",
+   "words": [
+    "hace",
+    "mucho",
+    "tiempo",
+    "este",
+    "lugar",
+    "era",
+    "una",
+    "sola",
+    "casa"
+   ]
+  }
+ ]
+}
