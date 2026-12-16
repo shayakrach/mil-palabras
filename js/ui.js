@@ -164,7 +164,8 @@ $('peek').onclick=()=>{if(!cur||!lis||peeked||answerShown())return;peeked=true;$
 document.addEventListener('click',e=>{if(Date.now()-cardT<500&&e.target.closest('#opts,#dk,#flip,#grade,#peek,#hint,#soon,#memo')){e.stopPropagation();e.preventDefault()}},true);
 $('flip').onclick=reveal;$('dk').onclick=dontKnow;function meetDone(){const Se=P().seen,B=P().box;if(!Se[cur.k]){const d=dayKey(Date.now()),nd=P().newday;P().newday={d,n:(nd&&nd.d===d?nd.n:0)+1}}
  B[cur.k]=B[cur.k]||0;Se[cur.k]=Date.now();logEv('meet',{item:cur.i,ms:Date.now()-cardT,audio:audioN});stats();save();next()}
-$('nextb').onclick=()=>{if(meetOn){meetDone();return}logEv('next_early',{item:cur&&(cur.s?cur.id:cur.i)});next()};
+let holdT=0; /* a double tap on Not sure must not press Continue */
+$('nextb').onclick=()=>{if(Date.now()-holdT<500)return;if(meetOn){meetDone();return}logEv('next_early',{item:cur&&(cur.s?cur.id:cur.i)});next()};
 $('again').onclick=()=>grade(0);$('hard').onclick=()=>grade(1);$('good').onclick=()=>grade(2);
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;answered=true;const ok=+b.dataset.i===cur.i;
  b.classList.add(ok?'right':'wrong');if(!ok)$('opts').querySelector(`[data-i="${cur.i}"]`).classList.add('right');
@@ -177,7 +178,9 @@ $('opts').onclick=e=>{const b=e.target.closest('button');if(!b||answered)return;
  clearTimeout(tmr);tmr=setTimeout(()=>selfRate(true,true),SELF_MS)};
 function selfRate(knew,auto){if(!cur||$('selfq').classList.contains('hide'))return;clearTimeout(tmr);show('selfq',false);
  if(!knew&&soonR!=='off'){queueSoon(cur);logEv('soon',{item:cur.i,extra:{notSure:1}})}
- rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});next()}
+ rec(knew?2:1,knew?'k':'o',{selfRated:knew?(auto?'auto':'knew'):'options'});
+ /* Not sure: no timer. The card stays until Continue. */
+ if(knew){next();return}holdT=Date.now();$('soon').setAttribute('aria-pressed',String(soon.some(x=>x.w===cur&&x.d===dir)));finish(0)}
 $('sqOpt').onclick=()=>selfRate(false);$('sqGo').onclick=()=>selfRate(true);
 function say(manual){if(!cur)return;spoken=true;audioN++;if(manual===true){logEv('audio',{item:cur.s?cur.id:cur.i,...(speechRate<1?{extra:{rate:speechRate}}:{})});save()}speakText(cur.es)}
 /* Speech: Chrome on Android can drop a speak() that follows cancel() at once, refuses speech with no tap before it,
