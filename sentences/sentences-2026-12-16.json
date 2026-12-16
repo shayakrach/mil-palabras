@@ -1,0 +1,841 @@
+{
+ "sentences": [
+  {
+   "es": "Hola, ¿dónde está la mesa?",
+   "en": "Hello, where is the table?",
+   "level": "easy",
+   "words": [
+    "hola",
+    "dónde",
+    "está",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Hace mucho frío.",
+   "en": "It is very cold.",
+   "level": "easy",
+   "words": [
+    "hace",
+    "mucho",
+    "frío"
+   ]
+  },
+  {
+   "es": "Hay agua en la mesa.",
+   "en": "There is water on the table.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "agua",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Hay mucho trabajo.",
+   "en": "There is a lot of work.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "mucho",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "El vino es rojo.",
+   "en": "The wine is red.",
+   "level": "easy",
+   "words": [
+    "el",
+    "vino",
+    "es",
+    "rojo"
+   ]
+  },
+  {
+   "es": "El agua no es azul.",
+   "en": "The water is not blue.",
+   "level": "easy",
+   "words": [
+    "el",
+    "agua",
+    "no",
+    "es",
+    "azul"
+   ]
+  },
+  {
+   "es": "Muy bien, gracias.",
+   "en": "Very well, thank you.",
+   "level": "easy",
+   "words": [
+    "muy",
+    "bien",
+    "gracias"
+   ]
+  },
+  {
+   "es": "¿Cuánto es?",
+   "en": "How much is it?",
+   "level": "easy",
+   "words": [
+    "cuánto",
+    "es"
+   ]
+  },
+  {
+   "es": "No hay sal ni azúcar.",
+   "en": "There is no salt or sugar.",
+   "level": "easy",
+   "words": [
+    "no",
+    "hay",
+    "sal",
+    "ni",
+    "azúcar"
+   ]
+  },
+  {
+   "es": "La gente va a un restaurante.",
+   "en": "The people go to a restaurant.",
+   "level": "easy",
+   "words": [
+    "la",
+    "gente",
+    "va",
+    "a",
+    "un",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Perdón, no es mi silla.",
+   "en": "Sorry, it is not my chair.",
+   "level": "easy",
+   "words": [
+    "perdón",
+    "no",
+    "es",
+    "mi",
+    "silla"
+   ]
+  },
+  {
+   "es": "Tiene mucho tiempo.",
+   "en": "He has a lot of time.",
+   "level": "easy",
+   "words": [
+    "tiene",
+    "mucho",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "El hombre dijo que sí.",
+   "en": "The man said yes.",
+   "level": "easy",
+   "words": [
+    "el",
+    "hombre",
+    "dijo",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Mil gracias.",
+   "en": "A thousand thanks.",
+   "level": "easy",
+   "words": [
+    "mil",
+    "gracias"
+   ]
+  },
+  {
+   "es": "Bienvenido a mi mesa.",
+   "en": "Welcome to my table.",
+   "level": "easy",
+   "words": [
+    "bienvenido",
+    "a",
+    "mi",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Todo el día hace frío.",
+   "en": "All day it is cold.",
+   "level": "easy",
+   "words": [
+    "todo",
+    "el",
+    "día",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Dos o tres años.",
+   "en": "Two or three years.",
+   "level": "easy",
+   "words": [
+    "dos",
+    "o",
+    "tres",
+    "años"
+   ]
+  },
+  {
+   "es": "Esa mesa es verde.",
+   "en": "That table is green.",
+   "level": "easy",
+   "words": [
+    "esa",
+    "mesa",
+    "es",
+    "verde"
+   ]
+  },
+  {
+   "es": "Nunca hay nada.",
+   "en": "There is never anything.",
+   "level": "easy",
+   "words": [
+    "nunca",
+    "hay",
+    "nada"
+   ]
+  },
+  {
+   "es": "Solo hay una silla.",
+   "en": "There is only one chair.",
+   "level": "easy",
+   "words": [
+    "solo",
+    "hay",
+    "una",
+    "silla"
+   ]
+  },
+  {
+   "es": "Adiós, y gracias.",
+   "en": "Goodbye, and thanks.",
+   "level": "easy",
+   "words": [
+    "adiós",
+    "y",
+    "gracias"
+   ]
+  },
+  {
+   "es": "Puede ir con la gente.",
+   "en": "He can go with the people.",
+   "level": "easy",
+   "words": [
+    "puede",
+    "ir",
+    "con",
+    "la",
+    "gente"
+   ]
+  },
+  {
+   "es": "El deporte es su vida.",
+   "en": "Sport is his life.",
+   "level": "easy",
+   "words": [
+    "el",
+    "deporte",
+    "es",
+    "su",
+    "vida"
+   ]
+  },
+  {
+   "es": "Algo está abierto.",
+   "en": "Something is open.",
+   "level": "easy",
+   "words": [
+    "algo",
+    "está",
+    "abierto"
+   ]
+  },
+  {
+   "es": "Hace frío y hay agua.",
+   "en": "It is cold and there is water.",
+   "level": "easy",
+   "words": [
+    "hace",
+    "frío",
+    "y",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Hoy hace mucho frío.",
+   "en": "Today it is very cold.",
+   "level": "medium",
+   "words": [
+    "hoy",
+    "hace",
+    "mucho",
+    "frío"
+   ]
+  },
+  {
+   "es": "Hoy hay sal en la mesa.",
+   "en": "Today there is salt on the table.",
+   "level": "medium",
+   "words": [
+    "hoy",
+    "hay",
+    "sal",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Ella tiene una casa verde.",
+   "en": "She has a green house.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "tiene",
+    "una",
+    "casa",
+    "verde"
+   ]
+  },
+  {
+   "es": "Cada día hay más gente.",
+   "en": "Every day there are more people.",
+   "level": "medium",
+   "words": [
+    "cada",
+    "día",
+    "hay",
+    "más",
+    "gente"
+   ]
+  },
+  {
+   "es": "Ayer estaba abierto el restaurante.",
+   "en": "Yesterday the restaurant was open.",
+   "level": "medium",
+   "words": [
+    "ayer",
+    "estaba",
+    "abierto",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Siempre hay agua en la mesa.",
+   "en": "There is always water on the table.",
+   "level": "medium",
+   "words": [
+    "siempre",
+    "hay",
+    "agua",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Antes tenía mucho tiempo.",
+   "en": "Before, I had a lot of time.",
+   "level": "medium",
+   "words": [
+    "antes",
+    "tenía",
+    "mucho",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "¿Cómo es la mesa?",
+   "en": "What is the table like?",
+   "level": "medium",
+   "words": [
+    "cómo",
+    "es",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Después va al restaurante con la gente.",
+   "en": "Afterwards he goes to the restaurant with the people.",
+   "level": "medium",
+   "words": [
+    "después",
+    "va",
+    "al",
+    "restaurante",
+    "con",
+    "la",
+    "gente"
+   ]
+  },
+  {
+   "es": "¿Hasta cuándo está abierto?",
+   "en": "Until when is it open?",
+   "level": "medium",
+   "words": [
+    "hasta",
+    "cuándo",
+    "está",
+    "abierto"
+   ]
+  },
+  {
+   "es": "El presidente dijo que hoy no hay trabajo.",
+   "en": "The president said there is no work today.",
+   "level": "medium",
+   "words": [
+    "el",
+    "presidente",
+    "dijo",
+    "que",
+    "hoy",
+    "no",
+    "hay",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Esto es para la mesa.",
+   "en": "This is for the table.",
+   "level": "medium",
+   "words": [
+    "esto",
+    "es",
+    "para",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Ese vino es mejor.",
+   "en": "That wine is better.",
+   "level": "medium",
+   "words": [
+    "ese",
+    "vino",
+    "es",
+    "mejor"
+   ]
+  },
+  {
+   "es": "Hay una mujer en el restaurante.",
+   "en": "There is a woman in the restaurant.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "una",
+    "mujer",
+    "en",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Tres días sin agua.",
+   "en": "Three days without water.",
+   "level": "medium",
+   "words": [
+    "tres",
+    "días",
+    "sin",
+    "agua"
+   ]
+  },
+  {
+   "es": "Hace cuatro años.",
+   "en": "Four years ago.",
+   "level": "medium",
+   "words": [
+    "hace",
+    "cuatro",
+    "años"
+   ]
+  },
+  {
+   "es": "Mi casa tiene una mesa y una silla.",
+   "en": "My house has a table and a chair.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "casa",
+    "tiene",
+    "una",
+    "mesa",
+    "y",
+    "silla"
+   ]
+  },
+  {
+   "es": "La ciudad tiene un restaurante abierto.",
+   "en": "The city has an open restaurant.",
+   "level": "medium",
+   "words": [
+    "la",
+    "ciudad",
+    "tiene",
+    "un",
+    "restaurante",
+    "abierto"
+   ]
+  },
+  {
+   "es": "Aquí hay mucho trabajo.",
+   "en": "There is a lot of work here.",
+   "level": "medium",
+   "words": [
+    "aquí",
+    "hay",
+    "mucho",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Ellos tienen un restaurante.",
+   "en": "They have a restaurant.",
+   "level": "medium",
+   "words": [
+    "ellos",
+    "tienen",
+    "un",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Dice que hace frío.",
+   "en": "He says it is cold.",
+   "level": "medium",
+   "words": [
+    "dice",
+    "que",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Hay menos agua.",
+   "en": "There is less water.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "menos",
+    "agua"
+   ]
+  },
+  {
+   "es": "Hay bastante agua.",
+   "en": "There is enough water.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "bastante",
+    "agua"
+   ]
+  },
+  {
+   "es": "La cama está en la casa.",
+   "en": "The bed is in the house.",
+   "level": "medium",
+   "words": [
+    "la",
+    "cama",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Además, hay sal en la mesa.",
+   "en": "Besides, there is salt on the table.",
+   "level": "medium",
+   "words": [
+    "además",
+    "hay",
+    "sal",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "La cuenta, por favor.",
+   "en": "The bill, please.",
+   "level": "medium",
+   "words": [
+    "la",
+    "cuenta",
+    "por",
+    "favor"
+   ]
+  },
+  {
+   "es": "Anoche había mucho trabajo.",
+   "en": "Last night there was a lot of work.",
+   "level": "medium",
+   "words": [
+    "anoche",
+    "había",
+    "mucho",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "La comunidad dijo que sí.",
+   "en": "The community said yes.",
+   "level": "medium",
+   "words": [
+    "la",
+    "comunidad",
+    "dijo",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Ayer había mucho trabajo, pero hoy hay tiempo.",
+   "en": "Yesterday there was a lot of work, but today there is time.",
+   "level": "hard",
+   "words": [
+    "ayer",
+    "había",
+    "mucho",
+    "trabajo",
+    "pero",
+    "hoy",
+    "hay",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Después del trabajo, ella va al restaurante con ellos.",
+   "en": "After work, she goes to the restaurant with them.",
+   "level": "hard",
+   "words": [
+    "después",
+    "del",
+    "trabajo",
+    "ella",
+    "va",
+    "al",
+    "restaurante",
+    "con",
+    "ellos"
+   ]
+  },
+  {
+   "es": "Aunque hace frío, siempre hay gente en la ciudad.",
+   "en": "Although it is cold, there are always people in the city.",
+   "level": "hard",
+   "words": [
+    "aunque",
+    "hace",
+    "frío",
+    "siempre",
+    "hay",
+    "gente",
+    "en",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Cada día hay menos agua en la ciudad.",
+   "en": "Every day there is less water in the city.",
+   "level": "hard",
+   "words": [
+    "cada",
+    "día",
+    "hay",
+    "menos",
+    "agua",
+    "en",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "¿Cómo es que hoy hay tanto trabajo?",
+   "en": "How come there is so much work today?",
+   "level": "hard",
+   "words": [
+    "cómo",
+    "es",
+    "que",
+    "hoy",
+    "hay",
+    "tanto",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Mientras ella está en casa, él va al restaurante.",
+   "en": "While she is at home, he goes to the restaurant.",
+   "level": "hard",
+   "words": [
+    "mientras",
+    "ella",
+    "está",
+    "en",
+    "casa",
+    "él",
+    "va",
+    "al",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Según el presidente, hoy hay más trabajo en el país.",
+   "en": "According to the president, today there is more work in the country.",
+   "level": "hard",
+   "words": [
+    "según",
+    "el",
+    "presidente",
+    "hoy",
+    "hay",
+    "más",
+    "trabajo",
+    "en",
+    "país"
+   ]
+  },
+  {
+   "es": "Antes tenía tiempo, pero ahora tiene mucho trabajo.",
+   "en": "Before he had time, but now he has a lot of work.",
+   "level": "hard",
+   "words": [
+    "antes",
+    "tenía",
+    "tiempo",
+    "pero",
+    "ahora",
+    "tiene",
+    "mucho",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Ese gobierno tiene un sistema nuevo.",
+   "en": "That government has a new system.",
+   "level": "hard",
+   "words": [
+    "ese",
+    "gobierno",
+    "tiene",
+    "un",
+    "sistema",
+    "nuevo"
+   ]
+  },
+  {
+   "es": "El deporte es la mejor manera de ver el mundo.",
+   "en": "Sport is the best way to see the world.",
+   "level": "hard",
+   "words": [
+    "el",
+    "deporte",
+    "es",
+    "la",
+    "mejor",
+    "manera",
+    "de",
+    "ver",
+    "mundo"
+   ]
+  },
+  {
+   "es": "¿Cuál es el punto de esta historia?",
+   "en": "What is the point of this story?",
+   "level": "hard",
+   "words": [
+    "cuál",
+    "es",
+    "el",
+    "punto",
+    "de",
+    "esta",
+    "historia"
+   ]
+  },
+  {
+   "es": "Hasta ahora no hay nada.",
+   "en": "Until now there is nothing.",
+   "level": "hard",
+   "words": [
+    "hasta",
+    "ahora",
+    "no",
+    "hay",
+    "nada"
+   ]
+  },
+  {
+   "es": "La comunidad dijo que va a construir una casa nueva.",
+   "en": "The community said it is going to build a new house.",
+   "level": "hard",
+   "words": [
+    "la",
+    "comunidad",
+    "dijo",
+    "que",
+    "va",
+    "a",
+    "construir",
+    "una",
+    "casa",
+    "nueva"
+   ]
+  },
+  {
+   "es": "Ayer fue el primer día del año, y hoy hace mucho frío.",
+   "en": "Yesterday was the first day of the year, and today it is very cold.",
+   "level": "hard",
+   "words": [
+    "ayer",
+    "fue",
+    "el",
+    "primer",
+    "día",
+    "del",
+    "año",
+    "y",
+    "hoy",
+    "hace",
+    "mucho",
+    "frío"
+   ]
+  },
+  {
+   "es": "Tras el trabajo, casi todo el mundo va a casa.",
+   "en": "After work, almost everyone goes home.",
+   "level": "hard",
+   "words": [
+    "tras",
+    "el",
+    "trabajo",
+    "casi",
+    "todo",
+    "mundo",
+    "va",
+    "a",
+    "casa"
+   ]
+  }
+ ]
+}

@@ -105,7 +105,7 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  show('peek',lis);$('say').classList.toggle('big',lis);
  show('say',true);show('hint',!S&&!!EXS[cur.i]);
  /* Auto-play: read the Spanish as soon as it is on screen (here when the question is in Spanish, otherwise with the answer). */
- if(lis)autoSay();else if(auto&&dir==='es')autoSay();
+ if(auto&&(lis||dir==='es'))autoSay();
  if(recall&&b===CFG.RECALL_BOX)$('note').textContent='Last step before learned: no options this time. Think of the answer, then check.';
  /* Meet a brand-new word first (v1.33.0): show the word, its answer, its example sentence and the sound, with one Got it button.
     It is quizzed a few cards later. Nothing is graded here, so it can't be a guess that fails. */
@@ -114,7 +114,7 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  if(!S&&!lis&&ctxOn&&!revQ&&cur.i<CFG.FREQ_WORDS&&EXS[cur.i]&&!(meet&&!Se[cur.k])){ctx=true;$('hintbox').classList.add('ctxbox');show('hintbox',true);$('hint').setAttribute('aria-expanded','true');renderHint()}
  if(!S&&meet&&!revQ&&!Se[cur.k]){meetOn=true;qz=false;recall=false;answered=true;show('acts',false);show('hint',false);show('opts',false);
   $('a').textContent=aText(cur);$('a').className='ans show';show('hintbox',!!EXS[cur.i]);renderHint();
-  $('note').textContent='New word. Read it, listen, then tap Got it.';spoken=false;autoSay();
+  $('note').textContent='New word. Read it, listen, then tap Got it.';spoken=false;if(auto)autoSay();
   show('after',true);const nb=$('nextb');nb.textContent='Got it';nb.focus({preventScroll:true});return}
  if(qz){let src=pool();if(src.length<4)src=W.filter(x=>!sus(x.i));
   const o=[cur];const others=src.filter(x=>x.i!==cur.i&&aText(x)!==aText(cur));
