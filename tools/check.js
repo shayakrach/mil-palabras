@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'data/hooks.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/share.js'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'data/hooks.js', 'data/real.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/share.js'];
 const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
@@ -93,6 +93,39 @@ try {
     });
   });
 } catch (e) { fail('stories/index.json: ' + e.message); }
+
+// 1e. "Real" tag data (data/real.js): only words and counts, no conversation text. Conversation files must never be committed.
+{
+  const realJs = read('data/real.js');
+  const rm = realJs.match(/const REAL=(\{.*?\});/s), xm = realJs.match(/const REALX=(\[.*?\]);/s);
+  if (!rm || !xm) fail('data/real.js: could not find const REAL={...}; and const REALX=[...];');
+  else {
+    let real, realx, rawList;
+    try { real = JSON.parse(rm[1]); realx = JSON.parse(xm[1]); rawList = JSON.parse(rawLine[1]); } catch (e) { fail('data/real.js: REAL / REALX are not plain JSON: ' + e.message); }
+    if (real && realx && rawList) {
+      const known = new Set(rawList.map(s => s.split('|')[0]));
+      const word = /^[a-záéíóúüñ]{1,25}$/;
+      realx.forEach((s, i) => {
+        const [es, en, ...rest] = String(s).split('|');
+        if (rest.length || !es || !en || !word.test(es)) fail(`data/real.js: REALX entry ${i + 1} must be "spanish|english" with one lowercase Spanish word.`);
+        else if (known.has(es)) fail(`data/real.js: "${es}" is already in the 1,000 words, put it in REAL only.`);
+        else if (en.length > 60) fail(`data/real.js: REALX entry ${i + 1} has a long English meaning (only a short meaning, never conversation text).`);
+        known.add(es);
+      });
+      for (const [k, n] of Object.entries(real)) {
+        if (!word.test(k)) fail(`data/real.js: REAL key "${k}" must be one lowercase Spanish word (no phrases).`);
+        else if (!known.has(k)) fail(`data/real.js: REAL word "${k}" is in neither RAW nor REALX.`);
+        if (!Number.isInteger(n) || n < 1) fail(`data/real.js: REAL count for "${k}" must be a whole number of at least 1.`);
+      }
+    }
+  }
+  if (fs.existsSync(path.join(root, 'last-scanned-conversation.txt')) && !/^\d{4}-\d{2}-\d{2}-\d{4}\s*$/.test(read('last-scanned-conversation.txt')))
+    fail('last-scanned-conversation.txt must contain only a timestamp like 2026-12-16-1817.');
+  try {
+    const tracked = execFileSync('git', ['ls-files'], { cwd: root, encoding: 'utf8' }).split('\n');
+    tracked.filter(f => /(^|\/)conversation-\d|^conversations\//i.test(f)).forEach(f => fail(`${f}: conversation files are private and must never be committed.`));
+  } catch (e) { /* not a git checkout */ }
+}
 
 // 2. The three version numbers agree.
 const v = versions(html, sw);
