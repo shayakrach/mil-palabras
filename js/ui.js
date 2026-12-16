@@ -97,6 +97,8 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  const stt=b>=CFG.LEARNED_BOX?'learned':Se[cur.k]?'learning':'new',bl=$('boxl');bl.className='box '+stt;
  if(stt==='learning'){bl.innerHTML='Learning <span class="pips" aria-hidden="true">'+[1,2,3].map(n=>'<b'+(b>=n?' class="on"':'')+'></b>').join('')+'</span>';bl.setAttribute('aria-label','Learning, '+b+' of 3 steps')}
  else{bl.textContent=stt==='learned'?'Learned':'New';bl.removeAttribute('aria-label')}
+ /* "Real" tag (v1.63.0): the word was heard in real conversations; the number is how many. */
+ const rn=S?0:REAL[cur.es]||0,rb=$('realb');rb.textContent=rn?'Real · '+rn:'';if(rn)rb.setAttribute('aria-label','Heard in '+rn+' real conversation'+(rn>1?'s':''));else rb.removeAttribute('aria-label');
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
  lis=dir==='es'&&'speechSynthesis' in window&&(S?listen&&(P().sbox[cur.k]||0)>=CFG.LEARNED_BOX:listenW&&!!Se[cur.k]&&CFG.LISTEN_WORD_BOXES.includes(b));peeked=false;
@@ -276,7 +278,7 @@ function list(){if($('p-words').hidden)return;const q=norm($('search').value);
  if(q){rows=rows.map(w=>[score(w,q),w]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i).map(x=>x[1])}
  const total=rows.length,cap=q||filter!=='all'?400:100;rows=rows.slice(0,cap);
  $('lcount').textContent=q||filter!=='all'?(total?total+' word'+(total>1?'s':'')+(total>cap?' (showing '+cap+')':''):filter==='tricky'&&!q?'No tricky words yet. Words you often get wrong or don’t know show up here.':'No matches.'):'Showing the first 100. Search or pick a filter to see more.';
- $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
+ $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${REAL[w.es]?` <span class="box real" title="Heard in ${REAL[w.es]} real conversation${REAL[w.es]>1?'s':''}">Real · ${REAL[w.es]}</span>`:''}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
 $('search').oninput=list;
 
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}{const keep=st.log,sent=st.sent;st=fix({});st.log=keep;st.sent=sent;logEv('reset');}save();reloadSentences();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};

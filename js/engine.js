@@ -1,5 +1,5 @@
 /* Business logic, no DOM: the rules of the app (steps, scheduling, picking the next card, search, streaks, summaries). Reads state.js and config.js. */
-const W=RAW.map((s,i)=>{const p=s.split('|');return{i,k:i,es:p[0],en:p[1]}});
+const W=RAW.concat(REALX).map((s,i)=>{const p=s.split('|');return{i,k:i,es:p[0],en:p[1]}});
 /* Sentences come from the files in the sentences/ folder next to the app (kept in progress, so backups carry them). */
 const lvl=x=>['easy','medium','hard'].includes(x.level)?x.level:'easy';
 const sentPool=()=>getSL().filter(x=>slevel==='all'||lvl(x)===slevel);
