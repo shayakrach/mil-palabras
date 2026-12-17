@@ -6,11 +6,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function chips(el,items,val,set,after){el.innerHTML=items.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${String(k)===String(val)}">${t}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;const had=b===document.activeElement;set(k);after();const n=el.querySelector(`[data-k="${k}"]`);if(n&&had)n.focus()}}
 const wIds=[['wDue','due'],['wNew','new'],['wLearn','learn']];
 function applyTheme(){document.documentElement.style.colorScheme=theme==='auto'?'':theme;const mt=[...document.querySelectorAll('meta[name=theme-color]')];mt.forEach(m=>m.removeAttribute('media'));if(mt[0])mt[0].content=theme==='dark'||(theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches)?'#1a1411':'#fbf3ee';for(const m of mt.slice(1))m.remove()}
-function syncW(){for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]+'%'}}
+function syncW(){$('wReal').value=realP;$('wRealV').textContent=realP+'%';for(const [id,k] of wIds){$(id).value=pickW[k];$(id+'V').textContent=pickW[k]+'%'}}
 function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,2].map(i=>c.lists[i].length&&c.w[i]>0?c.w[i]:0),T=t[0]+t[1]+t[2],pc=i=>T?Math.round(t[i]/T*100):0;
  $('pickInfo').textContent='Right now in Words: '+c.lists[0].length+' due, '+c.lists[1].length+' new, '+c.lists[2].length+' learning. Next card: due '+pc(0)+'%, new '+pc(1)+'%, learning '+pc(2)+'%. New words started today: '+newToday()+(capN?' of '+capN:'')+'.'}
 for(const [id,k] of wIds){$(id).oninput=()=>{setW(k,+$(id).value);syncW();renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
-$('wReset').onclick=()=>{pickW={...DEF_W};syncW();renderPickInfo();logSettings();saveUI()};
+$('wReal').oninput=()=>{realP=+$('wReal').value;$('wRealV').textContent=realP+'%'};$('wReal').onchange=()=>{logSettings();saveUI()};
+$('wReset').onclick=()=>{pickW={...DEF_W};realP=0;$('wReal').value=0;$('wRealV').textContent='0%';syncW();renderPickInfo();logSettings();saveUI()};
 /* Settings explanations: the (i) button opens its note, one at a time; a tap elsewhere or Esc closes it. */
 function closeTips(focus){for(const b of document.querySelectorAll('.info[aria-expanded=true]')){b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).classList.add('hide');if(focus)b.focus()}}
 document.addEventListener('click',e=>{const b=e.target.closest('.info');if(b){const was=b.getAttribute('aria-expanded')==='true';closeTips();if(!was){b.setAttribute('aria-expanded','true');$(b.getAttribute('aria-controls')).classList.remove('hide')}return}if(!e.target.closest('.itip'))closeTips()});
@@ -439,5 +440,5 @@ $('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;cons
 $('topicDlg').addEventListener('cancel',e=>{e.preventDefault();closeTopics()});
 $('topicDlg').addEventListener('click',e=>{if(e.target===$('topicDlg'))closeTopics()});
 renderTopics();
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,realOnly,meet,guardN,ctxOn});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,realOnly,realP,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();
