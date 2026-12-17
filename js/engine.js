@@ -55,6 +55,7 @@ function noteSentence(k){recentS.push(k);if(recentS.length>CFG.SENT_REPEAT_WINDO
 function pickGen(p,B,S,words){if(!p.length)return null;
  if(p.length>1)p=p.filter(x=>x!==cur);/* never show the same card twice in a row */
  if(!words){const n=k=>recentS.filter(x=>x===k).length,q=p.filter(x=>n(x.k)<CFG.SENT_REPEAT_MAX);if(q.length)p=q}/* a sentence you are unsure of does not keep coming back */
+ if(words&&realP>0&&Math.random()*100<realP){const q=p.filter(x=>REAL[x.es]);if(q.length)p=q}/* Real-words share (Settings → How cards are chosen) */
  const c=pickCalc(p,B,S,words),g=[0,1,2].filter(i=>c.lists[i].length&&c.w[i]>0);
  if(!g.length){const sp=p.filter(x=>S[x.k]);return sp.length?rnd(sp):p[0]}
  let r=Math.random()*g.reduce((t,i)=>t+c.w[i],0),k=g[g.length-1];for(const i of g){if((r-=c.w[i])<=0){k=i;break}}
