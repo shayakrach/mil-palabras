@@ -26,7 +26,9 @@ const status=i=>sus(i)?'susp':!P().seen[i]?'new':bx(i)>=CFG.LEARNED_BOX?'learned
 /* Topic filter: any number of topics at once (empty = all words). Topics override the batch of 100. */
 const topicOf=id=>TOPICS.find(t=>t.id===id)||null;
 const topicIdx=ids=>[...new Set(ids.flatMap(id=>(topicOf(id)||{i:[]}).i))].sort((a,b)=>a-b);
-const topicWords=()=>topics.length?topicIdx(topics).map(i=>W[i]).filter(Boolean):null;
+const filterOn=()=>topics.length>0||realOnly;
+/* Real filter (v1.65.0): realOnly narrows the topics (or all words) to the words tagged real in data/real.js. */
+const topicWords=()=>filterOn()?(topics.length?topicIdx(topics).map(i=>W[i]).filter(Boolean):W).filter(w=>!realOnly||REAL[w.es]):null;
 const pool=()=>(topicWords()||W.slice(decks[deck].a,decks[deck].b)).filter(w=>!sus(w.i));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 

@@ -85,7 +85,7 @@ function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');c
  show('opts',false);$('opts').innerHTML='';show('selfq',false);show('grade',false);show('after',false);
  if(!cur){$('rank').textContent='';$('boxl').textContent='';$('boxl').className='box';
   $('q').textContent=S?(slevel==='all'?'No sentences yet':'No '+slevel+' sentences yet'):'No words here';$('q').className='big long';
-  $('a').textContent=S?'Sentences are added as you learn more words.':'This deck is empty.';
+  $('a').textContent=S?'Sentences are added as you learn more words.':filterOn()?'No words match this filter. Change it under Topics.':'This deck is empty.';
   show('acts',false);show('say',false);show('hint',false);return}
  const B=S?P().sbox:P().box,Se=S?P().sseen:P().seen;const b=B[cur.k]||0;
  /* Adaptive: a new word or the first step is asked with four options; from step 2 on (one right answer from learned,
@@ -257,7 +257,7 @@ function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goa
  if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
 function revBtn(){$('mRev').classList.toggle('on',!!revQ);const b=$('mRev'),n=missedWords().length;
  b.textContent=revQ?'Leave mistakes ✕':n+' mistake'+(n===1?'':'s');b.classList.toggle('hide',mode==='sent'||(!revQ&&!n))}
-const renderTopicsBtn=()=>{$('topicBtnT').textContent=topics.length?topicLabel():'Topics';$('topicBtn').classList.toggle('on',topics.length>0)};
+const renderTopicsBtn=()=>{$('topicBtnT').textContent=filterOn()?topicLabel():'Topics';$('topicBtn').classList.toggle('on',filterOn())};
 function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode==='sent');renderTopicsBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
@@ -266,7 +266,7 @@ function stats(){goalLine();revBtn();$('topicRow').classList.toggle('hide',mode=
  const TW=topicWords();let bn=0,bl=0,bd=0;if(TW)for(const w of TW){const c=status(w.i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}else if(deck)for(let i=decks[deck].a;i<decks[deck].b;i++){const c=status(i);if(c==='new')bn++;else if(c==='learned')bd++;else if(c==='learning')bl++}
  const SLs=SL.filter(x=>slevel==='all'||lvl(x)===slevel),scs=sentCounts(SLs);
  const v=S?scs:(TW||deck)?{n:bn,l:bl,d:bd}:{n,l,d},T=S?SLs.length:TW?TW.length:deck?decks[deck].b-decks[deck].a:tot;
- $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?(topics.length<=2?'Topics: '+topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics')+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'';
+ $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?(realOnly?'Real words'+(topics.length?' in '+(topics.length<=2?topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics'):''):topics.length<=2?'Topics: '+topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics')+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'';
  if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
  $('prog').innerHTML='<b>'+v.d+'</b> / '+T+(S?' sentences':'')+' learned';$('progL').textContent=v.l+' learning';$('progSub').classList.toggle('hide',!$('progSub').textContent);$('bar').style.width=(T?v.d/T*100:0)+'%';
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
@@ -421,21 +421,23 @@ menu.addEventListener('click',e=>{if(e.target===menu)closeMenu()});
 menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,true));
 $('menuBack').onclick=()=>selectTab('home',true);
 /* Topics: a button on the practice screen opens a sheet where any number of topics can be ticked. */
-const topicLabel=()=>!topics.length?'All words':topics.length<=2?topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics';
-function topicSummary(){const n=topics.length?topicIdx(topics).length:W.length;$('topicSum').textContent=(topics.length?topics.length+' topic'+(topics.length===1?'':'s')+' · ':'')+n+' words'}
-function renderTopics(){$('topicBtnT').textContent=topicLabel();$('topicBtn').classList.toggle('on',topics.length>0);
+const topicNames=()=>topics.length<=2?topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics';
+const topicLabel=()=>!filterOn()?'All words':realOnly?(topics.length?'Real + '+(topics.length===1?topicOf(topics[0]).n:topics.length+' topics'):'Real words'):topicNames();
+function topicSummary(){const n=filterOn()?topicWords().length:W.length;$('topicSum').textContent=n?(realOnly?'Real only · ':'')+(topics.length?topics.length+' topic'+(topics.length===1?'':'s')+' · ':'')+n+' words':'No real words in these topics yet'}
+function renderTopics(){$('topicBtnT').textContent=topicLabel();$('topicBtn').classList.toggle('on',filterOn());$('realChip').setAttribute('aria-pressed',String(realOnly));$('realN').textContent=W.filter(w=>REAL[w.es]).length;
  $('topicChips').innerHTML=TOPICS.map(t=>'<button type="button" data-id="'+t.id+'" aria-pressed="'+topics.includes(t.id)+'">'+esc(t.n)+' <small>'+t.i.length+'</small></button>').join('');
- $('topicAll').disabled=!topics.length;topicSummary()}
+ $('topicAll').disabled=!filterOn();topicSummary()}
 let topicsBefore='';
-function openTopics(){topicsBefore=topics.join();renderTopics();$('topicDlg').showModal();$('topicChips').querySelector('button').focus()}
+function openTopics(){topicsBefore=topics.join()+'|'+realOnly;renderTopics();$('topicDlg').showModal();$('realChip').focus()}
 function closeTopics(){const d=$('topicDlg');if(!d.open||d.classList.contains('closing'))return;const done=()=>{d.classList.remove('closing');d.close();$('topicBtn').focus();
-  if(topics.join()!==topicsBefore){revQ=null;logSettings();saveUI();stats();renderChips();next()}};
+  if(topics.join()+'|'+realOnly!==topicsBefore){revQ=null;logSettings();saveUI();stats();renderChips();next()}};
  if(reduced())done();else{d.classList.add('closing');setTimeout(done,160)}}
 $('topicBtn').onclick=openTopics;$('topicDone').onclick=closeTopics;$('topicX').onclick=closeTopics;
-$('topicAll').onclick=()=>{topics=[];renderTopics();$('topicChips').querySelector('button').focus()};
-$('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;topics=topics.includes(id)?topics.filter(x=>x!==id):[...topics,id];b.setAttribute('aria-pressed',String(topics.includes(id)));$('topicAll').disabled=!topics.length;topicSummary()};
+$('topicAll').onclick=()=>{topics=[];realOnly=false;renderTopics();$('realChip').focus()};
+$('realChip').onclick=()=>{realOnly=!realOnly;renderTopics();$('realChip').focus()};
+$('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;topics=topics.includes(id)?topics.filter(x=>x!==id):[...topics,id];b.setAttribute('aria-pressed',String(topics.includes(id)));$('topicAll').disabled=!filterOn();$('topicBtnT').textContent=topicLabel();topicSummary()};
 $('topicDlg').addEventListener('cancel',e=>{e.preventDefault();closeTopics()});
 $('topicDlg').addEventListener('click',e=>{if(e.target===$('topicDlg'))closeTopics()});
 renderTopics();
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,meet,guardN,ctxOn});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,realOnly,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();
