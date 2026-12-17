@@ -431,7 +431,7 @@ function openTopics(){topicsBefore=topics.join();renderTopics();$('topicDlg').sh
 function closeTopics(){const d=$('topicDlg');if(!d.open||d.classList.contains('closing'))return;const done=()=>{d.classList.remove('closing');d.close();$('topicBtn').focus();
   if(topics.join()!==topicsBefore){revQ=null;logSettings();saveUI();stats();renderChips();next()}};
  if(reduced())done();else{d.classList.add('closing');setTimeout(done,160)}}
-$('topicBtn').onclick=openTopics;$('topicDone').onclick=closeTopics;
+$('topicBtn').onclick=openTopics;$('topicDone').onclick=closeTopics;$('topicX').onclick=closeTopics;
 $('topicAll').onclick=()=>{topics=[];renderTopics();$('topicChips').querySelector('button').focus()};
 $('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;topics=topics.includes(id)?topics.filter(x=>x!==id):[...topics,id];b.setAttribute('aria-pressed',String(topics.includes(id)));$('topicAll').disabled=!topics.length;topicSummary()};
 $('topicDlg').addEventListener('cancel',e=>{e.preventDefault();closeTopics()});
