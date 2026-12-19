@@ -289,3 +289,5 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .memo p{margin:0}.memo .mhead2{margin-top:6px;font-size:12px;font-weight:600;color:var(--muted)}
 .mpair{display:flex;align-items:center;gap:10px;margin-top:6px}.mpair span{min-width:0}.mpair small{display:block;color:var(--muted);font-size:14px}.mpair b{color:var(--rust)}
 .hbody .hmore{display:block;min-height:44px;padding:0;margin:0}
+
+.fh{font-size:14px;margin:14px 0 6px}#fDecks{display:grid;grid-template-columns:repeat(3,1fr)}#fDecks button{min-height:44px}.tsheet{overflow-y:auto;max-height:85dvh}
