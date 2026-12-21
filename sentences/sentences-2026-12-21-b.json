@@ -1,0 +1,2746 @@
+{
+ "sentences": [
+  {
+   "es": "Hizo cosas grandes.",
+   "en": "He did big things.",
+   "level": "medium",
+   "words": [
+    "hizo",
+    "cosas",
+    "grandes"
+   ]
+  },
+  {
+   "es": "Son personas grandes.",
+   "en": "They are big people.",
+   "level": "medium",
+   "words": [
+    "son",
+    "personas",
+    "grandes"
+   ]
+  },
+  {
+   "es": "Es el estado del país.",
+   "en": "It is the state of the country.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "estado",
+    "del",
+    "país"
+   ]
+  },
+  {
+   "es": "El estado tiene un sistema nacional.",
+   "en": "The state has a national system.",
+   "level": "medium",
+   "words": [
+    "el",
+    "estado",
+    "tiene",
+    "un",
+    "sistema",
+    "nacional"
+   ]
+  },
+  {
+   "es": "Ha estado aquí.",
+   "en": "He has been here.",
+   "level": "medium",
+   "words": [
+    "ha",
+    "estado",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Ha estado muy bien.",
+   "en": "It has been very good.",
+   "level": "medium",
+   "words": [
+    "ha",
+    "estado",
+    "muy",
+    "bien"
+   ]
+  },
+  {
+   "es": "He estado aquí.",
+   "en": "I have been here.",
+   "level": "medium",
+   "words": [
+    "he",
+    "estado",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Para mí, es el mejor.",
+   "en": "For me, it is the best.",
+   "level": "medium",
+   "words": [
+    "para",
+    "mí",
+    "es",
+    "el",
+    "mejor"
+   ]
+  },
+  {
+   "es": "Eso es para mí.",
+   "en": "That is for me.",
+   "level": "medium",
+   "words": [
+    "eso",
+    "es",
+    "para",
+    "mí"
+   ]
+  },
+  {
+   "es": "Es importante para mí.",
+   "en": "It is important to me.",
+   "level": "medium",
+   "words": [
+    "es",
+    "importante",
+    "para",
+    "mí"
+   ]
+  },
+  {
+   "es": "Para mí, la vida es muy importante.",
+   "en": "For me, life is very important.",
+   "level": "medium",
+   "words": [
+    "para",
+    "mí",
+    "la",
+    "vida",
+    "es",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es una cosa muy importante.",
+   "en": "It is a very important thing.",
+   "level": "medium",
+   "words": [
+    "es",
+    "una",
+    "cosa",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Eso es otra cosa.",
+   "en": "That is another thing.",
+   "level": "medium",
+   "words": [
+    "eso",
+    "es",
+    "otra",
+    "cosa"
+   ]
+  },
+  {
+   "es": "Es la misma cosa.",
+   "en": "It is the same thing.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "misma",
+    "cosa"
+   ]
+  },
+  {
+   "es": "Hay una cosa en la mesa.",
+   "en": "There is a thing on the table.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "una",
+    "cosa",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "El desarrollo del país es importante.",
+   "en": "The country's development is important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "desarrollo",
+    "del",
+    "país",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es el desarrollo de la ciudad.",
+   "en": "It is the city's development.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "desarrollo",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Tiene que haber agua.",
+   "en": "There has to be water.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "que",
+    "haber",
+    "agua"
+   ]
+  },
+  {
+   "es": "Debe haber tiempo.",
+   "en": "There must be time.",
+   "level": "medium",
+   "words": [
+    "debe",
+    "haber",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Puede haber vino.",
+   "en": "There can be wine.",
+   "level": "medium",
+   "words": [
+    "puede",
+    "haber",
+    "vino"
+   ]
+  },
+  {
+   "es": "Va a haber un partido.",
+   "en": "There is going to be a game.",
+   "level": "medium",
+   "words": [
+    "va",
+    "a",
+    "haber",
+    "un",
+    "partido"
+   ]
+  },
+  {
+   "es": "No puede haber guerra.",
+   "en": "There cannot be war.",
+   "level": "medium",
+   "words": [
+    "no",
+    "puede",
+    "haber",
+    "guerra"
+   ]
+  },
+  {
+   "es": "Va a estar aquí.",
+   "en": "He is going to be here.",
+   "level": "medium",
+   "words": [
+    "va",
+    "a",
+    "estar",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Tiene que estar en el trabajo.",
+   "en": "He has to be at work.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "que",
+    "estar",
+    "en",
+    "el",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Puede estar en la ciudad.",
+   "en": "He can be in the city.",
+   "level": "medium",
+   "words": [
+    "puede",
+    "estar",
+    "en",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Es importante estar bien.",
+   "en": "It is important to be well.",
+   "level": "medium",
+   "words": [
+    "es",
+    "importante",
+    "estar",
+    "bien"
+   ]
+  },
+  {
+   "es": "Hay que estar aquí.",
+   "en": "One has to be here.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "que",
+    "estar",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Tiene agua en la mano.",
+   "en": "He has water in his hand.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "agua",
+    "en",
+    "la",
+    "mano"
+   ]
+  },
+  {
+   "es": "La mano derecha es la mejor.",
+   "en": "The right hand is the best.",
+   "level": "medium",
+   "words": [
+    "la",
+    "mano",
+    "derecha",
+    "es",
+    "mejor"
+   ]
+  },
+  {
+   "es": "Es la mano de ella.",
+   "en": "It is her hand.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "mano",
+    "de",
+    "ella"
+   ]
+  },
+  {
+   "es": "Han sido dos años.",
+   "en": "It has been two years.",
+   "level": "medium",
+   "words": [
+    "han",
+    "sido",
+    "dos",
+    "años"
+   ]
+  },
+  {
+   "es": "Han hecho mucho.",
+   "en": "They have done a lot.",
+   "level": "medium",
+   "words": [
+    "han",
+    "hecho",
+    "mucho"
+   ]
+  },
+  {
+   "es": "Han dicho que sí.",
+   "en": "They have said yes.",
+   "level": "medium",
+   "words": [
+    "han",
+    "dicho",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Ya han dicho que no.",
+   "en": "They have already said no.",
+   "level": "medium",
+   "words": [
+    "ya",
+    "han",
+    "dicho",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "No hay guerra en el país.",
+   "en": "There is no war in the country.",
+   "level": "medium",
+   "words": [
+    "no",
+    "hay",
+    "guerra",
+    "en",
+    "el",
+    "país"
+   ]
+  },
+  {
+   "es": "La guerra no tiene sentido.",
+   "en": "War makes no sense.",
+   "level": "medium",
+   "words": [
+    "la",
+    "guerra",
+    "no",
+    "tiene",
+    "sentido"
+   ]
+  },
+  {
+   "es": "Otros tienen más tiempo.",
+   "en": "Others have more time.",
+   "level": "medium",
+   "words": [
+    "otros",
+    "tienen",
+    "más",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Unos tienen vino y otros tienen agua.",
+   "en": "Some have wine and others have water.",
+   "level": "medium",
+   "words": [
+    "unos",
+    "tienen",
+    "vino",
+    "y",
+    "otros",
+    "agua"
+   ]
+  },
+  {
+   "es": "Para otros es importante.",
+   "en": "For others it is important.",
+   "level": "medium",
+   "words": [
+    "para",
+    "otros",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "El restaurante está en el centro.",
+   "en": "The restaurant is in the center.",
+   "level": "medium",
+   "words": [
+    "el",
+    "restaurante",
+    "está",
+    "en",
+    "centro"
+   ]
+  },
+  {
+   "es": "Está en el centro de la ciudad.",
+   "en": "It is in the center of the city.",
+   "level": "medium",
+   "words": [
+    "está",
+    "en",
+    "el",
+    "centro",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Es el centro del país.",
+   "en": "It is the center of the country.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "centro",
+    "del",
+    "país"
+   ]
+  },
+  {
+   "es": "He sido el presidente.",
+   "en": "I have been the president.",
+   "level": "medium",
+   "words": [
+    "he",
+    "sido",
+    "el",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Ya he hecho el trabajo.",
+   "en": "I have already done the work.",
+   "level": "medium",
+   "words": [
+    "ya",
+    "he",
+    "hecho",
+    "el",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "No he hecho nada.",
+   "en": "I have done nothing.",
+   "level": "medium",
+   "words": [
+    "no",
+    "he",
+    "hecho",
+    "nada"
+   ]
+  },
+  {
+   "es": "Los países tienen un presidente.",
+   "en": "The countries have a president.",
+   "level": "medium",
+   "words": [
+    "los",
+    "países",
+    "tienen",
+    "un",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Hay muchos países.",
+   "en": "There are many countries.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "muchos",
+    "países"
+   ]
+  },
+  {
+   "es": "Hay millones de personas en los países.",
+   "en": "There are millions of people in the countries.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "millones",
+    "de",
+    "personas",
+    "en",
+    "los",
+    "países"
+   ]
+  },
+  {
+   "es": "Son las doce.",
+   "en": "It is twelve o'clock.",
+   "level": "medium",
+   "words": [
+    "son",
+    "las",
+    "doce"
+   ]
+  },
+  {
+   "es": "Tiene doce años.",
+   "en": "He is twelve years old.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "doce",
+    "años"
+   ]
+  },
+  {
+   "es": "Hay doce personas.",
+   "en": "There are twelve people.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "doce",
+    "personas"
+   ]
+  },
+  {
+   "es": "Eran las doce.",
+   "en": "It was twelve o'clock.",
+   "level": "medium",
+   "words": [
+    "eran",
+    "las",
+    "doce"
+   ]
+  },
+  {
+   "es": "El cuerpo es muy importante.",
+   "en": "The body is very important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "cuerpo",
+    "es",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "El agua es parte del cuerpo.",
+   "en": "Water is part of the body.",
+   "level": "medium",
+   "words": [
+    "el",
+    "agua",
+    "es",
+    "parte",
+    "del",
+    "cuerpo"
+   ]
+  },
+  {
+   "es": "Son tres horas.",
+   "en": "It is three hours.",
+   "level": "medium",
+   "words": [
+    "son",
+    "tres",
+    "horas"
+   ]
+  },
+  {
+   "es": "Hay seis horas de trabajo.",
+   "en": "There are six hours of work.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "seis",
+    "horas",
+    "de",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Tiene ocho horas de trabajo.",
+   "en": "He has eight hours of work.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "ocho",
+    "horas",
+    "de",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Dos horas más.",
+   "en": "Two more hours.",
+   "level": "medium",
+   "words": [
+    "dos",
+    "horas",
+    "más"
+   ]
+  },
+  {
+   "es": "Unas personas tienen trabajo.",
+   "en": "Some people have work.",
+   "level": "medium",
+   "words": [
+    "unas",
+    "personas",
+    "tienen",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Ella ha dicho que no.",
+   "en": "She has said no.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "ha",
+    "dicho",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "Nadie ha dicho nada.",
+   "en": "Nobody has said anything.",
+   "level": "medium",
+   "words": [
+    "nadie",
+    "ha",
+    "dicho",
+    "nada"
+   ]
+  },
+  {
+   "es": "Tiene un correo.",
+   "en": "He has an email.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "un",
+    "correo"
+   ]
+  },
+  {
+   "es": "El correo está en la mesa.",
+   "en": "The mail is on the table.",
+   "level": "medium",
+   "words": [
+    "el",
+    "correo",
+    "está",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Hay un correo para usted.",
+   "en": "There is an email for you.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "un",
+    "correo",
+    "para",
+    "usted"
+   ]
+  },
+  {
+   "es": "Es un medio de vida.",
+   "en": "It is a means of living.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "medio",
+    "de",
+    "vida"
+   ]
+  },
+  {
+   "es": "Es el medio del día.",
+   "en": "It is the middle of the day.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "medio",
+    "del",
+    "día"
+   ]
+  },
+  {
+   "es": "Es importante poder ver.",
+   "en": "Being able to see is important.",
+   "level": "medium",
+   "words": [
+    "es",
+    "importante",
+    "poder",
+    "ver"
+   ]
+  },
+  {
+   "es": "El poder del presidente.",
+   "en": "The president's power.",
+   "level": "medium",
+   "words": [
+    "el",
+    "poder",
+    "del",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Estos años, todo va bien.",
+   "en": "These years, everything is going well.",
+   "level": "medium",
+   "words": [
+    "estos",
+    "años",
+    "todo",
+    "va",
+    "bien"
+   ]
+  },
+  {
+   "es": "Para nosotros es importante.",
+   "en": "For us it is important.",
+   "level": "medium",
+   "words": [
+    "para",
+    "nosotros",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Con nosotros hay agua.",
+   "en": "With us there is water.",
+   "level": "medium",
+   "words": [
+    "con",
+    "nosotros",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Ellos y nosotros.",
+   "en": "They and we.",
+   "level": "medium",
+   "words": [
+    "ellos",
+    "y",
+    "nosotros"
+   ]
+  },
+  {
+   "es": "Detrás de la silla hay vino.",
+   "en": "Behind the chair there is wine.",
+   "level": "medium",
+   "words": [
+    "detrás",
+    "de",
+    "la",
+    "silla",
+    "hay",
+    "vino"
+   ]
+  },
+  {
+   "es": "Detrás del presidente hay un hombre.",
+   "en": "Behind the president there is a man.",
+   "level": "medium",
+   "words": [
+    "detrás",
+    "del",
+    "presidente",
+    "hay",
+    "un",
+    "hombre"
+   ]
+  },
+  {
+   "es": "Encima de la silla hay agua.",
+   "en": "On top of the chair there is water.",
+   "level": "medium",
+   "words": [
+    "encima",
+    "de",
+    "la",
+    "silla",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "El proceso es muy importante.",
+   "en": "The process is very important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "proceso",
+    "es",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es parte del proceso.",
+   "en": "It is part of the process.",
+   "level": "medium",
+   "words": [
+    "es",
+    "parte",
+    "del",
+    "proceso"
+   ]
+  },
+  {
+   "es": "Fueron dos años.",
+   "en": "It was two years.",
+   "level": "medium",
+   "words": [
+    "fueron",
+    "dos",
+    "años"
+   ]
+  },
+  {
+   "es": "Fueron tres días.",
+   "en": "It was three days.",
+   "level": "medium",
+   "words": [
+    "fueron",
+    "tres",
+    "días"
+   ]
+  },
+  {
+   "es": "Fueron a la ciudad.",
+   "en": "They went to the city.",
+   "level": "medium",
+   "words": [
+    "fueron",
+    "a",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "El cambio es posible.",
+   "en": "Change is possible.",
+   "level": "medium",
+   "words": [
+    "el",
+    "cambio",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "No hay cambio.",
+   "en": "There is no change.",
+   "level": "medium",
+   "words": [
+    "no",
+    "hay",
+    "cambio"
+   ]
+  },
+  {
+   "es": "En cambio, hay agua.",
+   "en": "Instead, there is water.",
+   "level": "medium",
+   "words": [
+    "en",
+    "cambio",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "De acuerdo, gracias.",
+   "en": "Agreed, thanks.",
+   "level": "medium",
+   "words": [
+    "de",
+    "acuerdo",
+    "gracias"
+   ]
+  },
+  {
+   "es": "De acuerdo, es posible.",
+   "en": "Agreed, it is possible.",
+   "level": "medium",
+   "words": [
+    "de",
+    "acuerdo",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Fuera hace frío.",
+   "en": "Outside it is cold.",
+   "level": "medium",
+   "words": [
+    "fuera",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Está fuera de la ciudad.",
+   "en": "It is outside the city.",
+   "level": "medium",
+   "words": [
+    "está",
+    "fuera",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Es la misma ciudad.",
+   "en": "It is the same city.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "misma",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Es la misma historia.",
+   "en": "It is the same story.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "misma",
+    "historia"
+   ]
+  },
+  {
+   "es": "Tiene la misma voz.",
+   "en": "He has the same voice.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "la",
+    "misma",
+    "voz"
+   ]
+  },
+  {
+   "es": "Es otra ciudad.",
+   "en": "It is another city.",
+   "level": "medium",
+   "words": [
+    "es",
+    "otra",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Otra vez, por favor.",
+   "en": "Again, please.",
+   "level": "medium",
+   "words": [
+    "otra",
+    "vez",
+    "por",
+    "favor"
+   ]
+  },
+  {
+   "es": "Hay otra mesa aquí.",
+   "en": "There is another table here.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "otra",
+    "mesa",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Es un hecho.",
+   "en": "It is a fact.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "hecho"
+   ]
+  },
+  {
+   "es": "Ya está hecho.",
+   "en": "It is already done.",
+   "level": "medium",
+   "words": [
+    "ya",
+    "está",
+    "hecho"
+   ]
+  },
+  {
+   "es": "Ha hecho mucho.",
+   "en": "He has done a lot.",
+   "level": "medium",
+   "words": [
+    "ha",
+    "hecho",
+    "mucho"
+   ]
+  },
+  {
+   "es": "Todo está hecho.",
+   "en": "Everything is done.",
+   "level": "medium",
+   "words": [
+    "todo",
+    "está",
+    "hecho"
+   ]
+  },
+  {
+   "es": "Hay veinte personas.",
+   "en": "There are twenty people.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "veinte",
+    "personas"
+   ]
+  },
+  {
+   "es": "Eran las ocho y veinte.",
+   "en": "It was eight twenty.",
+   "level": "medium",
+   "words": [
+    "eran",
+    "las",
+    "ocho",
+    "y",
+    "veinte"
+   ]
+  },
+  {
+   "es": "En realidad, no hay agua.",
+   "en": "In reality, there is no water.",
+   "level": "medium",
+   "words": [
+    "en",
+    "realidad",
+    "no",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "En realidad, es muy importante.",
+   "en": "In fact, it is very important.",
+   "level": "medium",
+   "words": [
+    "en",
+    "realidad",
+    "es",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Tan poco tiempo.",
+   "en": "So little time.",
+   "level": "medium",
+   "words": [
+    "tan",
+    "poco",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "No es tan importante.",
+   "en": "It is not so important.",
+   "level": "medium",
+   "words": [
+    "no",
+    "es",
+    "tan",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es tan azul.",
+   "en": "It is so blue.",
+   "level": "medium",
+   "words": [
+    "es",
+    "tan",
+    "azul"
+   ]
+  },
+  {
+   "es": "Hay nueve personas.",
+   "en": "There are nine people.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "nueve",
+    "personas"
+   ]
+  },
+  {
+   "es": "Eran las nueve.",
+   "en": "It was nine o'clock.",
+   "level": "medium",
+   "words": [
+    "eran",
+    "las",
+    "nueve"
+   ]
+  },
+  {
+   "es": "Es una obra importante.",
+   "en": "It is an important work.",
+   "level": "medium",
+   "words": [
+    "es",
+    "una",
+    "obra",
+    "importante"
+   ]
+  },
+  {
+   "es": "La obra es del presidente.",
+   "en": "The work is the president's.",
+   "level": "medium",
+   "words": [
+    "la",
+    "obra",
+    "es",
+    "del",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Cualquier día es posible.",
+   "en": "Any day is possible.",
+   "level": "medium",
+   "words": [
+    "cualquier",
+    "día",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Cualquier cosa es posible.",
+   "en": "Anything is possible.",
+   "level": "medium",
+   "words": [
+    "cualquier",
+    "cosa",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "En cualquier momento.",
+   "en": "At any moment.",
+   "level": "medium",
+   "words": [
+    "en",
+    "cualquier",
+    "momento"
+   ]
+  },
+  {
+   "es": "Al final, hay agua.",
+   "en": "In the end, there is water.",
+   "level": "medium",
+   "words": [
+    "al",
+    "final",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Al final, ella dice que sí.",
+   "en": "In the end, she says yes.",
+   "level": "medium",
+   "words": [
+    "al",
+    "final",
+    "ella",
+    "dice",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "El final del año.",
+   "en": "The end of the year.",
+   "level": "medium",
+   "words": [
+    "el",
+    "final",
+    "del",
+    "año"
+   ]
+  },
+  {
+   "es": "Algunos tienen trabajo.",
+   "en": "Some have work.",
+   "level": "medium",
+   "words": [
+    "algunos",
+    "tienen",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Algunos países tienen agua.",
+   "en": "Some countries have water.",
+   "level": "medium",
+   "words": [
+    "algunos",
+    "países",
+    "tienen",
+    "agua"
+   ]
+  },
+  {
+   "es": "Muchos tienen trabajo.",
+   "en": "Many have work.",
+   "level": "medium",
+   "words": [
+    "muchos",
+    "tienen",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Muchos años.",
+   "en": "Many years.",
+   "level": "medium",
+   "words": [
+    "muchos",
+    "años"
+   ]
+  },
+  {
+   "es": "Muchos días hace frío.",
+   "en": "Many days it is cold.",
+   "level": "medium",
+   "words": [
+    "muchos",
+    "días",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Al lado de la mesa hay una silla.",
+   "en": "Next to the table there is a chair.",
+   "level": "medium",
+   "words": [
+    "al",
+    "lado",
+    "de",
+    "la",
+    "mesa",
+    "hay",
+    "una",
+    "silla"
+   ]
+  },
+  {
+   "es": "Por un lado, hay agua.",
+   "en": "On one hand, there is water.",
+   "level": "medium",
+   "words": [
+    "por",
+    "un",
+    "lado",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "De un lado a otro.",
+   "en": "From one side to the other.",
+   "level": "medium",
+   "words": [
+    "de",
+    "un",
+    "lado",
+    "a",
+    "otro"
+   ]
+  },
+  {
+   "es": "Es una manera de vida.",
+   "en": "It is a way of life.",
+   "level": "medium",
+   "words": [
+    "es",
+    "una",
+    "manera",
+    "de",
+    "vida"
+   ]
+  },
+  {
+   "es": "La ley es importante.",
+   "en": "The law is important.",
+   "level": "medium",
+   "words": [
+    "la",
+    "ley",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es la ley del país.",
+   "en": "It is the law of the country.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "ley",
+    "del",
+    "país"
+   ]
+  },
+  {
+   "es": "Pues, es posible.",
+   "en": "Well, it is possible.",
+   "level": "medium",
+   "words": [
+    "pues",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Pues no hay vino.",
+   "en": "Well, there is no wine.",
+   "level": "medium",
+   "words": [
+    "pues",
+    "no",
+    "hay",
+    "vino"
+   ]
+  },
+  {
+   "es": "El presidente es mayor.",
+   "en": "The president is old.",
+   "level": "medium",
+   "words": [
+    "el",
+    "presidente",
+    "es",
+    "mayor"
+   ]
+  },
+  {
+   "es": "La mayor parte del tiempo.",
+   "en": "Most of the time.",
+   "level": "medium",
+   "words": [
+    "la",
+    "mayor",
+    "parte",
+    "del",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Va a costar mucho.",
+   "en": "It is going to cost a lot.",
+   "level": "medium",
+   "words": [
+    "va",
+    "a",
+    "costar",
+    "mucho"
+   ]
+  },
+  {
+   "es": "No va a costar nada.",
+   "en": "It is not going to cost anything.",
+   "level": "medium",
+   "words": [
+    "no",
+    "va",
+    "a",
+    "costar",
+    "nada"
+   ]
+  },
+  {
+   "es": "Frente al restaurante hay agua.",
+   "en": "In front of the restaurant there is water.",
+   "level": "medium",
+   "words": [
+    "frente",
+    "al",
+    "restaurante",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Dentro de un año.",
+   "en": "Within a year.",
+   "level": "medium",
+   "words": [
+    "dentro",
+    "de",
+    "un",
+    "año"
+   ]
+  },
+  {
+   "es": "Dentro de dos días.",
+   "en": "Within two days.",
+   "level": "medium",
+   "words": [
+    "dentro",
+    "de",
+    "dos",
+    "días"
+   ]
+  },
+  {
+   "es": "El número es importante.",
+   "en": "The number is important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "número",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Tiene el número seis.",
+   "en": "It has the number six.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "el",
+    "número",
+    "seis"
+   ]
+  },
+  {
+   "es": "Tiene una relación con el presidente.",
+   "en": "He has a relationship with the president.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "una",
+    "relación",
+    "con",
+    "el",
+    "presidente"
+   ]
+  },
+  {
+   "es": "El año pasado fue muy importante.",
+   "en": "Last year was very important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "año",
+    "pasado",
+    "fue",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Nadie tiene agua.",
+   "en": "Nobody has water.",
+   "level": "medium",
+   "words": [
+    "nadie",
+    "tiene",
+    "agua"
+   ]
+  },
+  {
+   "es": "Nadie va al trabajo.",
+   "en": "Nobody goes to work.",
+   "level": "medium",
+   "words": [
+    "nadie",
+    "va",
+    "al",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Nadie dijo que sí.",
+   "en": "Nobody said yes.",
+   "level": "medium",
+   "words": [
+    "nadie",
+    "dijo",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Ella va hacia la mesa.",
+   "en": "She goes toward the table.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "va",
+    "hacia",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Delante del restaurante hay agua.",
+   "en": "In front of the restaurant there is water.",
+   "level": "medium",
+   "words": [
+    "delante",
+    "del",
+    "restaurante",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Delante de mí.",
+   "en": "In front of me.",
+   "level": "medium",
+   "words": [
+    "delante",
+    "de",
+    "mí"
+   ]
+  },
+  {
+   "es": "Le dice que sí.",
+   "en": "He tells him yes.",
+   "level": "medium",
+   "words": [
+    "le",
+    "dice",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Les dice que no.",
+   "en": "He tells them no.",
+   "level": "medium",
+   "words": [
+    "les",
+    "dice",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "Mi madre tiene mucho trabajo.",
+   "en": "My mother has a lot of work.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "madre",
+    "tiene",
+    "mucho",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Su padre es el presidente.",
+   "en": "His father is the president.",
+   "level": "medium",
+   "words": [
+    "su",
+    "padre",
+    "es",
+    "el",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Mi madre y mi padre tienen trabajo.",
+   "en": "My mother and father have work.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "madre",
+    "y",
+    "padre",
+    "tienen",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "La cama está arriba.",
+   "en": "The bed is upstairs.",
+   "level": "medium",
+   "words": [
+    "la",
+    "cama",
+    "está",
+    "arriba"
+   ]
+  },
+  {
+   "es": "El perro tiene agua.",
+   "en": "The dog has water.",
+   "level": "medium",
+   "words": [
+    "el",
+    "perro",
+    "tiene",
+    "agua"
+   ]
+  },
+  {
+   "es": "El gato y el perro.",
+   "en": "The cat and the dog.",
+   "level": "medium",
+   "words": [
+    "el",
+    "gato",
+    "y",
+    "perro"
+   ]
+  },
+  {
+   "es": "A la izquierda hay una mesa.",
+   "en": "On the left there is a table.",
+   "level": "medium",
+   "words": [
+    "a",
+    "la",
+    "izquierda",
+    "hay",
+    "una",
+    "mesa"
+   ]
+  },
+  {
+   "es": "La silla azul está a la izquierda.",
+   "en": "The blue chair is on the left.",
+   "level": "medium",
+   "words": [
+    "la",
+    "silla",
+    "azul",
+    "está",
+    "a",
+    "izquierda"
+   ]
+  },
+  {
+   "es": "Debe ser importante.",
+   "en": "It must be important.",
+   "level": "medium",
+   "words": [
+    "debe",
+    "ser",
+    "importante"
+   ]
+  },
+  {
+   "es": "Debe ser posible.",
+   "en": "It must be possible.",
+   "level": "medium",
+   "words": [
+    "debe",
+    "ser",
+    "posible"
+   ]
+  },
+  {
+   "es": "Debe haber agua.",
+   "en": "There must be water.",
+   "level": "medium",
+   "words": [
+    "debe",
+    "haber",
+    "agua"
+   ]
+  },
+  {
+   "es": "Puede dar el vino.",
+   "en": "He can give the wine.",
+   "level": "medium",
+   "words": [
+    "puede",
+    "dar",
+    "el",
+    "vino"
+   ]
+  },
+  {
+   "es": "Tiene que dar el ejemplo.",
+   "en": "He has to set the example.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "que",
+    "dar",
+    "el",
+    "ejemplo"
+   ]
+  },
+  {
+   "es": "El ordenador es nuevo.",
+   "en": "The computer is new.",
+   "level": "medium",
+   "words": [
+    "el",
+    "ordenador",
+    "es",
+    "nuevo"
+   ]
+  },
+  {
+   "es": "Tiene un ordenador.",
+   "en": "He has a computer.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "un",
+    "ordenador"
+   ]
+  },
+  {
+   "es": "Parece muy importante.",
+   "en": "It seems very important.",
+   "level": "medium",
+   "words": [
+    "parece",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Parece que no hay agua.",
+   "en": "It seems there is no water.",
+   "level": "medium",
+   "words": [
+    "parece",
+    "que",
+    "no",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Sin embargo, es posible.",
+   "en": "However, it is possible.",
+   "level": "medium",
+   "words": [
+    "sin",
+    "embargo",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Sin embargo, no hay agua.",
+   "en": "However, there is no water.",
+   "level": "medium",
+   "words": [
+    "sin",
+    "embargo",
+    "no",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Tu trabajo es importante.",
+   "en": "Your work is important.",
+   "level": "medium",
+   "words": [
+    "tu",
+    "trabajo",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Tu vida es tu trabajo.",
+   "en": "Your life is your work.",
+   "level": "medium",
+   "words": [
+    "tu",
+    "vida",
+    "es",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "¿Dónde está tu silla?",
+   "en": "Where is your chair?",
+   "level": "medium",
+   "words": [
+    "dónde",
+    "está",
+    "tu",
+    "silla"
+   ]
+  },
+  {
+   "es": "Es quien tiene el trabajo.",
+   "en": "He is the one who has the job.",
+   "level": "medium",
+   "words": [
+    "es",
+    "quien",
+    "tiene",
+    "el",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Pueden tener agua.",
+   "en": "They can have water.",
+   "level": "medium",
+   "words": [
+    "pueden",
+    "tener",
+    "agua"
+   ]
+  },
+  {
+   "es": "Tras el trabajo, va a casa.",
+   "en": "After work, he goes home.",
+   "level": "medium",
+   "words": [
+    "tras",
+    "el",
+    "trabajo",
+    "va",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Tras la mesa hay una silla.",
+   "en": "Behind the table there is a chair.",
+   "level": "medium",
+   "words": [
+    "tras",
+    "la",
+    "mesa",
+    "hay",
+    "una",
+    "silla"
+   ]
+  },
+  {
+   "es": "Nuestra vida es importante.",
+   "en": "Our life is important.",
+   "level": "medium",
+   "words": [
+    "nuestra",
+    "vida",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Nuestra casa está aquí.",
+   "en": "Our house is here.",
+   "level": "medium",
+   "words": [
+    "nuestra",
+    "casa",
+    "está",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Durante el año hace frío.",
+   "en": "During the year it is cold.",
+   "level": "medium",
+   "words": [
+    "durante",
+    "el",
+    "año",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Durante seis horas.",
+   "en": "For six hours.",
+   "level": "medium",
+   "words": [
+    "durante",
+    "seis",
+    "horas"
+   ]
+  },
+  {
+   "es": "Vale, es posible.",
+   "en": "Okay, it is possible.",
+   "level": "medium",
+   "words": [
+    "vale",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Vale, hay agua.",
+   "en": "Okay, there is water.",
+   "level": "medium",
+   "words": [
+    "vale",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Además, es posible.",
+   "en": "Besides, it is possible.",
+   "level": "medium",
+   "words": [
+    "además",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Además, tiene trabajo.",
+   "en": "Besides, he has work.",
+   "level": "medium",
+   "words": [
+    "además",
+    "tiene",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Es el punto más importante.",
+   "en": "It is the most important point.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "punto",
+    "más",
+    "importante"
+   ]
+  },
+  {
+   "es": "El punto es el agua.",
+   "en": "The point is the water.",
+   "level": "medium",
+   "words": [
+    "el",
+    "punto",
+    "es",
+    "agua"
+   ]
+  },
+  {
+   "es": "En este punto, hay agua.",
+   "en": "At this point, there is water.",
+   "level": "medium",
+   "words": [
+    "en",
+    "este",
+    "punto",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Seis veces al día.",
+   "en": "Six times a day.",
+   "level": "medium",
+   "words": [
+    "seis",
+    "veces",
+    "al",
+    "día"
+   ]
+  },
+  {
+   "es": "A veces hace frío.",
+   "en": "Sometimes it is cold.",
+   "level": "medium",
+   "words": [
+    "a",
+    "veces",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Aún no hay trabajo.",
+   "en": "There is still no work.",
+   "level": "medium",
+   "words": [
+    "aún",
+    "no",
+    "hay",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Aún es posible.",
+   "en": "It is still possible.",
+   "level": "medium",
+   "words": [
+    "aún",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Es importante decir la verdad.",
+   "en": "It is important to tell the truth.",
+   "level": "medium",
+   "words": [
+    "es",
+    "importante",
+    "decir",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Va a decir que sí.",
+   "en": "He is going to say yes.",
+   "level": "medium",
+   "words": [
+    "va",
+    "a",
+    "decir",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Puede decir que no.",
+   "en": "He can say no.",
+   "level": "medium",
+   "words": [
+    "puede",
+    "decir",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "Será un gran día.",
+   "en": "It will be a great day.",
+   "level": "medium",
+   "words": [
+    "será",
+    "un",
+    "gran",
+    "día"
+   ]
+  },
+  {
+   "es": "Será el mejor año.",
+   "en": "It will be the best year.",
+   "level": "medium",
+   "words": [
+    "será",
+    "el",
+    "mejor",
+    "año"
+   ]
+  },
+  {
+   "es": "Será importante.",
+   "en": "It will be important.",
+   "level": "medium",
+   "words": [
+    "será",
+    "importante"
+   ]
+  },
+  {
+   "es": "Hay obras en el centro.",
+   "en": "There are roadworks in the center.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "obras",
+    "en",
+    "el",
+    "centro"
+   ]
+  },
+  {
+   "es": "La vida social es importante.",
+   "en": "Social life is important.",
+   "level": "medium",
+   "words": [
+    "la",
+    "vida",
+    "social",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es un sistema social.",
+   "en": "It is a social system.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "sistema",
+    "social"
+   ]
+  },
+  {
+   "es": "La verdad es importante.",
+   "en": "The truth is important.",
+   "level": "medium",
+   "words": [
+    "la",
+    "verdad",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es verdad.",
+   "en": "It is true.",
+   "level": "medium",
+   "words": [
+    "es",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Es la verdad del país.",
+   "en": "It is the truth of the country.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "verdad",
+    "del",
+    "país"
+   ]
+  },
+  {
+   "es": "Es un grupo del país.",
+   "en": "It is a group from the country.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "grupo",
+    "del",
+    "país"
+   ]
+  },
+  {
+   "es": "El grupo tiene trabajo.",
+   "en": "The group has work.",
+   "level": "medium",
+   "words": [
+    "el",
+    "grupo",
+    "tiene",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Un grupo de personas.",
+   "en": "A group of people.",
+   "level": "medium",
+   "words": [
+    "un",
+    "grupo",
+    "de",
+    "personas"
+   ]
+  },
+  {
+   "es": "Es el fin de la historia.",
+   "en": "It is the end of the story.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "fin",
+    "de",
+    "la",
+    "historia"
+   ]
+  },
+  {
+   "es": "El fin del año.",
+   "en": "The end of the year.",
+   "level": "medium",
+   "words": [
+    "el",
+    "fin",
+    "del",
+    "año"
+   ]
+  },
+  {
+   "es": "La noche es importante.",
+   "en": "The night is important.",
+   "level": "medium",
+   "words": [
+    "la",
+    "noche",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Por la noche, hay agua.",
+   "en": "At night, there is water.",
+   "level": "medium",
+   "words": [
+    "por",
+    "la",
+    "noche",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Es un tipo de ciudad.",
+   "en": "It is a type of city.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "tipo",
+    "de",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Mientras tiene agua, va.",
+   "en": "While he has water, he goes.",
+   "level": "medium",
+   "words": [
+    "mientras",
+    "tiene",
+    "agua",
+    "va"
+   ]
+  },
+  {
+   "es": "Mientras hay tiempo, hay vida.",
+   "en": "While there is time, there is life.",
+   "level": "medium",
+   "words": [
+    "mientras",
+    "hay",
+    "tiempo",
+    "vida"
+   ]
+  },
+  {
+   "es": "Hay bastante tiempo.",
+   "en": "There is enough time.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "bastante",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Es bastante importante.",
+   "en": "It is quite important.",
+   "level": "medium",
+   "words": [
+    "es",
+    "bastante",
+    "importante"
+   ]
+  },
+  {
+   "es": "Ese día es importante.",
+   "en": "That day is important.",
+   "level": "medium",
+   "words": [
+    "ese",
+    "día",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Entonces es posible.",
+   "en": "Then it is possible.",
+   "level": "medium",
+   "words": [
+    "entonces",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Entonces hay agua.",
+   "en": "Then there is water.",
+   "level": "medium",
+   "words": [
+    "entonces",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Es otro caso.",
+   "en": "It is another case.",
+   "level": "medium",
+   "words": [
+    "es",
+    "otro",
+    "caso"
+   ]
+  },
+  {
+   "es": "Es un caso importante.",
+   "en": "It is an important case.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "caso",
+    "importante"
+   ]
+  },
+  {
+   "es": "Son las seis.",
+   "en": "It is six o'clock.",
+   "level": "medium",
+   "words": [
+    "son",
+    "las",
+    "seis"
+   ]
+  },
+  {
+   "es": "Luego hay vino.",
+   "en": "Later there is wine.",
+   "level": "medium",
+   "words": [
+    "luego",
+    "hay",
+    "vino"
+   ]
+  },
+  {
+   "es": "No es azul, sino rojo.",
+   "en": "It is not blue but red.",
+   "level": "medium",
+   "words": [
+    "no",
+    "es",
+    "azul",
+    "sino",
+    "rojo"
+   ]
+  },
+  {
+   "es": "Va a construir una ciudad.",
+   "en": "He is going to build a city.",
+   "level": "medium",
+   "words": [
+    "va",
+    "a",
+    "construir",
+    "una",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Tiene que construir un sistema.",
+   "en": "He has to build a system.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "que",
+    "construir",
+    "un",
+    "sistema"
+   ]
+  },
+  {
+   "es": "La prensa dice que sí.",
+   "en": "The press says yes.",
+   "level": "medium",
+   "words": [
+    "la",
+    "prensa",
+    "dice",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "La prensa y el presidente.",
+   "en": "The press and the president.",
+   "level": "medium",
+   "words": [
+    "la",
+    "prensa",
+    "y",
+    "el",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Han sido muchos días de trabajo, pero ahora hay tiempo.",
+   "en": "It has been many days of work, but now there is time.",
+   "level": "hard",
+   "words": [
+    "han",
+    "sido",
+    "muchos",
+    "días",
+    "de",
+    "trabajo",
+    "pero",
+    "ahora",
+    "hay",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Algunos países tienen guerra, pero otros no.",
+   "en": "Some countries have war, but others do not.",
+   "level": "hard",
+   "words": [
+    "algunos",
+    "países",
+    "tienen",
+    "guerra",
+    "pero",
+    "otros",
+    "no"
+   ]
+  },
+  {
+   "es": "Para nosotros, el desarrollo del país es lo más importante.",
+   "en": "For us, the country's development is the most important thing.",
+   "level": "hard",
+   "words": [
+    "para",
+    "nosotros",
+    "el",
+    "desarrollo",
+    "del",
+    "país",
+    "es",
+    "lo",
+    "más",
+    "importante"
+   ]
+  },
+  {
+   "es": "Al final, la realidad es que casi nadie tiene tiempo.",
+   "en": "In the end, the reality is that almost nobody has time.",
+   "level": "hard",
+   "words": [
+    "al",
+    "final",
+    "la",
+    "realidad",
+    "es",
+    "que",
+    "casi",
+    "nadie",
+    "tiene",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Dentro de doce horas, será de noche.",
+   "en": "In twelve hours, it will be night.",
+   "level": "hard",
+   "words": [
+    "dentro",
+    "de",
+    "doce",
+    "horas",
+    "será",
+    "noche"
+   ]
+  },
+  {
+   "es": "Él ha dicho que la misma cosa es posible.",
+   "en": "He has said that the same thing is possible.",
+   "level": "hard",
+   "words": [
+    "él",
+    "ha",
+    "dicho",
+    "que",
+    "la",
+    "misma",
+    "cosa",
+    "es",
+    "posible"
+   ]
+  },
+  {
+   "es": "Tras la guerra, el país tiene un nuevo gobierno.",
+   "en": "After the war, the country has a new government.",
+   "level": "hard",
+   "words": [
+    "tras",
+    "la",
+    "guerra",
+    "el",
+    "país",
+    "tiene",
+    "un",
+    "nuevo",
+    "gobierno"
+   ]
+  },
+  {
+   "es": "Mientras él está en el centro, ella está en casa.",
+   "en": "While he is in the center, she is at home.",
+   "level": "hard",
+   "words": [
+    "mientras",
+    "él",
+    "está",
+    "en",
+    "el",
+    "centro",
+    "ella",
+    "casa"
+   ]
+  },
+  {
+   "es": "Ellos han hecho cosas grandes para los países.",
+   "en": "They have done big things for the countries.",
+   "level": "hard",
+   "words": [
+    "ellos",
+    "han",
+    "hecho",
+    "cosas",
+    "grandes",
+    "para",
+    "los",
+    "países"
+   ]
+  },
+  {
+   "es": "Hoy casi nadie ha dicho nada sobre el cambio.",
+   "en": "Today almost nobody has said anything about the change.",
+   "level": "hard",
+   "words": [
+    "hoy",
+    "casi",
+    "nadie",
+    "ha",
+    "dicho",
+    "nada",
+    "sobre",
+    "el",
+    "cambio"
+   ]
+  },
+  {
+   "es": "Cada obra del centro tiene su proceso.",
+   "en": "Every work in the center has its process.",
+   "level": "hard",
+   "words": [
+    "cada",
+    "obra",
+    "del",
+    "centro",
+    "tiene",
+    "su",
+    "proceso"
+   ]
+  },
+  {
+   "es": "Cualquier cosa es posible, pero tal vez sea tarde.",
+   "en": "Anything is possible, but maybe it is late.",
+   "level": "hard",
+   "words": [
+    "cualquier",
+    "cosa",
+    "es",
+    "posible",
+    "pero",
+    "tal",
+    "vez",
+    "sea",
+    "tarde"
+   ]
+  },
+  {
+   "es": "Mi padre y mi madre están en el centro, delante del restaurante.",
+   "en": "My father and mother are in the center, in front of the restaurant.",
+   "level": "hard",
+   "words": [
+    "mi",
+    "padre",
+    "y",
+    "madre",
+    "están",
+    "en",
+    "el",
+    "centro",
+    "delante",
+    "del",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Hay que estar aquí a las doce, y él ya está allí.",
+   "en": "One has to be here at twelve, and he is already there.",
+   "level": "hard",
+   "words": [
+    "hay",
+    "que",
+    "estar",
+    "aquí",
+    "a",
+    "las",
+    "doce",
+    "y",
+    "él",
+    "ya",
+    "está",
+    "allí"
+   ]
+  },
+  {
+   "es": "Veinte años después, la sociedad es otra.",
+   "en": "Twenty years later, society is different.",
+   "level": "hard",
+   "words": [
+    "veinte",
+    "años",
+    "después",
+    "la",
+    "sociedad",
+    "es",
+    "otra"
+   ]
+  }
+ ]
+}
