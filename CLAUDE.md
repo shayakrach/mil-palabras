@@ -31,7 +31,7 @@ Before starting any change or PR, read the listening coach notes not seen yet, i
 
 Direction (Shay, 2026-12-14): the app leads and the coach follows it. The coach is based on the app’s data (words export, backup), not the app on the coach’s lists; don’t build features that load the coach’s word lists into the app.
 
-Last lesson read: `lesson-18-2026-12-17`
+Last lesson read: `lesson-23-2026-12-20`
 
 ## Versioning (same scheme as musiclingo)
 The app version (`vMAJOR.MINOR.PATCH`, currently **v1.67.0**) lives in three places that must always match:
