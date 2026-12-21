@@ -41,11 +41,16 @@ function renderChips(){
 /* Clue: the word in a simple sentence. Opening it before the answer means you needed a clue, so the word can't reach
    "learned" this time (rec() caps its step). Opening it after the answer is free. */
 const EXS=EX.map(l=>{const p=l.split('|');return{es:p[0],en:p[1]}});
-let hinted=false,hintPhrase=false;
+let hinted=false,hintPhrase=false,exFor=null,exL=[],exI=0,exNone=false;
+/* More examples for a word: the main sentence (EX) plus other loaded sentences that contain the word. */
+function exList(){if(exFor!==cur){exFor=cur;exI=0;exNone=false;const main=EXS[cur.i],re=new RegExp('(^|[^\\p{L}])'+reEsc(cur.es)+'(?=[^\\p{L}]|$)','iu');
+  exL=[main,...getSL().filter(x=>re.test(x.es)&&x.es!==main.es).slice(0,6).map(x=>({es:x.es,en:x.en}))]}return exL}
+function exStep(d,via){const L=exList();if(L.length<2){exNone=true}else{exI=(exI+d+L.length)%L.length;exNone=false}
+ logEv('more_ex',{item:cur.i,extra:{via,shown:exI,have:L.length-1}});save();renderHint()}
 const memoOf=w=>w&&!w.s?MEMO[w.es]:null;
 const spkBtn=(cls,label,data)=>'<button type="button" class="speak '+cls+'" aria-label="'+label+'" title="'+label+'"'+(data||'')+'><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
 const answerShown=()=>answered||$('a').classList.contains('show');
-function hintHTML(){const e=cur&&!cur.s&&EXS[cur.i];if(!e)return'';
+function hintHTML(){const L=cur&&!cur.s&&EXS[cur.i]?exList():null;if(!L)return'';const e=L[Math.min(exI,L.length-1)];
  const spk='<button type="button" class="speak hsay" aria-label="Hear the sentence" title="Hear the sentence"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
  const hi=t=>esc(t).replace(new RegExp('(^|[^\\p{L}])('+reEsc(esc(cur.es))+')(?=[^\\p{L}]|$)','giu'),'$1<b>$2</b>');
  const full=answerShown(),m=memoOf(cur);let h;
@@ -53,17 +58,25 @@ function hintHTML(){const e=cur&&!cur.s&&EXS[cur.i];if(!e)return'';
   return spkBtn('hsay','Hear the phrase')+'<div class="hbody">'+a+(full?'<small>'+z+'</small>':'')+'<button type="button" class="linkbtn hmore">Show the sentence</button></div>'}
  if(dir==='es')h=hi(e.es)+(full?'<small>'+esc(e.en)+'</small>':'');
  else h=esc(e.en)+(full?'<small>'+hi(e.es)+'</small>':'');
- return spk+'<div class="hbody">'+h+'</div>'}
+ const dots=L.length>1?'<span class="exdots" aria-hidden="true">'+L.map((_,i)=>'<i'+(i===exI?' class="on"':'')+'></i>').join('')+'</span>':'';
+ const bar='<div class="exbar"><button type="button" class="linkbtn exmore">'+(exNone?'No other sentence yet. Noted.':'Another sentence ›')+'</button>'+dots+'</div>';
+ return spk+'<div class="hbody">'+h+bar+'</div>'}
 function renderHint(){if($('hintbox').classList.contains('hide'))return;$('hintbox').innerHTML=hintHTML()}
 function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.contains('hide');
  if(open)hintPhrase=!!(memoOf(cur)||{}).p&&!ctx&&!meetOn;
  if(open&&!answerShown()&&!hinted&&!ctx){hinted=true;logEv('hint',{item:cur.i,extra:{fmt:qz?'options':'recall',...(hintPhrase?{phrase:1}:{})}});save()}
+ if(answerShown())holdCard();
  show('hintbox',open);$('hint').setAttribute('aria-expanded',String(open));renderHint()}
+/* Opening the sentence after an answer stops every countdown: the card waits until Continue. */
+function holdCard(){clearTimeout(tmr);clearInterval(tick);$('selfq').classList.add('hold');const nb=$('nextb');if(!$('after').classList.contains('hide'))nb.textContent='Continue'}
 $('hint').onclick=toggleHint;
 $('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
 $('hintbox').addEventListener('click',e=>{if(!cur||cur.s)return;
+ if(e.target.closest('.exmore')){exStep(1,'btn');return}
  if(e.target.closest('.hmore')){hintPhrase=false;renderHint();logEv('hint_more',{item:cur.i});save();return}
- if(e.target.closest('.hsay')){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(hintPhrase?memoOf(cur).p[0]:EXS[cur.i].es)}});
+ if(e.target.closest('.hsay')){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(hintPhrase?memoOf(cur).p[0]:exList()[Math.min(exI,exList().length-1)].es)}});
+let exX=null;$('hintbox').addEventListener('pointerdown',e=>{exX=e.clientX});
+$('hintbox').addEventListener('pointerup',e=>{if(exX===null||!cur||cur.s||hintPhrase)return;const dx=e.clientX-exX;exX=null;if(Math.abs(dx)>45&&exList().length>1)exStep(dx<0?1:-1,'swipe')});
 /* After a miss: the memory hook and any word it is easy to mix up with, side by side. Returns false if the word has neither. */
 const partners=w=>w&&!w.s?PAIRS.filter(p=>p.includes(w.es)).map(p=>W.find(x=>x.es===p[p[0]===w.es?1:0])).filter(Boolean):[];
 function showMemo(){const m=memoOf(cur),ps=partners(cur);if(!(m&&m.h)&&!ps.length)return false;
@@ -75,7 +88,7 @@ function queueSoon(w){soon=soon.filter(x=>!(x.w===w&&x.d===dir));soon.push({w,le
 $('soon').onclick=()=>{if(!cur||cur.s)return;const on=!soon.some(x=>x.w===cur&&x.d===dir);soon=soon.filter(x=>!(x.w===cur&&x.d===dir));if(on)queueSoon(cur);else saveSoon();
  $('soon').setAttribute('aria-pressed',String(on));if(on){logEv('soon',{item:cur.i});save()}$('note').textContent=on?'It comes back in a few cards.':''};
 let msgDone=0;
-function next(){meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');clearTimeout(tmr);clearInterval(tick);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
+function next(){exFor=null;$('selfq').classList.remove('hold');meetOn=false;ctx=false;$('hintbox').classList.remove('ctxbox');clearTimeout(tmr);clearInterval(tick);hinted=false;show('hintbox',false);$('hint').setAttribute('aria-expanded','false');answered=false;spoken=false;cardT=Date.now();audioN=0;revealMs=null;const S=mode==='sent';
  if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
  const again=!S&&!revQ?takeSoon(soon,pool(),cur,dir):null;if(!S&&!revQ)saveSoon();
  cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(notWaiting(soon,pool(),dir),P().box,P().seen,true);

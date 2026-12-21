@@ -291,3 +291,5 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .hbody .hmore{display:block;min-height:44px;padding:0;margin:0}
 
 .fh{font-size:14px;margin:14px 0 6px}#fDecks{display:grid;grid-template-columns:repeat(3,1fr)}#fDecks button{min-height:44px}.tsheet{overflow-y:auto;max-height:85dvh}
+
+.exbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.exbar .exmore{min-height:44px;padding:0;margin:0;text-align:left}.exdots{display:inline-flex;gap:5px;flex:none}.exdots i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.4}.exdots i.on{opacity:1;background:var(--rust)}.selfq.hold .count{visibility:hidden}.hintbox{touch-action:pan-y}
