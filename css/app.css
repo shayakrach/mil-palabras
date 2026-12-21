@@ -293,3 +293,12 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .fh{font-size:14px;margin:14px 0 6px}#fDecks{display:grid;grid-template-columns:repeat(3,1fr)}#fDecks button{min-height:44px}.tsheet{overflow-y:auto;max-height:85dvh}
 
 .exbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.exbar .exmore{min-height:44px;padding:0;margin:0;text-align:left}.exdots{display:inline-flex;gap:5px;flex:none}.exdots i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.4}.exdots i.on{opacity:1;background:var(--rust)}.selfq.hold .count{visibility:hidden}.hintbox{touch-action:pan-y}
+
+.hintbox{flex-wrap:wrap}.exnav{flex:1 1 100%;order:3;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,var(--rust) 20%,transparent)}
+.exnav button{min-height:44px;min-width:44px;border-radius:22px;border:1.5px solid var(--rust);background:var(--card);color:var(--rust);font-size:24px;line-height:1;padding:0 14px}
+.exnav button:active{background:var(--tint)}.exnav .exask{font-size:15px;font-weight:600;flex:1}
+.exnav .excount{font-size:14px;color:var(--muted);flex:1;text-align:center}.exnav.one{justify-content:center}
+.hbody.slideL{animation:exL .22s ease-out}.hbody.slideR{animation:exR .22s ease-out}
+@keyframes exL{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes exR{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hbody.slideL,.hbody.slideR{animation:none}}
+.hintbox.ctxbox .exnav{margin-top:2px}
