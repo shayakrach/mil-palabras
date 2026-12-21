@@ -41,12 +41,12 @@ function renderChips(){
 /* Clue: the word in a simple sentence. Opening it before the answer means you needed a clue, so the word can't reach
    "learned" this time (rec() caps its step). Opening it after the answer is free. */
 const EXS=EX.map(l=>{const p=l.split('|');return{es:p[0],en:p[1]}});
-let hinted=false,hintPhrase=false,exFor=null,exL=[],exI=0,exNone=false;
+let hinted=false,hintPhrase=false,exFor=null,exL=[],exI=0,exNone=false,exAnim='';
 /* More examples for a word: the main sentence (EX) plus other loaded sentences that contain the word. */
 function exList(){if(exFor!==cur){exFor=cur;exI=0;exNone=false;const main=EXS[cur.i],re=new RegExp('(^|[^\\p{L}])'+reEsc(cur.es)+'(?=[^\\p{L}]|$)','iu');
   exL=[main,...getSL().filter(x=>re.test(x.es)&&x.es!==main.es).slice(0,6).map(x=>({es:x.es,en:x.en}))]}return exL}
-function exStep(d,via){const L=exList();if(L.length<2){exNone=true}else{exI=(exI+d+L.length)%L.length;exNone=false}
- logEv('more_ex',{item:cur.i,extra:{via,shown:exI,have:L.length-1}});save();renderHint()}
+function exStep(d,via){exAnim=d>0?'L':'R';const L=exList();if(L.length<2){exNone=true}else{exI=(exI+d+L.length)%L.length;exNone=false}
+ logEv('more_ex',{item:cur.i,extra:{via,shown:exI,have:L.length-1}});save();renderHint();exAnim=''}
 const memoOf=w=>w&&!w.s?MEMO[w.es]:null;
 const spkBtn=(cls,label,data)=>'<button type="button" class="speak '+cls+'" aria-label="'+label+'" title="'+label+'"'+(data||'')+'><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
 const answerShown=()=>answered||$('a').classList.contains('show');
@@ -58,9 +58,9 @@ function hintHTML(){const L=cur&&!cur.s&&EXS[cur.i]?exList():null;if(!L)return''
   return spkBtn('hsay','Hear the phrase')+'<div class="hbody">'+a+(full?'<small>'+z+'</small>':'')+'<button type="button" class="linkbtn hmore">Show the sentence</button></div>'}
  if(dir==='es')h=hi(e.es)+(full?'<small>'+esc(e.en)+'</small>':'');
  else h=esc(e.en)+(full?'<small>'+hi(e.es)+'</small>':'');
- const dots=L.length>1?'<span class="exdots" aria-hidden="true">'+L.map((_,i)=>'<i'+(i===exI?' class="on"':'')+'></i>').join('')+'</span>':'';
- const bar='<div class="exbar"><button type="button" class="linkbtn exmore">'+(exNone?'No other sentence yet. Noted.':'Another sentence ›')+'</button>'+dots+'</div>';
- return spk+'<div class="hbody">'+h+bar+'</div>'}
+ const nav=L.length>1?'<div class="exnav"><button type="button" class="exprev" aria-label="Previous sentence">‹</button><span class="excount" aria-live="polite">Sentence '+(exI+1)+' of '+L.length+'</span><button type="button" class="exnext" aria-label="Next sentence">›</button></div>'
+  :'<div class="exnav one">'+(exNone?'<span class="excount">Noted. More sentences are coming.</span>':'<button type="button" class="exask">Need another sentence?</button>')+'</div>';
+ return spk+'<div class="hbody'+(exAnim?' slide'+exAnim:'')+'">'+h+'</div>'+nav}
 function renderHint(){if($('hintbox').classList.contains('hide'))return;$('hintbox').innerHTML=hintHTML()}
 function toggleHint(){if(!cur||cur.s)return;const open=$('hintbox').classList.contains('hide');
  if(open)hintPhrase=!!(memoOf(cur)||{}).p&&!ctx&&!meetOn;
@@ -72,7 +72,8 @@ function holdCard(){clearTimeout(tmr);clearInterval(tick);$('selfq').classList.a
 $('hint').onclick=toggleHint;
 $('mRev').onclick=()=>{if(revQ){revQ=null;logSettings();stats();renderChips();next();return}const q=missedWords();if(!q.length)return;revQ=q.sort(()=>Math.random()-.5);mode='words';logEv('review',{extra:{n:q.length}});logSettings();saveUI();renderChips();stats();next()};
 $('hintbox').addEventListener('click',e=>{if(!cur||cur.s)return;
- if(e.target.closest('.exmore')){exStep(1,'btn');return}
+ if(e.target.closest('.exnext,.exask')){exStep(1,'btn');return}
+ if(e.target.closest('.exprev')){exStep(-1,'btn');return}
  if(e.target.closest('.hmore')){hintPhrase=false;renderHint();logEv('hint_more',{item:cur.i});save();return}
  if(e.target.closest('.hsay')){logEv('audio',{item:cur.i,extra:{clue:1}});save();speakText(hintPhrase?memoOf(cur).p[0]:exList()[Math.min(exI,exList().length-1)].es)}});
 let exX=null;$('hintbox').addEventListener('pointerdown',e=>{exX=e.clientX});
