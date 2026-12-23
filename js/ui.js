@@ -425,23 +425,19 @@ function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);
   return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
 function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS)$('p-'+k).hidden=k!==name;
  $('menuTitle').textContent=SECS[name];show('menuBack',name!=='home');menu.scrollTop=0;
- if(name==='words')list();if(name==='progress')renderProgress();if(name==='review')renderReview();
+ if(name==='words')list();if(name==='progress')renderProgress();if(name==='review'){renderReview();logEv('review_list',{extra:{n:reviewList().length}});save()}
  if(focus){if(name==='home'){const r=menu.querySelector('[data-sec="'+from+'"]');(r||menu.querySelector('.mrow')).focus()}else $('menuTitle').focus()}}
-/* Review list (v1.69.0): words missed / not sure, by day; the link #review=YYYY-MM-DD opens a day. */
-let rvDay=null;const RVL={d:'Didn’t know',w:'Missed it',n:'Not sure'};
-function renderReview(){const D=reviewDays(),keys=Object.keys(D).slice(0,14);
- if(!rvDay||!D[rvDay])rvDay=keys.includes(rvDay)?rvDay:keys[0]||null;
- const lab=k=>k===dayKey(Date.now())?'Today':k===dayKey(Date.now()-864e5)?'Yesterday':k.slice(5).replace('-','/');
- $('rvDays').innerHTML=keys.map(k=>`<button type="button" data-d="${k}" aria-pressed="${k===rvDay}">${lab(k)} · ${D[k].length}</button>`).join('');
- const L=rvDay&&D[rvDay]||[];$('rvCount').textContent=L.length?L.length+' word'+(L.length>1?'s':'')+' · '+rvDay:(keys.length?'Nothing on this day.':'No words yet. Words you answer Don’t know, Missed it or Not sure are listed here, one list per day.');
- $('rvList').innerHTML=L.map(x=>{const w=W[x.i],m=MEMO[w.es],e=EXS[x.i];return '<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+x.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+' <span class="box">'+RVL[x.k]+'</span>'+(m&&m.p?'<small>'+esc(m.p[0])+' · '+esc(m.p[1])+'</small>':'')+(e?'<small>'+esc(e.es)+' — '+esc(e.en)+'</small>':'')+'</span></div>'}).join('');
- $('rvShare').disabled=$('rvLink').disabled=!L.length;$('rvMsg').textContent=''}
-$('rvDays').onclick=e=>{const b=e.target.closest('button[data-d]');if(b){rvDay=b.dataset.d;renderReview();logEv('review_list',{extra:{day:rvDay}});save()}};
+/* Review list (v1.69.0): words missed / not sure in the last 24 hours; each leaves 24 h after its press. #review opens it. */
+const RVL={d:'Didn’t know',w:'Missed it',n:'Not sure'},rvLeft=t=>{const h=Math.max(1,Math.ceil((t+864e5-Date.now())/36e5));return h+' h left'};
+function renderReview(){const L=reviewList().sort((a,b)=>({d:0,w:1,n:2}[a.k]-{d:0,w:1,n:2}[b.k])||b.t-a.t);
+ $('rvCount').textContent=L.length?L.length+' word'+(L.length>1?'s':'')+' · each stays 24 hours':'Nothing to review. Words you answer Don’t know, Missed it or Not sure show here for 24 hours.';
+ $('rvList').innerHTML=L.map(x=>{const w=W[x.i],m=MEMO[w.es],e=EXS[x.i];return '<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+x.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+' <span class="box">'+RVL[x.k]+'</span> <small class="left">'+rvLeft(x.t)+'</small>'+(m&&m.p?'<small>'+esc(m.p[0])+' · '+esc(m.p[1])+'</small>':'')+(e?'<small>'+esc(e.es)+' — '+esc(e.en)+'</small>':'')+'</span></div>'}).join('');
+ $('rvShare').disabled=!L.length;$('rvMsg').textContent=''}
 $('rvList').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{reviewList:1}});save();speakText(W[+b.dataset.i].es)}};
-const rvText=()=>{const L=reviewDays()[rvDay]||[];return 'Mil palabras · review list '+rvDay+'\n'+L.map(x=>W[x.i].es+' = '+W[x.i].en+' ('+RVL[x.k]+')').join('\n')};
-$('rvShare').onclick=async()=>{const t=rvText();try{if(navigator.share){await navigator.share({title:'Review list '+rvDay,text:t,url:location.origin+location.pathname+'#review='+rvDay});$('rvMsg').textContent='Shared.'}else{await navigator.clipboard.writeText(t);$('rvMsg').textContent='List copied.'}logEv('review_list',{extra:{day:rvDay,share:1}});save()}catch(e){if(e&&e.name!=='AbortError')$('rvMsg').textContent='Could not share. Try Copy link.'}};
-$('rvLink').onclick=async()=>{const u=location.origin+location.pathname+'#review='+rvDay;try{await navigator.clipboard.writeText(u);$('rvMsg').textContent='Link copied. Opening it takes you straight to this list.'}catch(e){$('rvMsg').textContent=u}};
-function openFromHash(){const m=/^#review=(\d{4}-\d{2}-\d{2})$/.exec(location.hash);if(m){rvDay=m[1];openMenu('review')}}
+const rvLink=()=>location.origin+location.pathname+'#review';
+$('rvShare').onclick=async()=>{const L=reviewList(),t='Mil palabras · review list\n'+L.map(x=>W[x.i].es+' = '+W[x.i].en+' ('+RVL[x.k]+')').join('\n');try{if(navigator.share){await navigator.share({title:'Review list',text:t,url:rvLink()});$('rvMsg').textContent='Shared.'}else{await navigator.clipboard.writeText(t);$('rvMsg').textContent='List copied.'}logEv('review_list',{extra:{n:L.length,share:1}});save()}catch(e){if(e&&e.name!=='AbortError')$('rvMsg').textContent='Could not share. Try Copy link.'}};
+$('rvLink').onclick=async()=>{try{await navigator.clipboard.writeText(rvLink());$('rvMsg').textContent='Link copied. Opening it takes you straight to this list.'}catch(e){$('rvMsg').textContent=rvLink()}};
+function openFromHash(){if(location.hash==='#review')openMenu('review')}
 function openMenu(tab){opener=document.activeElement;selectTab(tab||'home');if(!menu.open)menu.showModal();if(tab)$('menuTitle').focus();else menu.querySelector('.mrow').focus()}
 function setMode(m){if(mode===m&&!revQ)return;revQ=null;mode=m;logSettings();saveUI();renderChips();stats();next()}
 function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;

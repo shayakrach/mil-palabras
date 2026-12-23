@@ -303,3 +303,4 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 @media(prefers-reduced-motion:reduce){.hbody.slideL,.hbody.slideR{animation:none}}
 .hintbox.ctxbox .exnav{margin-top:2px}
 .row2{display:grid;gap:8px;margin-top:12px}#rvDays{margin-bottom:8px}#rvList .mpair small{display:block}
+.left{color:var(--mute)}

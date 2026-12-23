@@ -85,13 +85,11 @@ function dayInfo(){const per={};for(const r of st.log)if(r[2]==='answer'){const 
 function missedWords(){const t=new Date();t.setHours(0,0,0,0);const from=t.getTime()-864e5,last={};
  for(const r of st.log)if(r[2]==='answer'&&r[3]===dir&&typeof r[6]==='number'&&r[0]>=from)last[r[6]]=r[7];
  return Object.keys(last).filter(i=>(last[i]==='w'||last[i]==='d')&&W[i]&&!sus(+i)).map(Number)}
-/* Review list (v1.69.0): per day, the words pressed Don't know / Missed it / Not sure / needed options (this direction, Words mode). Worst press of the day wins: d > w > n. */
-function reviewDays(){const out={},rk={d:3,w:2,n:1};
- for(const r of st.log){if(r[2]!=='answer'||r[3]!==dir||typeof r[6]!=='number'||!W[r[6]])continue;const x=r[13]||{};
-  const k=r[7]==='d'?'d':r[7]==='w'?'w':(r[7]==='o'||x.grade===1)?'n':null;if(!k)continue;
-  const dk=dayKey(r[0]),m=out[dk]||(out[dk]={});if(!m[r[6]]||rk[k]>rk[m[r[6]]])m[r[6]]=k}
- const res={};for(const dk of Object.keys(out).sort().reverse())res[dk]=Object.keys(out[dk]).map(i=>({i:+i,k:out[dk][i]})).sort((a,b)=>({d:0,w:1,n:2}[a.k]-{d:0,w:1,n:2}[b.k])||a.i-b.i);
- return res}
+/* Review list (v1.69.0): words pressed Don't know / Missed it / Not sure (or needed options) in the last 24 hours (this direction, Words mode); each word leaves the list 24 h after its latest such press. */
+function reviewList(){const now=Date.now(),seen={},out=[];
+ for(let n=st.log.length-1;n>=0;n--){const r=st.log[n];if(r[0]<now-864e5)break;if(r[2]!=='answer'||r[3]!==dir||typeof r[6]!=='number'||!W[r[6]]||seen[r[6]]!==undefined)continue;const x=r[13]||{};
+  const k=r[7]==='d'?'d':r[7]==='w'?'w':(r[7]==='o'||x.grade===1)?'n':null;if(k){seen[r[6]]=1;out.push({i:r[6],k,t:r[0]})}}
+ return out}
 /* Backlog guard (v1.35.0): with guardN or more words at steps 0-1, no new word is started until some are reviewed. */
 function unfinished(){const B=P().box,Se=P().seen;return pool().filter(x=>Se[x.k]&&(B[x.k]||0)<CFG.RECALL_BOX).length}
 function guardActive(){return mode==='words'&&!revQ&&guardN>0&&unfinished()>=guardN}
