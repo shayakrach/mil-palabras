@@ -354,7 +354,7 @@ $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSen
 function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
 /* Menu: a modal with a home list of sections; a row opens its section, Back returns to the list.
    Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
-const menu=$('menu'),SECS={home:'Menu',practice:'Settings',words:'Words',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
+const menu=$('menu'),SECS={home:'Menu',practice:'Settings',words:'Words',review:'Review list',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Progress tab: three tiles, learned over time, answers per day, and a bar per deck.
    Until there are 3 days of real history the two charts show clearly labelled sample data. */
@@ -425,8 +425,19 @@ function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);
   return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
 function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS)$('p-'+k).hidden=k!==name;
  $('menuTitle').textContent=SECS[name];show('menuBack',name!=='home');menu.scrollTop=0;
- if(name==='words')list();if(name==='progress')renderProgress();
+ if(name==='words')list();if(name==='progress')renderProgress();if(name==='review'){renderReview();logEv('review_list',{extra:{n:reviewList().length}});save()}
  if(focus){if(name==='home'){const r=menu.querySelector('[data-sec="'+from+'"]');(r||menu.querySelector('.mrow')).focus()}else $('menuTitle').focus()}}
+/* Review list (v1.69.0): words missed / not sure in the last 24 hours; each leaves 24 h after its press. #review opens it. */
+const RVL={d:'Didn’t know',w:'Missed it',n:'Not sure'},rvLeft=t=>{const h=Math.max(1,Math.ceil((t+864e5-Date.now())/36e5));return h+' h left'};
+function renderReview(){const L=reviewList().sort((a,b)=>({d:0,w:1,n:2}[a.k]-{d:0,w:1,n:2}[b.k])||b.t-a.t);
+ $('rvCount').textContent=L.length?L.length+' word'+(L.length>1?'s':'')+' · each stays 24 hours':'Nothing to review. Words you answer Don’t know, Missed it or Not sure show here for 24 hours.';
+ $('rvList').innerHTML=L.map(x=>{const w=W[x.i],m=MEMO[w.es],e=EXS[x.i];return '<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+x.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+' <span class="box">'+RVL[x.k]+'</span> <small class="left">'+rvLeft(x.t)+'</small>'+(m&&m.p?'<small>'+esc(m.p[0])+' · '+esc(m.p[1])+'</small>':'')+(e?'<small>'+esc(e.es)+' — '+esc(e.en)+'</small>':'')+'</span></div>'}).join('');
+ $('rvShare').disabled=!L.length;$('rvMsg').textContent=''}
+$('rvList').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{reviewList:1}});save();speakText(W[+b.dataset.i].es)}};
+const rvLink=()=>location.origin+location.pathname+'#review';
+$('rvShare').onclick=async()=>{const L=reviewList(),t='Mil palabras · review list\n'+L.map(x=>W[x.i].es+' = '+W[x.i].en+' ('+RVL[x.k]+')').join('\n');try{if(navigator.share){await navigator.share({title:'Review list',text:t,url:rvLink()});$('rvMsg').textContent='Shared.'}else{await navigator.clipboard.writeText(t);$('rvMsg').textContent='List copied.'}logEv('review_list',{extra:{n:L.length,share:1}});save()}catch(e){if(e&&e.name!=='AbortError')$('rvMsg').textContent='Could not share. Try Copy link.'}};
+$('rvLink').onclick=async()=>{try{await navigator.clipboard.writeText(rvLink());$('rvMsg').textContent='Link copied. Opening it takes you straight to this list.'}catch(e){$('rvMsg').textContent=rvLink()}};
+function openFromHash(){if(location.hash==='#review')openMenu('review')}
 function openMenu(tab){opener=document.activeElement;selectTab(tab||'home');if(!menu.open)menu.showModal();if(tab)$('menuTitle').focus();else menu.querySelector('.mrow').focus()}
 function setMode(m){if(mode===m&&!revQ)return;revQ=null;mode=m;logSettings();saveUI();renderChips();stats();next()}
 function closeMenu(){if(!menu.open||menu.classList.contains('closing'))return;
@@ -464,3 +475,5 @@ $('topicDlg').addEventListener('click',e=>{if(e.target===$('topicDlg'))closeTopi
 renderTopics();
 logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,realOnly,realP,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();
+
+openFromHash();addEventListener('hashchange',openFromHash);

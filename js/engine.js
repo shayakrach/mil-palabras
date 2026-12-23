@@ -85,6 +85,11 @@ function dayInfo(){const per={};for(const r of st.log)if(r[2]==='answer'){const 
 function missedWords(){const t=new Date();t.setHours(0,0,0,0);const from=t.getTime()-864e5,last={};
  for(const r of st.log)if(r[2]==='answer'&&r[3]===dir&&typeof r[6]==='number'&&r[0]>=from)last[r[6]]=r[7];
  return Object.keys(last).filter(i=>(last[i]==='w'||last[i]==='d')&&W[i]&&!sus(+i)).map(Number)}
+/* Review list (v1.69.0): words pressed Don't know / Missed it / Not sure (or needed options) in the last 24 hours (this direction, Words mode); each word leaves the list 24 h after its latest such press. */
+function reviewList(){const now=Date.now(),seen={},out=[];
+ for(let n=st.log.length-1;n>=0;n--){const r=st.log[n];if(r[0]<now-864e5)break;if(r[2]!=='answer'||r[3]!==dir||typeof r[6]!=='number'||!W[r[6]]||seen[r[6]]!==undefined)continue;const x=r[13]||{};
+  const k=r[7]==='d'?'d':r[7]==='w'?'w':(r[7]==='o'||x.grade===1)?'n':null;if(k){seen[r[6]]=1;out.push({i:r[6],k,t:r[0]})}}
+ return out}
 /* Backlog guard (v1.35.0): with guardN or more words at steps 0-1, no new word is started until some are reviewed. */
 function unfinished(){const B=P().box,Se=P().seen;return pool().filter(x=>Se[x.k]&&(B[x.k]||0)<CFG.RECALL_BOX).length}
 function guardActive(){return mode==='words'&&!revQ&&guardN>0&&unfinished()>=guardN}
