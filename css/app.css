@@ -302,3 +302,4 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 @keyframes exL{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}@keyframes exR{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hbody.slideL,.hbody.slideR{animation:none}}
 .hintbox.ctxbox .exnav{margin-top:2px}
+.row2{display:grid;gap:8px;margin-top:12px}#rvDays{margin-bottom:8px}#rvList .mpair small{display:block}
