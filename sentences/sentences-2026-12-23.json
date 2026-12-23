@@ -1,0 +1,522 @@
+{
+ "sentences": [
+  {
+   "es": "Él hace todo.",
+   "en": "He does everything.",
+   "level": "easy",
+   "words": [
+    "él",
+    "hace",
+    "todo"
+   ]
+  },
+  {
+   "es": "¿Qué hace él?",
+   "en": "What does he do?",
+   "level": "easy",
+   "words": [
+    "qué",
+    "hace",
+    "él"
+   ]
+  },
+  {
+   "es": "Hace todo el día lo mismo.",
+   "en": "He does the same thing all day.",
+   "level": "medium",
+   "words": [
+    "hace",
+    "todo",
+    "el",
+    "día",
+    "lo",
+    "mismo"
+   ]
+  },
+  {
+   "es": "Él hizo todo ayer.",
+   "en": "He did everything yesterday.",
+   "level": "easy",
+   "words": [
+    "él",
+    "hizo",
+    "todo",
+    "ayer"
+   ]
+  },
+  {
+   "es": "Hace es de hacer, y es es de ser.",
+   "en": "Hace is from hacer, and es is from ser.",
+   "level": "easy",
+   "words": [
+    "hace",
+    "es",
+    "de",
+    "hacer",
+    "y",
+    "ser"
+   ]
+  },
+  {
+   "es": "Es mi hijo y hace todo.",
+   "en": "He is my son and he does everything.",
+   "level": "easy",
+   "words": [
+    "es",
+    "mi",
+    "hijo",
+    "y",
+    "hace",
+    "todo"
+   ]
+  },
+  {
+   "es": "Es el mejor día.",
+   "en": "It is the best day.",
+   "level": "easy",
+   "words": [
+    "es",
+    "el",
+    "mejor",
+    "día"
+   ]
+  },
+  {
+   "es": "Este es el mejor trabajo.",
+   "en": "This is the best job.",
+   "level": "easy",
+   "words": [
+    "este",
+    "es",
+    "el",
+    "mejor",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Ella es mayor que él.",
+   "en": "She is older than him.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "es",
+    "mayor",
+    "que",
+    "él"
+   ]
+  },
+  {
+   "es": "Mi padre es mayor.",
+   "en": "My father is older.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "padre",
+    "es",
+    "mayor"
+   ]
+  },
+  {
+   "es": "Es el hijo mayor.",
+   "en": "He is the oldest son.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "hijo",
+    "mayor"
+   ]
+  },
+  {
+   "es": "El mejor no es el mayor.",
+   "en": "The best is not the oldest.",
+   "level": "medium",
+   "words": [
+    "el",
+    "mejor",
+    "no",
+    "es",
+    "mayor"
+   ]
+  },
+  {
+   "es": "¿Cuánto es? Son diez.",
+   "en": "How much is it? It is ten.",
+   "level": "medium",
+   "words": [
+    "cuánto",
+    "es",
+    "son",
+    "diez"
+   ]
+  },
+  {
+   "es": "¿Cuánto vino hay?",
+   "en": "How much wine is there?",
+   "level": "easy",
+   "words": [
+    "cuánto",
+    "vino",
+    "hay"
+   ]
+  },
+  {
+   "es": "Ha sido muy importante.",
+   "en": "It has been very important.",
+   "level": "easy",
+   "words": [
+    "ha",
+    "sido",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Había sido el mejor.",
+   "en": "He had been the best.",
+   "level": "medium",
+   "words": [
+    "había",
+    "sido",
+    "el",
+    "mejor"
+   ]
+  },
+  {
+   "es": "Seis y uno son siete.",
+   "en": "Six and one are seven.",
+   "level": "medium",
+   "words": [
+    "seis",
+    "y",
+    "uno",
+    "son",
+    "siete"
+   ]
+  },
+  {
+   "es": "Siete menos uno son seis.",
+   "en": "Seven minus one is six.",
+   "level": "medium",
+   "words": [
+    "siete",
+    "menos",
+    "uno",
+    "son",
+    "seis"
+   ]
+  },
+  {
+   "es": "Tiene seis años y su hijo tiene siete.",
+   "en": "He is six and his son is seven.",
+   "level": "easy",
+   "words": [
+    "tiene",
+    "seis",
+    "años",
+    "y",
+    "su",
+    "hijo",
+    "siete"
+   ]
+  },
+  {
+   "es": "Diez y uno son once.",
+   "en": "Ten and one are eleven.",
+   "level": "medium",
+   "words": [
+    "diez",
+    "y",
+    "uno",
+    "son",
+    "once"
+   ]
+  },
+  {
+   "es": "Once menos uno son diez.",
+   "en": "Eleven minus one is ten.",
+   "level": "medium",
+   "words": [
+    "once",
+    "menos",
+    "uno",
+    "son",
+    "diez"
+   ]
+  },
+  {
+   "es": "Cinco y cinco son diez.",
+   "en": "Five and five are ten.",
+   "level": "medium",
+   "words": [
+    "cinco",
+    "y",
+    "son",
+    "diez"
+   ]
+  },
+  {
+   "es": "Tiene cinco años.",
+   "en": "He is five years old.",
+   "level": "easy",
+   "words": [
+    "tiene",
+    "cinco",
+    "años"
+   ]
+  },
+  {
+   "es": "Son las cinco.",
+   "en": "It is five o'clock.",
+   "level": "medium",
+   "words": [
+    "son",
+    "las",
+    "cinco"
+   ]
+  },
+  {
+   "es": "Esa casa es nueva.",
+   "en": "That house is new.",
+   "level": "medium",
+   "words": [
+    "esa",
+    "casa",
+    "es",
+    "nueva"
+   ]
+  },
+  {
+   "es": "Esa mujer es mi madre.",
+   "en": "That woman is my mother.",
+   "level": "medium",
+   "words": [
+    "esa",
+    "mujer",
+    "es",
+    "mi",
+    "madre"
+   ]
+  },
+  {
+   "es": "Esa noche hizo frío.",
+   "en": "That night it was cold.",
+   "level": "medium",
+   "words": [
+    "esa",
+    "noche",
+    "hizo",
+    "frío"
+   ]
+  },
+  {
+   "es": "Esa es la verdad.",
+   "en": "That is the truth.",
+   "level": "medium",
+   "words": [
+    "esa",
+    "es",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Es un siglo muy importante.",
+   "en": "It is a very important century.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "siglo",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Este siglo es nuevo.",
+   "en": "This century is new.",
+   "level": "medium",
+   "words": [
+    "este",
+    "siglo",
+    "es",
+    "nuevo"
+   ]
+  },
+  {
+   "es": "Es el siglo de la prensa.",
+   "en": "It is the century of the press.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "siglo",
+    "de",
+    "la",
+    "prensa"
+   ]
+  },
+  {
+   "es": "Antes iba a casa.",
+   "en": "Before, he used to go home.",
+   "level": "medium",
+   "words": [
+    "antes",
+    "iba",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Iba con ella.",
+   "en": "He was going with her.",
+   "level": "medium",
+   "words": [
+    "iba",
+    "con",
+    "ella"
+   ]
+  },
+  {
+   "es": "Ella iba al trabajo.",
+   "en": "She was going to work.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "iba",
+    "al",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Él iba muy bien.",
+   "en": "He was going very well.",
+   "level": "medium",
+   "words": [
+    "él",
+    "iba",
+    "muy",
+    "bien"
+   ]
+  },
+  {
+   "es": "Iba a decir la verdad.",
+   "en": "He was going to tell the truth.",
+   "level": "medium",
+   "words": [
+    "iba",
+    "a",
+    "decir",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "No es el nombre, sino la casa.",
+   "en": "It is not the name, but the house.",
+   "level": "medium",
+   "words": [
+    "no",
+    "es",
+    "el",
+    "nombre",
+    "sino",
+    "la",
+    "casa"
+   ]
+  },
+  {
+   "es": "No hay agua, sino vino.",
+   "en": "There is no water, but wine.",
+   "level": "medium",
+   "words": [
+    "no",
+    "hay",
+    "agua",
+    "sino",
+    "vino"
+   ]
+  },
+  {
+   "es": "Cada día hay trabajo nuevo.",
+   "en": "Every day there is new work.",
+   "level": "easy",
+   "words": [
+    "cada",
+    "día",
+    "hay",
+    "trabajo",
+    "nuevo"
+   ]
+  },
+  {
+   "es": "Es el nombre de mi hijo.",
+   "en": "It is my son's name.",
+   "level": "easy",
+   "words": [
+    "es",
+    "el",
+    "nombre",
+    "de",
+    "mi",
+    "hijo"
+   ]
+  },
+  {
+   "es": "Tu nombre es importante.",
+   "en": "Your name is important.",
+   "level": "easy",
+   "words": [
+    "tu",
+    "nombre",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Antes del final hay agua.",
+   "en": "Before the end there is water.",
+   "level": "easy",
+   "words": [
+    "antes",
+    "del",
+    "final",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Estoy mal hoy.",
+   "en": "I am bad today.",
+   "level": "medium",
+   "words": [
+    "estoy",
+    "mal",
+    "hoy"
+   ]
+  },
+  {
+   "es": "Todo está mal.",
+   "en": "Everything is wrong.",
+   "level": "easy",
+   "words": [
+    "todo",
+    "está",
+    "mal"
+   ]
+  },
+  {
+   "es": "La sociedad tiene derecho a la prensa.",
+   "en": "Society has the right to the press.",
+   "level": "easy",
+   "words": [
+    "la",
+    "sociedad",
+    "tiene",
+    "derecho",
+    "a",
+    "prensa"
+   ]
+  }
+ ]
+}
