@@ -1,0 +1,555 @@
+{
+ "sentences": [
+  {
+   "es": "El agua es azul.",
+   "en": "The water is blue.",
+   "level": "easy",
+   "words": [
+    "el",
+    "agua",
+    "es",
+    "azul"
+   ]
+  },
+  {
+   "es": "Mi madre dijo que no.",
+   "en": "My mother said no.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "madre",
+    "dijo",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "Ella tiene una silla verde.",
+   "en": "She has a green chair.",
+   "level": "easy",
+   "words": [
+    "ella",
+    "tiene",
+    "una",
+    "silla",
+    "verde"
+   ]
+  },
+  {
+   "es": "Mi hijo tiene siete años.",
+   "en": "My son is seven years old.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "hijo",
+    "tiene",
+    "siete",
+    "años"
+   ]
+  },
+  {
+   "es": "Hay una mesa en el restaurante.",
+   "en": "There is a table in the restaurant.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "una",
+    "mesa",
+    "en",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Perdón, ¿dónde está el restaurante?",
+   "en": "Excuse me, where is the restaurant?",
+   "level": "easy",
+   "words": [
+    "perdón",
+    "dónde",
+    "está",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Hola, bienvenido a mi casa.",
+   "en": "Hello, welcome to my house.",
+   "level": "easy",
+   "words": [
+    "hola",
+    "bienvenido",
+    "a",
+    "mi",
+    "casa"
+   ]
+  },
+  {
+   "es": "El azúcar está en la mesa.",
+   "en": "The sugar is on the table.",
+   "level": "easy",
+   "words": [
+    "el",
+    "azúcar",
+    "está",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Mi hijo vino ayer.",
+   "en": "My son came yesterday.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "hijo",
+    "vino",
+    "ayer"
+   ]
+  },
+  {
+   "es": "Ella dijo que no tiene tiempo.",
+   "en": "She said she has no time.",
+   "level": "easy",
+   "words": [
+    "ella",
+    "dijo",
+    "que",
+    "no",
+    "tiene",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "El color rojo es mi color.",
+   "en": "Red is my color.",
+   "level": "easy",
+   "words": [
+    "el",
+    "color",
+    "rojo",
+    "es",
+    "mi"
+   ]
+  },
+  {
+   "es": "Está abierto desde las siete.",
+   "en": "It has been open since seven.",
+   "level": "easy",
+   "words": [
+    "está",
+    "abierto",
+    "desde",
+    "las",
+    "siete"
+   ]
+  },
+  {
+   "es": "Gracias por todo, madre.",
+   "en": "Thanks for everything, mother.",
+   "level": "easy",
+   "words": [
+    "gracias",
+    "por",
+    "todo",
+    "madre"
+   ]
+  },
+  {
+   "es": "Ahora estoy en casa.",
+   "en": "Now I am at home.",
+   "level": "medium",
+   "words": [
+    "ahora",
+    "estoy",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Mi padre está en casa.",
+   "en": "My father is at home.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "padre",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Tengo un gato.",
+   "en": "I have a cat.",
+   "level": "medium",
+   "words": [
+    "tengo",
+    "un",
+    "gato"
+   ]
+  },
+  {
+   "es": "El perro está en la cama.",
+   "en": "The dog is in the bed.",
+   "level": "medium",
+   "words": [
+    "el",
+    "perro",
+    "está",
+    "en",
+    "la",
+    "cama"
+   ]
+  },
+  {
+   "es": "Mañana hay un día nuevo.",
+   "en": "Tomorrow there is a new day.",
+   "level": "medium",
+   "words": [
+    "mañana",
+    "hay",
+    "un",
+    "día",
+    "nuevo"
+   ]
+  },
+  {
+   "es": "Ella quiere agua, por favor.",
+   "en": "She wants water, please.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "quiere",
+    "agua",
+    "por",
+    "favor"
+   ]
+  },
+  {
+   "es": "Tu familia es muy importante.",
+   "en": "Your family is very important.",
+   "level": "medium",
+   "words": [
+    "tu",
+    "familia",
+    "es",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Detrás de la casa hay un perro.",
+   "en": "Behind the house there is a dog.",
+   "level": "medium",
+   "words": [
+    "detrás",
+    "de",
+    "la",
+    "casa",
+    "hay",
+    "un",
+    "perro"
+   ]
+  },
+  {
+   "es": "El ordenador está encima de la mesa.",
+   "en": "The computer is on top of the table.",
+   "level": "medium",
+   "words": [
+    "el",
+    "ordenador",
+    "está",
+    "encima",
+    "de",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Esta noche no tengo tiempo.",
+   "en": "Tonight I have no time.",
+   "level": "medium",
+   "words": [
+    "esta",
+    "noche",
+    "no",
+    "tengo",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Después de la casa hay un restaurante.",
+   "en": "After the house there is a restaurant.",
+   "level": "medium",
+   "words": [
+    "después",
+    "de",
+    "la",
+    "casa",
+    "hay",
+    "un",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Ya son las nueve.",
+   "en": "It is already nine o'clock.",
+   "level": "medium",
+   "words": [
+    "ya",
+    "son",
+    "las",
+    "nueve"
+   ]
+  },
+  {
+   "es": "Hay doce personas en el restaurante.",
+   "en": "There are twelve people in the restaurant.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "doce",
+    "personas",
+    "en",
+    "el",
+    "restaurante"
+   ]
+  },
+  {
+   "es": "Tengo veinte años.",
+   "en": "I am twenty years old.",
+   "level": "medium",
+   "words": [
+    "tengo",
+    "veinte",
+    "años"
+   ]
+  },
+  {
+   "es": "Delante de mí hay una silla.",
+   "en": "In front of me there is a chair.",
+   "level": "medium",
+   "words": [
+    "delante",
+    "de",
+    "mí",
+    "hay",
+    "una",
+    "silla"
+   ]
+  },
+  {
+   "es": "Hoy no tengo trabajo.",
+   "en": "Today I have no work.",
+   "level": "medium",
+   "words": [
+    "hoy",
+    "no",
+    "tengo",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Ahora sé la verdad.",
+   "en": "Now I know the truth.",
+   "level": "medium",
+   "words": [
+    "ahora",
+    "sé",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Es tarde, pero estoy bien.",
+   "en": "It is late, but I am fine.",
+   "level": "medium",
+   "words": [
+    "es",
+    "tarde",
+    "pero",
+    "estoy",
+    "bien"
+   ]
+  },
+  {
+   "es": "Dentro de la casa hace frío.",
+   "en": "Inside the house it is cold.",
+   "level": "medium",
+   "words": [
+    "dentro",
+    "de",
+    "la",
+    "casa",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Después de la noche, había mucho trabajo en el país.",
+   "en": "After the night, there was a lot of work in the country.",
+   "level": "hard",
+   "words": [
+    "después",
+    "de",
+    "la",
+    "noche",
+    "había",
+    "mucho",
+    "trabajo",
+    "en",
+    "el",
+    "país"
+   ]
+  },
+  {
+   "es": "Todavía no sé cuánto tiempo tengo.",
+   "en": "I still don't know how much time I have.",
+   "level": "hard",
+   "words": [
+    "todavía",
+    "no",
+    "sé",
+    "cuánto",
+    "tiempo",
+    "tengo"
+   ]
+  },
+  {
+   "es": "Entonces dijo que había una guerra en el país.",
+   "en": "Then he said that there was a war in the country.",
+   "level": "hard",
+   "words": [
+    "entonces",
+    "dijo",
+    "que",
+    "había",
+    "una",
+    "guerra",
+    "en",
+    "el",
+    "país"
+   ]
+  },
+  {
+   "es": "Aunque no tiene tiempo, quiere saber la verdad sobre el problema.",
+   "en": "Although he has no time, he wants to know the truth about the problem.",
+   "level": "hard",
+   "words": [
+    "aunque",
+    "no",
+    "tiene",
+    "tiempo",
+    "quiere",
+    "saber",
+    "la",
+    "verdad",
+    "sobre",
+    "el",
+    "problema"
+   ]
+  },
+  {
+   "es": "Anoche tenía mucho frío y estaba en la cama.",
+   "en": "Last night I was very cold and was in bed.",
+   "level": "hard",
+   "words": [
+    "anoche",
+    "tenía",
+    "mucho",
+    "frío",
+    "y",
+    "estaba",
+    "en",
+    "la",
+    "cama"
+   ]
+  },
+  {
+   "es": "El problema es que no hay información sobre el cuerpo.",
+   "en": "The problem is that there is no information about the body.",
+   "level": "hard",
+   "words": [
+    "el",
+    "problema",
+    "es",
+    "que",
+    "no",
+    "hay",
+    "información",
+    "sobre",
+    "cuerpo"
+   ]
+  },
+  {
+   "es": "Fue un día muy largo, pero todavía hay trabajo.",
+   "en": "It was a very long day, but there is still work.",
+   "level": "hard",
+   "words": [
+    "fue",
+    "un",
+    "día",
+    "muy",
+    "largo",
+    "pero",
+    "todavía",
+    "hay",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Su padre dijo que el equipo iba a hacer algo mejor mañana.",
+   "en": "His father said the team was going to do something better tomorrow.",
+   "level": "hard",
+   "words": [
+    "su",
+    "padre",
+    "dijo",
+    "que",
+    "el",
+    "equipo",
+    "iba",
+    "a",
+    "hacer",
+    "algo",
+    "mejor",
+    "mañana"
+   ]
+  },
+  {
+   "es": "El número de personas es mayor ahora que en el pasado.",
+   "en": "The number of people is greater now than in the past.",
+   "level": "hard",
+   "words": [
+    "el",
+    "número",
+    "de",
+    "personas",
+    "es",
+    "mayor",
+    "ahora",
+    "que",
+    "en",
+    "pasado"
+   ]
+  },
+  {
+   "es": "Mientras estaba en casa, el perro estaba dentro de la cama.",
+   "en": "While I was at home, the dog was inside the bed.",
+   "level": "hard",
+   "words": [
+    "mientras",
+    "estaba",
+    "en",
+    "casa",
+    "el",
+    "perro",
+    "dentro",
+    "de",
+    "la",
+    "cama"
+   ]
+  }
+ ]
+}
