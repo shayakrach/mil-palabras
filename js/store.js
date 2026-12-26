@@ -38,7 +38,7 @@ const backupText=()=>JSON.stringify({app:'milpalabras',v:4,logFields:LOGF,logOrd
  /* coach comes before the long parts on purpose (see listenSummary). */
  coach:{speed:speechRate,autoPlay:auto,listenCards:listen,...listenSummary(st.log,st.dirs.es,getSL(),W,Date.now())},
  ...listsOf('es'),byDirection:{es:listsOf('es'),en:listsOf('en')},
- moreExamples:exRequests(),
+ confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
  sentenceCount:getSL().length,st:{...st,log:[...st.log].reverse()}});
 const today=()=>new Date().toISOString().slice(0,10);
 /* Back up: Android's share sheet (pick Drive), or a download where sharing files isn't possible.

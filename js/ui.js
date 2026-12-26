@@ -351,7 +351,7 @@ $('snFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{addSen
 function fieldErr(id,msg){const f=$(id),e=$(id+'Err');e.textContent=msg;if(msg)f.setAttribute('aria-invalid','true');else f.removeAttribute('aria-invalid')}
 /* Menu: a modal with a home list of sections; a row opens its section, Back returns to the list.
    Esc, the close button or a tap outside closes it; focus returns to the button that opened it. */
-const menu=$('menu'),SECS={home:'Menu',practice:'Settings',words:'Words',review:'Review list',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
+const menu=$('menu'),SECS={home:'Menu',practice:'Settings',words:'Words',review:'Review list',conf:'Confusions',progress:'Progress',backup:'Backup'};let opener=null,curTab='home';
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* Progress tab: three tiles, learned over time, answers per day, and a bar per deck.
    Until there are 3 days of real history the two charts show clearly labelled sample data. */
@@ -422,7 +422,7 @@ function renderProgress(){let n=0,l=0,d=0;for(const w of W){const c=status(w.i);
   return `<div class="drow"><b>${dk.n}</b><div class="trk" role="img" aria-label="${dk.n}: ${a} learned, ${b} learning of ${N}">${a?`<i style="width:${a/N*100}%;background:var(--c1)"></i>`:''}${b?`<i style="width:${b/N*100}%;background:var(--c1s)"></i>`:''}</div><span>${a} · ${b}</span></div>`}).join('')}
 function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS)$('p-'+k).hidden=k!==name;
  $('menuTitle').textContent=SECS[name];show('menuBack',name!=='home');menu.scrollTop=0;
- if(name==='words')list();if(name==='progress')renderProgress();if(name==='review'){renderReview();logEv('review_list',{extra:{n:reviewList().length}});save()}
+ if(name==='words')list();if(name==='progress')renderProgress();if(name==='conf')renderConf();if(name==='review'){renderReview();logEv('review_list',{extra:{n:reviewList().length}});save()}
  if(focus){if(name==='home'){const r=menu.querySelector('[data-sec="'+from+'"]');(r||menu.querySelector('.mrow')).focus()}else $('menuTitle').focus()}}
 /* Review list (v1.69.0): words missed / not sure in the last 24 hours; each leaves 24 h after its press. #review opens it. */
 const RVL={d:'Didn’t know',w:'Missed it',n:'Not sure'},rvLeft=t=>{const h=Math.max(1,Math.ceil((t+864e5-Date.now())/36e5));return h+' h left'};
