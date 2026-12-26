@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'data/hooks.js', 'data/real.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/share.js'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'data/hooks.js', 'data/real.js', 'data/confusions.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/confusions.js', 'js/share.js'];
 const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
@@ -94,6 +94,19 @@ try {
   });
 } catch (e) { fail('stories/index.json: ' + e.message); }
 
+// 1f. Confusion groups (data/confusions.js): >= 2 words each, every example contains its word.
+{
+  const vmc = require('vm'), ctx = {}; try { vmc.runInNewContext(read('data/confusions.js') + ';this.CONF=CONF', ctx); } catch (e) { fail('data/confusions.js does not run: ' + e.message); }
+  const ids = new Set();
+  for (const g of ctx.CONF || []) {
+    if (!g.id || ids.has(g.id)) fail('data/confusions.js: missing or duplicate id ' + g.id); ids.add(g.id);
+    if (!Array.isArray(g.w) || g.w.length < 2) fail('data/confusions.js: group ' + g.id + ' needs at least 2 words');
+    for (const x of g.w || []) {
+      if (!x.es || !x.en) fail('data/confusions.js: ' + g.id + ' has a word without es/en');
+      if (x.ex && !x.ex.toLowerCase().includes(String(x.es).toLowerCase())) fail('data/confusions.js: example of ' + x.es + ' does not contain it');
+    }
+  }
+}
 // 1e. "Real" tag data (data/real.js): only words and counts, no conversation text. Conversation files must never be committed.
 {
   const realJs = read('data/real.js');

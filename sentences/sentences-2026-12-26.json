@@ -1,0 +1,614 @@
+{
+ "sentences": [
+  {
+   "es": "La realidad es importante.",
+   "en": "Reality is important.",
+   "level": "easy",
+   "words": [
+    "la",
+    "realidad",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Esa es la realidad de todos.",
+   "en": "That is everyone's reality.",
+   "level": "easy",
+   "words": [
+    "esa",
+    "es",
+    "la",
+    "realidad",
+    "de",
+    "todos"
+   ]
+  },
+  {
+   "es": "No es la realidad.",
+   "en": "It is not reality.",
+   "level": "easy",
+   "words": [
+    "no",
+    "es",
+    "la",
+    "realidad"
+   ]
+  },
+  {
+   "es": "Dentro de la casa hay agua.",
+   "en": "Inside the house there is water.",
+   "level": "medium",
+   "words": [
+    "dentro",
+    "de",
+    "la",
+    "casa",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Está dentro.",
+   "en": "It is inside.",
+   "level": "medium",
+   "words": [
+    "está",
+    "dentro"
+   ]
+  },
+  {
+   "es": "Dentro del país hay mucho trabajo.",
+   "en": "Inside the country there is a lot of work.",
+   "level": "medium",
+   "words": [
+    "dentro",
+    "del",
+    "país",
+    "hay",
+    "mucho",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Dentro de una hora.",
+   "en": "In an hour.",
+   "level": "medium",
+   "words": [
+    "dentro",
+    "de",
+    "una",
+    "hora"
+   ]
+  },
+  {
+   "es": "Primero el trabajo, después el vino.",
+   "en": "First work, then wine.",
+   "level": "medium",
+   "words": [
+    "primero",
+    "el",
+    "trabajo",
+    "después",
+    "vino"
+   ]
+  },
+  {
+   "es": "Ni ella ni él tienen agua.",
+   "en": "Neither she nor he has water.",
+   "level": "easy",
+   "words": [
+    "ni",
+    "ella",
+    "él",
+    "tienen",
+    "agua"
+   ]
+  },
+  {
+   "es": "No tiene ni agua ni vino.",
+   "en": "He has neither water nor wine.",
+   "level": "easy",
+   "words": [
+    "no",
+    "tiene",
+    "ni",
+    "agua",
+    "vino"
+   ]
+  },
+  {
+   "es": "Ni uno.",
+   "en": "Not even one.",
+   "level": "easy",
+   "words": [
+    "ni",
+    "uno"
+   ]
+  },
+  {
+   "es": "Aquí no hay nadie.",
+   "en": "There is nobody here.",
+   "level": "easy",
+   "words": [
+    "aquí",
+    "no",
+    "hay",
+    "nadie"
+   ]
+  },
+  {
+   "es": "Nadie está en casa.",
+   "en": "Nobody is at home.",
+   "level": "easy",
+   "words": [
+    "nadie",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Son dos horas.",
+   "en": "It is two hours.",
+   "level": "medium",
+   "words": [
+    "son",
+    "dos",
+    "horas"
+   ]
+  },
+  {
+   "es": "Tiene muchas horas de trabajo.",
+   "en": "He has many hours of work.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "muchas",
+    "horas",
+    "de",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Hay ocho horas en el día de trabajo.",
+   "en": "There are eight hours in the work day.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "ocho",
+    "horas",
+    "en",
+    "el",
+    "día",
+    "de",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Él nos dice la verdad.",
+   "en": "He tells us the truth.",
+   "level": "easy",
+   "words": [
+    "él",
+    "nos",
+    "dice",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Nuestro hijo es mayor.",
+   "en": "Our son is older.",
+   "level": "medium",
+   "words": [
+    "nuestro",
+    "hijo",
+    "es",
+    "mayor"
+   ]
+  },
+  {
+   "es": "Nuestra casa es nueva.",
+   "en": "Our house is new.",
+   "level": "easy",
+   "words": [
+    "nuestra",
+    "casa",
+    "es",
+    "nueva"
+   ]
+  },
+  {
+   "es": "Nuestra madre está en casa.",
+   "en": "Our mother is at home.",
+   "level": "easy",
+   "words": [
+    "nuestra",
+    "madre",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Nuestro padre y nuestra madre.",
+   "en": "Our father and our mother.",
+   "level": "easy",
+   "words": [
+    "nuestro",
+    "padre",
+    "y",
+    "nuestra",
+    "madre"
+   ]
+  },
+  {
+   "es": "Nosotros y nuestro país.",
+   "en": "We and our country.",
+   "level": "easy",
+   "words": [
+    "nosotros",
+    "y",
+    "nuestro",
+    "país"
+   ]
+  },
+  {
+   "es": "Mi nombre es importante.",
+   "en": "My name is important.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "nombre",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es el nombre de la ciudad.",
+   "en": "It is the name of the city.",
+   "level": "easy",
+   "words": [
+    "es",
+    "el",
+    "nombre",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "El número del día.",
+   "en": "The number of the day.",
+   "level": "easy",
+   "words": [
+    "el",
+    "número",
+    "del",
+    "día"
+   ]
+  },
+  {
+   "es": "Tiene el nombre y el número.",
+   "en": "He has the name and the number.",
+   "level": "easy",
+   "words": [
+    "tiene",
+    "el",
+    "nombre",
+    "y",
+    "número"
+   ]
+  },
+  {
+   "es": "¿Cuál es el número?",
+   "en": "What is the number?",
+   "level": "medium",
+   "words": [
+    "cuál",
+    "es",
+    "el",
+    "número"
+   ]
+  },
+  {
+   "es": "Entre tú y yo.",
+   "en": "Between you and me.",
+   "level": "medium",
+   "words": [
+    "entre",
+    "tú",
+    "y",
+    "yo"
+   ]
+  },
+  {
+   "es": "Entre ellos hay una relación.",
+   "en": "Between them there is a relationship.",
+   "level": "easy",
+   "words": [
+    "entre",
+    "ellos",
+    "hay",
+    "una",
+    "relación"
+   ]
+  },
+  {
+   "es": "Entre la casa y el trabajo.",
+   "en": "Between the house and work.",
+   "level": "easy",
+   "words": [
+    "entre",
+    "la",
+    "casa",
+    "y",
+    "el",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Antes de la noche.",
+   "en": "Before the night.",
+   "level": "easy",
+   "words": [
+    "antes",
+    "de",
+    "la",
+    "noche"
+   ]
+  },
+  {
+   "es": "Antes de ir a casa.",
+   "en": "Before going home.",
+   "level": "easy",
+   "words": [
+    "antes",
+    "de",
+    "ir",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Según ella, es tarde.",
+   "en": "According to her, it is late.",
+   "level": "medium",
+   "words": [
+    "según",
+    "ella",
+    "es",
+    "tarde"
+   ]
+  },
+  {
+   "es": "Según él, hay agua.",
+   "en": "According to him, there is water.",
+   "level": "easy",
+   "words": [
+    "según",
+    "él",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Es el segundo hijo.",
+   "en": "He is the second son.",
+   "level": "easy",
+   "words": [
+    "es",
+    "el",
+    "segundo",
+    "hijo"
+   ]
+  },
+  {
+   "es": "Estos son mis hijos.",
+   "en": "These are my children.",
+   "level": "hard",
+   "words": [
+    "estos",
+    "son",
+    "mis",
+    "hijos"
+   ]
+  },
+  {
+   "es": "Esos días hizo frío.",
+   "en": "Those days it was cold.",
+   "level": "medium",
+   "words": [
+    "esos",
+    "días",
+    "hizo",
+    "frío"
+   ]
+  },
+  {
+   "es": "Ya es de día.",
+   "en": "It is already day.",
+   "level": "easy",
+   "words": [
+    "ya",
+    "es",
+    "de",
+    "día"
+   ]
+  },
+  {
+   "es": "El día ya es largo.",
+   "en": "The day is already long.",
+   "level": "medium",
+   "words": [
+    "el",
+    "día",
+    "ya",
+    "es",
+    "largo"
+   ]
+  },
+  {
+   "es": "Ya es de noche.",
+   "en": "It is already night.",
+   "level": "easy",
+   "words": [
+    "ya",
+    "es",
+    "de",
+    "noche"
+   ]
+  },
+  {
+   "es": "Ya tiene tres días.",
+   "en": "It is already three days old.",
+   "level": "medium",
+   "words": [
+    "ya",
+    "tiene",
+    "tres",
+    "días"
+   ]
+  },
+  {
+   "es": "Tu casa es nueva.",
+   "en": "Your house is new.",
+   "level": "easy",
+   "words": [
+    "tu",
+    "casa",
+    "es",
+    "nueva"
+   ]
+  },
+  {
+   "es": "Tu padre está aquí.",
+   "en": "Your father is here.",
+   "level": "easy",
+   "words": [
+    "tu",
+    "padre",
+    "está",
+    "aquí"
+   ]
+  },
+  {
+   "es": "Era mi madre.",
+   "en": "It was my mother.",
+   "level": "easy",
+   "words": [
+    "era",
+    "mi",
+    "madre"
+   ]
+  },
+  {
+   "es": "Era de noche.",
+   "en": "It was night.",
+   "level": "easy",
+   "words": [
+    "era",
+    "de",
+    "noche"
+   ]
+  },
+  {
+   "es": "Había muchas veces.",
+   "en": "There were many times.",
+   "level": "medium",
+   "words": [
+    "había",
+    "muchas",
+    "veces"
+   ]
+  },
+  {
+   "es": "Tres veces al día.",
+   "en": "Three times a day.",
+   "level": "easy",
+   "words": [
+    "tres",
+    "veces",
+    "al",
+    "día"
+   ]
+  },
+  {
+   "es": "Muchas veces hay agua.",
+   "en": "Many times there is water.",
+   "level": "medium",
+   "words": [
+    "muchas",
+    "veces",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Te dice la verdad.",
+   "en": "He tells you the truth.",
+   "level": "easy",
+   "words": [
+    "te",
+    "dice",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Tanto trabajo es mucho.",
+   "en": "So much work is a lot.",
+   "level": "easy",
+   "words": [
+    "tanto",
+    "trabajo",
+    "es",
+    "mucho"
+   ]
+  },
+  {
+   "es": "Hay tanto vino.",
+   "en": "There is so much wine.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "tanto",
+    "vino"
+   ]
+  },
+  {
+   "es": "Es mi padre.",
+   "en": "It is my father.",
+   "level": "easy",
+   "words": [
+    "es",
+    "mi",
+    "padre"
+   ]
+  },
+  {
+   "es": "El nivel es muy importante.",
+   "en": "The level is very important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "nivel",
+    "es",
+    "muy",
+    "importante"
+   ]
+  },
+  {
+   "es": "Esos son los grandes.",
+   "en": "Those are the big ones.",
+   "level": "medium",
+   "words": [
+    "esos",
+    "son",
+    "los",
+    "grandes"
+   ]
+  }
+ ]
+}

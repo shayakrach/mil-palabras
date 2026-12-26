@@ -304,3 +304,5 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .hintbox.ctxbox .exnav{margin-top:2px}
 .row2{display:grid;gap:8px;margin-top:12px}#rvDays{margin-bottom:8px}#rvList .mpair small{display:block}
 .left{color:var(--mute)}
+.cfg{margin-top:14px;padding-top:10px;border-top:1px solid var(--line,#0001)}.cfg h3{margin:0 0 4px;font-size:17px}.cfq{margin:8px 0}.cfdel{margin-top:10px;min-height:44px;font-size:14px;border-radius:999px;padding:0 14px}.cfres{display:grid;gap:6px;margin:8px 0}.cfres .cfpick{min-height:44px;text-align:left;padding:6px 12px;border-radius:14px}.cfpick small{color:var(--muted)}
+#cfOpts button:disabled{opacity:1}#cfOpts button:disabled:not(.right):not(.wrong){opacity:.55}#cfBody .cfq{font-size:26px}
