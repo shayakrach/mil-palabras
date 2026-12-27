@@ -362,16 +362,20 @@ const lastDays=n=>{const out=[];const t=new Date();t.setHours(12,0,0,0);for(let 
 function sampleLearned(){let v=2;return lastDays(30).map((k,i)=>[k,v=Math.min(1000,v+Math.round(1+Math.abs(Math.sin(i*1.7))*3))])}
 function sampleAnswers(){return lastDays(14).map((k,i)=>{const a=Math.round(10+Math.abs(Math.sin(i*2.1))*30);return[k,{k:Math.round(a*.55),w:Math.round(a*.15),o:Math.round(a*.2),d:Math.round(a*.1)}]})}
 function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';t.hidden=true;box.appendChild(t)}return t}
+const RANGES=[['7d','7D',7],['1m','1M',30],['3m','3M',90],['max','Max',0]];let lrange='1m';
 function chartLearned(){const box=$('chLearned');box.innerHTML='';
  const keys=Object.keys(P().days).sort();let pts,sample=false;
  if(keys.length<3){pts=sampleLearned();sample=true}
  else{pts=[];let v=0;const first=new Date(keys[0]+'T12:00');for(let t=first.getTime();dayKey(t)<=keys[keys.length-1];t+=864e5){const k=dayKey(t);if(P().days[k])v=P().days[k][0];pts.push([k,v])}}
+ const rn=RANGES.find(r=>r[0]===lrange)||RANGES[1];if(rn[2]&&pts.length>rn[2])pts=pts.slice(-rn[2]);
+ $('rRange').innerHTML=RANGES.map(r=>`<button type="button" data-r="${r[0]}" aria-pressed="${r[0]===lrange}">${r[1]}</button>`).join('');
+ const dl=pts[pts.length-1][1]-pts[0][1],setBig=i=>{$('rVal').textContent=pts[i][1]+' learned';$('rSub').textContent=i===pts.length-1?(dl>=0?'+':'')+dl+' in '+(rn[2]&&pts.length>=rn[2]?rn[1]:pts.length+' days')+' · '+fmtDay(pts[i][0]):fmtDay(pts[i][0])};
  show('sampleA',sample);$('noteA').textContent=sample?'Sample data: your own line starts today and fills in as you practise.':'Learned words at the end of each day.';
  const W0=320,H0=150,L=30,Rr=12,T=12,B=22,w=W0-L-Rr,h=H0-T-B;const max=Math.max(10,...pts.map(p=>p[1]));const top=Math.ceil(max/10)*10;
  const X=i=>L+(pts.length>1?i*w/(pts.length-1):w/2),Y=v=>T+h-v/top*h;
  const svg=el('svg',{viewBox:`0 0 ${W0} ${H0}`,role:'img','aria-label':'Words learned over time'+(sample?' (sample data)':'')+': '+pts[pts.length-1][1]+' now'});
  for(const g of [0,.5,1]){const v=Math.round(top*g);svg.appendChild(el('line',{x1:L,x2:W0-Rr,y1:Y(v),y2:Y(v),stroke:'var(--line)','stroke-width':1}));svg.appendChild(el('text',{x:L-6,y:Y(v)+4,'text-anchor':'end'},v))}
- svg.appendChild(el('text',{x:L,y:H0-4},fmtDay(pts[0][0])));svg.appendChild(el('text',{x:W0-Rr,y:H0-4,'text-anchor':'end'},fmtDay(pts[pts.length-1][0])));
+ svg.appendChild(el('text',{x:L,y:H0-4},fmtDay(pts[0][0])));if(pts.length>6)svg.appendChild(el('text',{x:L+w/2,y:H0-4,'text-anchor':'middle'},fmtDay(pts[Math.floor(pts.length/2)][0])));svg.appendChild(el('text',{x:W0-Rr,y:H0-4,'text-anchor':'end'},fmtDay(pts[pts.length-1][0])));
  const line=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
  svg.appendChild(el('path',{d:line+` L${X(pts.length-1)} ${T+h} L${X(0)} ${T+h} Z`,fill:'var(--c1)',opacity:.12}));
  svg.appendChild(el('path',{d:line,fill:'none',stroke:'var(--c1)','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
@@ -380,8 +384,9 @@ function chartLearned(){const box=$('chLearned');box.innerHTML='';
  const hit=el('rect',{x:L,y:T,width:w,height:h,fill:'transparent'});svg.appendChild(hit);box.appendChild(svg);const tip=tipFor(box);
  const move=e=>{const r=svg.getBoundingClientRect(),sx=(e.clientX-r.left)*W0/r.width;const i=Math.max(0,Math.min(last,Math.round((sx-L)/(pts.length>1?w/(pts.length-1):1))));
   const x=X(i),y=Y(pts[i][1]);for(const n of [cross,dot])n.setAttribute('visibility','visible');cross.setAttribute('x1',x);cross.setAttribute('x2',x);dot.setAttribute('cx',x);dot.setAttribute('cy',y);
-  tip.hidden=false;tip.textContent=fmtDay(pts[i][0])+': '+pts[i][1]+' learned';const tw=tip.offsetWidth/2;tip.style.left=Math.min(Math.max(x*r.width/W0,tw),r.width-tw)+'px';tip.style.top=(y*r.height/H0-8)+'px'};
- hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')})}
+  tip.hidden=true;setBig(i)};
+ hit.addEventListener('pointermove',move);hit.addEventListener('pointerdown',move);hit.addEventListener('pointerleave',()=>{setBig(last);cross.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden')});setBig(last)}
+$('rRange').onclick=e=>{const b=e.target.closest('button[data-r]');if(b){lrange=b.dataset.r;chartLearned();logEv('chart_range',{extra:{r:lrange}});save()}};
 const AK=[['k','knew','--c1'],['w','wrong','--c2'],['o','from options','--c3'],['d',"didn't know",'--c4']];
 function chartAnswers(){const box=$('chAnswers');box.innerHTML='';
  const by={};for(const r of st.log){if(r[2]!=='answer'||r[3]!==dir||typeof r[6]!=='number'||!'kowd'.includes(r[7]))continue;const k=dayKey(r[0]);(by[k]=by[k]||{k:0,o:0,w:0,d:0})[r[7]]++}
