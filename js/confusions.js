@@ -16,6 +16,7 @@ function cfList(){cfView='list';cfConfirm=null;
  cfBody('<p class="hint">Words that look or sound alike, side by side. Learn the difference, then play.</p>'
  +'<button type="button" class="pri wide" id="cfPlay">Play the game</button>'
  +'<button type="button" class="wide" id="cfAdd" style="margin-top:8px">Mark a new confusion</button>'
+ +(()=>{const f=confusingList();return f.length?'<section class="cfg"><h3>Marked by you</h3>'+f.map(x=>'<div class="mpair"><span><b>'+esc(x.es)+'</b> '+esc(x.en)+(x.mixedWith.length?'<small>you picked: '+esc(x.mixedWith.join(', '))+'</small>':'')+'</span></div>').join('')+'</section>':''})()
  +(miss?'<p class="hint">'+miss+' word'+(miss>1?'s':'')+' you still mix up: they come back more often in the game.</p>':'')
  +G.map((g,gi)=>'<section class="cfg"><h3>'+g.w.map(x=>esc(x.es)).join(' / ')+'</h3>'
   +g.w.map(x=>'<div class="mpair">'+spkBtn('cfsay','Hear '+esc(x.es),' data-s="'+esc(x.es)+'"')+'<span><b>'+esc(x.es)+'</b> '+esc(x.en)+(x.ex?'<small>'+esc(x.ex)+(x.exen?' — '+esc(x.exen):'')+'</small>':'')+'</span></div>').join('')

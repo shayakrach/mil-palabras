@@ -85,6 +85,9 @@ function showMemo(){const m=memoOf(cur),ps=partners(cur);if(!(m&&m.h)&&!ps.lengt
  show('memo',true);logEv('memo',{item:cur.i});return true}
 $('memo').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{pair:1}});save();speakText(W[+b.dataset.i].es)}};
 function queueSoon(w){soon=soon.filter(x=>!(x.w===w&&x.d===dir));soon.push({w,left:soonDelay(soonR,Math.random()),d:dir});saveSoon()}
+let cfuSet=confusingSet();
+$('confu').onclick=()=>{if(!cur||cur.s)return;const on=!cfuSet.has(cur.i);on?cfuSet.add(cur.i):cfuSet.delete(cur.i);$('confu').setAttribute('aria-pressed',String(on));
+ logEv('confusing',{item:cur.i,result:on?'on':'off',extra:{step:(P().box[cur.k]||0)}});save();$('note').textContent=on?'Marked as confusing.':'Mark removed.'};
 $('soon').onclick=()=>{if(!cur||cur.s)return;const on=!soon.some(x=>x.w===cur&&x.d===dir);soon=soon.filter(x=>!(x.w===cur&&x.d===dir));if(on)queueSoon(cur);else saveSoon();
  $('soon').setAttribute('aria-pressed',String(on));if(on){logEv('soon',{item:cur.i});save()}$('note').textContent=on?'It comes back in a few cards.':''};
 let msgDone=0;
@@ -92,7 +95,7 @@ function next(){exFor=null;$('selfq').classList.remove('hold');meetOn=false;ctx=
  if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
  const again=!S&&!revQ?takeSoon(soon,pool(),cur,dir):null;if(!S&&!revQ)saveSoon();
  cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(notWaiting(soon,pool(),dir),P().box,P().seen,true);
- hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur&&x.d===dir)));show('soon',!S&&!!cur);
+ hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur&&x.d===dir)));show('soon',!S&&!!cur);$('confu').setAttribute('aria-pressed',String(!S&&!!cur&&cfuSet.has(cur.i)));show('confu',!S&&!!cur);
  if(S&&cur)noteSentence(cur.k);
  $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');

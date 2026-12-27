@@ -31,6 +31,12 @@ const stOf=(d,i)=>{const q=st.dirs[d];return!q.seen[i]?'new':(q.box[i]||0)>=CFG.
 const hasProgress=()=>Object.keys(st.dirs.es.seen).length+Object.keys(st.dirs.en.seen).length>0;
 const listsOf=d=>({learned:W.filter(w=>stOf(d,w.i)==='learned').map(w=>w.es),learning:W.filter(w=>stOf(d,w.i)==='learning').map(w=>w.es)});
 /* Words Shay asked another example sentence for: how many times and when last (from the log), so more can be written. */
+/* Confusing words (v1.72.0): one tap on the card marks a word; the latest tap wins. The backup lists each marked word with what he picked instead (wrong options / typed text from its answers). */
+function confusingSet(){const s=new Set(),seen=new Set();for(let n=st.log.length-1;n>=0;n--){const r=st.log[n];if(r[2]!=='confusing'||seen.has(r[6]))continue;seen.add(r[6]);if(r[7]==='on')s.add(r[6])}return s}
+function confusingList(){const on=confusingSet(),m={};
+ for(const r of st.log){if(r[2]==='confusing'&&r[7]==='on'&&on.has(r[6])){const o=m[r[6]]||(m[r[6]]={n:0,last:0,mix:{}});o.n++;o.last=Math.max(o.last,r[0])}}
+ for(const r of st.log){if(r[2]!=='answer'||!m[r[6]]||r[7]==='k')continue;const x=r[13]||{},p=x.picked||x.typed;if(p)m[r[6]].mix[p]=(m[r[6]].mix[p]||0)+1}
+ return Object.entries(m).map(([i,o])=>({es:W[i].es,en:W[i].en,marked:o.n,last:new Date(o.last).toISOString().slice(0,10),mixedWith:Object.entries(o.mix).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,n])=>w+' x'+n)})).sort((a,b)=>b.marked-a.marked)}
 function exRequests(){const m={};for(const r of st.log){if(r[2]!=='more_ex')continue;const w=W[r[6]];if(!w)continue;const o=m[w.es]||(m[w.es]={n:0,last:0});o.n++;o.last=Math.max(o.last,r[0])}
  return Object.entries(m).map(([es,o])=>({es,asked:o.n,last:new Date(o.last).toISOString().slice(0,10)})).sort((a,b)=>b.asked-a.asked)}
 /* The log goes last and newest first, so a reader that cuts the file off loses only the oldest rows. Nothing is dropped. */
@@ -38,7 +44,7 @@ const backupText=()=>JSON.stringify({app:'milpalabras',v:4,logFields:LOGF,logOrd
  /* coach comes before the long parts on purpose (see listenSummary). */
  coach:{speed:speechRate,autoPlay:auto,listenCards:listen,...listenSummary(st.log,st.dirs.es,getSL(),W,Date.now())},
  ...listsOf('es'),byDirection:{es:listsOf('es'),en:listsOf('en')},
- confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
+ confusing:confusingList(),confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
  sentenceCount:getSL().length,st:{...st,log:[...st.log].reverse()}});
 const today=()=>new Date().toISOString().slice(0,10);
 /* Back up: Android's share sheet (pick Drive), or a download where sharing files isn't possible.
