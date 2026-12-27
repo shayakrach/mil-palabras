@@ -1,0 +1,1048 @@
+{
+ "sentences": [
+  {
+   "es": "El español es importante para mí.",
+   "en": "Spanish is important to me.",
+   "level": "easy",
+   "words": [
+    "el",
+    "español",
+    "es",
+    "importante",
+    "para",
+    "mí"
+   ]
+  },
+  {
+   "es": "Mi color es el amarillo.",
+   "en": "My color is yellow.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "color",
+    "es",
+    "el",
+    "amarillo"
+   ]
+  },
+  {
+   "es": "No es amarillo, es naranja.",
+   "en": "It's not yellow, it's orange.",
+   "level": "easy",
+   "words": [
+    "no",
+    "es",
+    "amarillo",
+    "es",
+    "naranja"
+   ]
+  },
+  {
+   "es": "¿Es negro o amarillo?",
+   "en": "Is it black or yellow?",
+   "level": "easy",
+   "words": [
+    "es",
+    "negro",
+    "o",
+    "amarillo"
+   ]
+  },
+  {
+   "es": "Se puede ver el centro desde aquí.",
+   "en": "You can see the center from here.",
+   "level": "easy",
+   "words": [
+    "se",
+    "puede",
+    "ver",
+    "el",
+    "centro",
+    "desde",
+    "aquí"
+   ]
+  },
+  {
+   "es": "¿Se puede decir eso en español?",
+   "en": "Can you say that in Spanish?",
+   "level": "easy",
+   "words": [
+    "se",
+    "puede",
+    "decir",
+    "eso",
+    "en",
+    "español"
+   ]
+  },
+  {
+   "es": "Sus palabras no tienen sentido para mí.",
+   "en": "His words make no sense to me.",
+   "level": "easy",
+   "words": [
+    "sus",
+    "palabras",
+    "no",
+    "tienen",
+    "sentido",
+    "para",
+    "mí"
+   ]
+  },
+  {
+   "es": "La cuenta no está en la mesa.",
+   "en": "The bill isn't on the table.",
+   "level": "easy",
+   "words": [
+    "la",
+    "cuenta",
+    "no",
+    "está",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Se hace así.",
+   "en": "That's how it's done.",
+   "level": "easy",
+   "words": [
+    "se",
+    "hace",
+    "así"
+   ]
+  },
+  {
+   "es": "Esa política no es nueva.",
+   "en": "That policy isn't new.",
+   "level": "easy",
+   "words": [
+    "esa",
+    "política",
+    "no",
+    "es",
+    "nueva"
+   ]
+  },
+  {
+   "es": "El año tiene doce meses.",
+   "en": "The year has twelve months.",
+   "level": "medium",
+   "words": [
+    "el",
+    "año",
+    "tiene",
+    "doce",
+    "meses"
+   ]
+  },
+  {
+   "es": "La semana tiene siete días.",
+   "en": "The week has seven days.",
+   "level": "medium",
+   "words": [
+    "la",
+    "semana",
+    "tiene",
+    "siete",
+    "días"
+   ]
+  },
+  {
+   "es": "Hace tres meses que estoy en esta ciudad.",
+   "en": "I've been in this city for three months.",
+   "level": "medium",
+   "words": [
+    "hace",
+    "tres",
+    "meses",
+    "que",
+    "estoy",
+    "en",
+    "esta",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Sus dos ojos son del mismo color.",
+   "en": "Both of his eyes are the same color.",
+   "level": "medium",
+   "words": [
+    "sus",
+    "dos",
+    "ojos",
+    "son",
+    "del",
+    "mismo",
+    "color"
+   ]
+  },
+  {
+   "es": "La tierra es de todos.",
+   "en": "The land belongs to everyone.",
+   "level": "medium",
+   "words": [
+    "la",
+    "tierra",
+    "es",
+    "de",
+    "todos"
+   ]
+  },
+  {
+   "es": "Yo soy de este pueblo.",
+   "en": "I am from this town.",
+   "level": "medium",
+   "words": [
+    "yo",
+    "soy",
+    "de",
+    "este",
+    "pueblo"
+   ]
+  },
+  {
+   "es": "Mi pueblo está junto a la ciudad.",
+   "en": "My village is next to the city.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "pueblo",
+    "está",
+    "junto",
+    "a",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "La silla está junto a la mesa.",
+   "en": "The chair is next to the table.",
+   "level": "medium",
+   "words": [
+    "la",
+    "silla",
+    "está",
+    "junto",
+    "a",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "El equipo tiene un problema.",
+   "en": "The team has a problem.",
+   "level": "medium",
+   "words": [
+    "el",
+    "equipo",
+    "tiene",
+    "un",
+    "problema"
+   ]
+  },
+  {
+   "es": "Es el último día del año.",
+   "en": "It's the last day of the year.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "último",
+    "día",
+    "del",
+    "año"
+   ]
+  },
+  {
+   "es": "Este es el último restaurante abierto.",
+   "en": "This is the last restaurant open.",
+   "level": "medium",
+   "words": [
+    "este",
+    "es",
+    "el",
+    "último",
+    "restaurante",
+    "abierto"
+   ]
+  },
+  {
+   "es": "Señor, esta es su mesa.",
+   "en": "Sir, this is your table.",
+   "level": "medium",
+   "words": [
+    "señor",
+    "esta",
+    "es",
+    "su",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Gracias, señor, la cuenta está bien.",
+   "en": "Thank you, sir, the bill is fine.",
+   "level": "medium",
+   "words": [
+    "gracias",
+    "señor",
+    "la",
+    "cuenta",
+    "está",
+    "bien"
+   ]
+  },
+  {
+   "es": "Soy yo, tu padre.",
+   "en": "It's me, your father.",
+   "level": "medium",
+   "words": [
+    "soy",
+    "yo",
+    "tu",
+    "padre"
+   ]
+  },
+  {
+   "es": "No soy el presidente.",
+   "en": "I am not the president.",
+   "level": "medium",
+   "words": [
+    "no",
+    "soy",
+    "el",
+    "presidente"
+   ]
+  },
+  {
+   "es": "Va a llegar mañana.",
+   "en": "He is going to arrive tomorrow.",
+   "level": "medium",
+   "words": [
+    "va",
+    "a",
+    "llegar",
+    "mañana"
+   ]
+  },
+  {
+   "es": "Es bueno hablar en español.",
+   "en": "It's good to speak in Spanish.",
+   "level": "medium",
+   "words": [
+    "es",
+    "bueno",
+    "hablar",
+    "en",
+    "español"
+   ]
+  },
+  {
+   "es": "Hablar es bueno, pero hacer es mejor.",
+   "en": "Talking is good, but doing is better.",
+   "level": "medium",
+   "words": [
+    "hablar",
+    "es",
+    "bueno",
+    "pero",
+    "hacer",
+    "es",
+    "mejor"
+   ]
+  },
+  {
+   "es": "Sin querer, él dijo la verdad.",
+   "en": "Without meaning to, he told the truth.",
+   "level": "medium",
+   "words": [
+    "sin",
+    "querer",
+    "él",
+    "dijo",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Falta una silla en la mesa.",
+   "en": "A chair is missing at the table.",
+   "level": "medium",
+   "words": [
+    "falta",
+    "una",
+    "silla",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Falta poco para el final.",
+   "en": "It's not long until the end.",
+   "level": "medium",
+   "words": [
+    "falta",
+    "poco",
+    "para",
+    "el",
+    "final"
+   ]
+  },
+  {
+   "es": "No hace falta decir nada.",
+   "en": "There's no need to say anything.",
+   "level": "medium",
+   "words": [
+    "no",
+    "hace",
+    "falta",
+    "decir",
+    "nada"
+   ]
+  },
+  {
+   "es": "No falta nada en la mesa.",
+   "en": "Nothing is missing from the table.",
+   "level": "medium",
+   "words": [
+    "no",
+    "falta",
+    "nada",
+    "en",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Hay varios días sin agua.",
+   "en": "There are several days without water.",
+   "level": "medium",
+   "words": [
+    "hay",
+    "varios",
+    "días",
+    "sin",
+    "agua"
+   ]
+  },
+  {
+   "es": "¿Hay alguna silla para mí?",
+   "en": "Is there a chair for me?",
+   "level": "medium",
+   "words": [
+    "hay",
+    "alguna",
+    "silla",
+    "para",
+    "mí"
+   ]
+  },
+  {
+   "es": "Algunas veces hace mucho frío.",
+   "en": "Sometimes it is very cold.",
+   "level": "medium",
+   "words": [
+    "algunas",
+    "veces",
+    "hace",
+    "mucho",
+    "frío"
+   ]
+  },
+  {
+   "es": "La muerte es parte de la vida.",
+   "en": "Death is part of life.",
+   "level": "medium",
+   "words": [
+    "la",
+    "muerte",
+    "es",
+    "parte",
+    "de",
+    "la",
+    "vida"
+   ]
+  },
+  {
+   "es": "La seguridad de la gente es lo primero.",
+   "en": "The people's safety comes first.",
+   "level": "medium",
+   "words": [
+    "la",
+    "seguridad",
+    "de",
+    "la",
+    "gente",
+    "es",
+    "lo",
+    "primero"
+   ]
+  },
+  {
+   "es": "El nivel del agua es muy bajo.",
+   "en": "The water level is very low.",
+   "level": "medium",
+   "words": [
+    "el",
+    "nivel",
+    "del",
+    "agua",
+    "es",
+    "muy",
+    "bajo"
+   ]
+  },
+  {
+   "es": "Es un caso real.",
+   "en": "It's a real case.",
+   "level": "medium",
+   "words": [
+    "es",
+    "un",
+    "caso",
+    "real"
+   ]
+  },
+  {
+   "es": "No es cierto.",
+   "en": "That's not true.",
+   "level": "medium",
+   "words": [
+    "no",
+    "es",
+    "cierto"
+   ]
+  },
+  {
+   "es": "Cada país tiene su propio gobierno.",
+   "en": "Each country has its own government.",
+   "level": "medium",
+   "words": [
+    "cada",
+    "país",
+    "tiene",
+    "su",
+    "propio",
+    "gobierno"
+   ]
+  },
+  {
+   "es": "Es el paso más importante.",
+   "en": "It's the most important step.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "paso",
+    "más",
+    "importante"
+   ]
+  },
+  {
+   "es": "Este es un modo de ver la vida.",
+   "en": "This is one way of seeing life.",
+   "level": "medium",
+   "words": [
+    "este",
+    "es",
+    "un",
+    "modo",
+    "de",
+    "ver",
+    "la",
+    "vida"
+   ]
+  },
+  {
+   "es": "Incluso mi padre tiene un ordenador.",
+   "en": "Even my father has a computer.",
+   "level": "medium",
+   "words": [
+    "incluso",
+    "mi",
+    "padre",
+    "tiene",
+    "un",
+    "ordenador"
+   ]
+  },
+  {
+   "es": "Hemos estado aquí antes.",
+   "en": "We have been here before.",
+   "level": "medium",
+   "words": [
+    "hemos",
+    "estado",
+    "aquí",
+    "antes"
+   ]
+  },
+  {
+   "es": "Yo no podía ver nada.",
+   "en": "I couldn't see anything.",
+   "level": "medium",
+   "words": [
+    "yo",
+    "no",
+    "podía",
+    "ver",
+    "nada"
+   ]
+  },
+  {
+   "es": "Antes podía ir sin problema.",
+   "en": "Before, I could go without any problem.",
+   "level": "medium",
+   "words": [
+    "antes",
+    "podía",
+    "ir",
+    "sin",
+    "problema"
+   ]
+  },
+  {
+   "es": "La familia está junto a la mesa.",
+   "en": "The family is next to the table.",
+   "level": "medium",
+   "words": [
+    "la",
+    "familia",
+    "está",
+    "junto",
+    "a",
+    "la",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Ayer no podía dejar de hablar sobre su equipo.",
+   "en": "Yesterday he couldn't stop talking about his team.",
+   "level": "hard",
+   "words": [
+    "ayer",
+    "no",
+    "podía",
+    "dejar",
+    "de",
+    "hablar",
+    "sobre",
+    "su",
+    "equipo"
+   ]
+  },
+  {
+   "es": "A pesar de todo, mi familia quiere llegar mañana al pueblo.",
+   "en": "In spite of everything, my family wants to arrive in the village tomorrow.",
+   "level": "hard",
+   "words": [
+    "a",
+    "pesar",
+    "de",
+    "todo",
+    "mi",
+    "familia",
+    "quiere",
+    "llegar",
+    "mañana",
+    "al",
+    "pueblo"
+   ]
+  },
+  {
+   "es": "Hace varios meses que no hemos estado en el pueblo.",
+   "en": "We haven't been to the village for several months.",
+   "level": "hard",
+   "words": [
+    "hace",
+    "varios",
+    "meses",
+    "que",
+    "no",
+    "hemos",
+    "estado",
+    "en",
+    "el",
+    "pueblo"
+   ]
+  },
+  {
+   "es": "El problema del equipo es que falta información.",
+   "en": "The team's problem is that information is missing.",
+   "level": "hard",
+   "words": [
+    "el",
+    "problema",
+    "del",
+    "equipo",
+    "es",
+    "que",
+    "falta",
+    "información"
+   ]
+  },
+  {
+   "es": "El señor quiere saber cuál es el nivel de seguridad.",
+   "en": "The gentleman wants to know what the security level is.",
+   "level": "hard",
+   "words": [
+    "el",
+    "señor",
+    "quiere",
+    "saber",
+    "cuál",
+    "es",
+    "el",
+    "nivel",
+    "de",
+    "seguridad"
+   ]
+  },
+  {
+   "es": "No soy tan bueno como para hablar sin problema.",
+   "en": "I'm not good enough to speak without any trouble.",
+   "level": "hard",
+   "words": [
+    "no",
+    "soy",
+    "tan",
+    "bueno",
+    "como",
+    "para",
+    "hablar",
+    "sin",
+    "problema"
+   ]
+  },
+  {
+   "es": "Quiero dejar el trabajo antes del final del año.",
+   "en": "I want to leave the job before the end of the year.",
+   "level": "hard",
+   "words": [
+    "quiero",
+    "dejar",
+    "el",
+    "trabajo",
+    "antes",
+    "del",
+    "final",
+    "del",
+    "año"
+   ]
+  },
+  {
+   "es": "Algunas cosas no se pueden dejar para mañana.",
+   "en": "Some things can't be left for tomorrow.",
+   "level": "hard",
+   "words": [
+    "algunas",
+    "cosas",
+    "no",
+    "se",
+    "pueden",
+    "dejar",
+    "para",
+    "mañana"
+   ]
+  },
+  {
+   "es": "Cuanto más trabajo hay, menos tiempo tengo para saber de mi familia.",
+   "en": "The more work there is, the less time I have to hear from my family.",
+   "level": "hard",
+   "words": [
+    "cuanto",
+    "más",
+    "trabajo",
+    "hay",
+    "menos",
+    "tiempo",
+    "tengo",
+    "para",
+    "saber",
+    "de",
+    "mi",
+    "familia"
+   ]
+  },
+  {
+   "es": "Tiene la cabeza en otra cosa, así que no sabe cuál es el problema.",
+   "en": "His mind is on something else, so he doesn't know what the problem is.",
+   "level": "hard",
+   "words": [
+    "tiene",
+    "la",
+    "cabeza",
+    "en",
+    "otra",
+    "cosa",
+    "así",
+    "que",
+    "no",
+    "sabe",
+    "cuál",
+    "es",
+    "el",
+    "problema"
+   ]
+  },
+  {
+   "es": "Es cierto que querer no es lo mismo que poder.",
+   "en": "It's true that wanting is not the same as being able.",
+   "level": "hard",
+   "words": [
+    "es",
+    "cierto",
+    "que",
+    "querer",
+    "no",
+    "es",
+    "lo",
+    "mismo",
+    "que",
+    "poder"
+   ]
+  },
+  {
+   "es": "¿Sabe usted cuánto tiempo falta para llegar al centro?",
+   "en": "Do you know how long it takes until we get to the center?",
+   "level": "hard",
+   "words": [
+    "sabe",
+    "usted",
+    "cuánto",
+    "tiempo",
+    "falta",
+    "para",
+    "llegar",
+    "al",
+    "centro"
+   ]
+  },
+  {
+   "es": "Soy de un pueblo real, no de una historia.",
+   "en": "I'm from a real village, not from a story.",
+   "level": "hard",
+   "words": [
+    "soy",
+    "de",
+    "un",
+    "pueblo",
+    "real",
+    "no",
+    "de",
+    "una",
+    "historia"
+   ]
+  },
+  {
+   "es": "Si quiere hablar con el señor, tiene que llegar antes de las doce.",
+   "en": "If you want to speak with the gentleman, you have to arrive before twelve.",
+   "level": "hard",
+   "words": [
+    "si",
+    "quiere",
+    "hablar",
+    "con",
+    "el",
+    "señor",
+    "tiene",
+    "que",
+    "llegar",
+    "antes",
+    "de",
+    "las",
+    "doce"
+   ]
+  },
+  {
+   "es": "La seguridad es un problema que no se puede dejar sin responder.",
+   "en": "Security is a problem that can't be left unanswered.",
+   "level": "hard",
+   "words": [
+    "la",
+    "seguridad",
+    "es",
+    "un",
+    "problema",
+    "que",
+    "no",
+    "se",
+    "puede",
+    "dejar",
+    "sin",
+    "responder"
+   ]
+  },
+  {
+   "es": "El amarillo es mi segundo color.",
+   "en": "Yellow is my second color.",
+   "level": "easy",
+   "words": [
+    "el",
+    "amarillo",
+    "es",
+    "mi",
+    "segundo",
+    "color"
+   ]
+  },
+  {
+   "es": "El gato negro está en la casa.",
+   "en": "The black cat is in the house.",
+   "level": "medium",
+   "words": [
+    "el",
+    "gato",
+    "negro",
+    "está",
+    "en",
+    "la",
+    "casa"
+   ]
+  },
+  {
+   "es": "Tengo mi propio trabajo.",
+   "en": "I have my own job.",
+   "level": "medium",
+   "words": [
+    "tengo",
+    "mi",
+    "propio",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Tiene algo en la cabeza.",
+   "en": "He has something on his mind.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "algo",
+    "en",
+    "la",
+    "cabeza"
+   ]
+  },
+  {
+   "es": "¿Tiene alguna información sobre el partido?",
+   "en": "Do you have any information about the match?",
+   "level": "hard",
+   "words": [
+    "tiene",
+    "alguna",
+    "información",
+    "sobre",
+    "el",
+    "partido"
+   ]
+  },
+  {
+   "es": "¿Algún problema, señor?",
+   "en": "Is there a problem, sir?",
+   "level": "hard",
+   "words": [
+    "algún",
+    "problema",
+    "señor"
+   ]
+  },
+  {
+   "es": "Tengo mi propio ordenador.",
+   "en": "I have my own computer.",
+   "level": "hard",
+   "words": [
+    "tengo",
+    "mi",
+    "propio",
+    "ordenador"
+   ]
+  },
+  {
+   "es": "Hemos hecho todo lo posible.",
+   "en": "We have done everything possible.",
+   "level": "hard",
+   "words": [
+    "hemos",
+    "hecho",
+    "todo",
+    "lo",
+    "posible"
+   ]
+  },
+  {
+   "es": "¿Cuál es el último paso?",
+   "en": "What is the last step?",
+   "level": "hard",
+   "words": [
+    "cuál",
+    "es",
+    "el",
+    "último",
+    "paso"
+   ]
+  },
+  {
+   "es": "No es tan largo como parece.",
+   "en": "It's not as long as it seems.",
+   "level": "hard",
+   "words": [
+    "no",
+    "es",
+    "tan",
+    "largo",
+    "como",
+    "parece"
+   ]
+  },
+  {
+   "es": "No hay problema, señor.",
+   "en": "No problem, sir.",
+   "level": "medium",
+   "words": [
+    "no",
+    "hay",
+    "problema",
+    "señor"
+   ]
+  },
+  {
+   "es": "El problema es que el equipo no quiere saber la verdad.",
+   "en": "The problem is that the team doesn't want to know the truth.",
+   "level": "hard",
+   "words": [
+    "el",
+    "problema",
+    "es",
+    "que",
+    "el",
+    "equipo",
+    "no",
+    "quiere",
+    "saber",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Mi familia es de un pueblo, pero yo soy de la ciudad.",
+   "en": "My family is from a village, but I am from the city.",
+   "level": "hard",
+   "words": [
+    "mi",
+    "familia",
+    "es",
+    "de",
+    "un",
+    "pueblo",
+    "pero",
+    "yo",
+    "soy",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  }
+ ]
+}
