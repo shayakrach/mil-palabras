@@ -311,3 +311,6 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .gwrap{margin-top:6px;font-size:13px;color:var(--muted)}.gwrap b{color:var(--ink)}.meter.thin{height:5px;margin-top:3px}
 #lowp[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 .marks{display:flex;gap:10px;justify-content:center;flex-basis:100%}.marks .speak.hide{display:none}
+.marks{gap:8px}.marks .speak{width:auto;min-width:44px;padding:0 12px 0 10px;border-radius:999px;gap:6px;grid-auto-flow:column;place-items:center}.marks .speak svg{width:20px;height:20px;flex:none}.marks .mkl{font-size:13px;font-weight:600;white-space:nowrap}
+.marks .speak[aria-pressed=true]{outline:2px solid var(--rust)}
+.marks .speak svg{margin-right:4px}
