@@ -44,13 +44,16 @@ const backupText=()=>JSON.stringify({app:'milpalabras',v:4,logFields:LOGF,logOrd
  /* coach comes before the long parts on purpose (see listenSummary). */
  coach:{speed:speechRate,autoPlay:auto,listenCards:listen,...listenSummary(st.log,st.dirs.es,getSL(),W,Date.now())},
  ...listsOf('es'),byDirection:{es:listsOf('es'),en:listsOf('en')},
- confusing:confusingList(),confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
+ confusing:confusingList(),lowPriority:lowList(),confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
  sentenceCount:getSL().length,st:{...st,log:[...st.log].reverse()}});
 const today=()=>new Date().toISOString().slice(0,10);
 /* Back up: Android's share sheet (pick Drive), or a download where sharing files isn't possible.
    The file is .txt because Chrome won't share .json files; the content is the same JSON. */
 const BKEY=KEY+'-backup';let bk={};try{bk=JSON.parse(localStorage.getItem(BKEY)||'{}')||{}}catch(e){}
 /* Words waiting to come back, kept so they survive closing the app. */
+const LOWKEY=KEY+'-lowp';try{const o=JSON.parse(localStorage.getItem(LOWKEY)||'{}');if(o&&typeof o==='object'){for(const d of ['es','en']){lowp[d]={};for(const[i,u]of Object.entries(o[d]||{}))if(W[i]&&u>Date.now())lowp[d][i]=u}}}catch(e){}
+const saveLow=()=>{try{localStorage.setItem(LOWKEY,JSON.stringify(lowp))}catch(e){}};
+const lowList=()=>{const out=[];for(const d of ['es','en'])for(const[i,u]of Object.entries(lowp[d]))if(u>Date.now()&&W[i])out.push({es:W[i].es,dir:d,until:new Date(u).toISOString().slice(0,10)});return out};
 const SOONKEY=KEY+'-soon';try{const a=JSON.parse(localStorage.getItem(SOONKEY)||'[]');if(Array.isArray(a))soon=a.filter(x=>x&&W[x.i]&&x.left<99).map(x=>({w:W[x.i],left:x.left,d:x.d}))}catch(e){}
 const saveSoon=()=>{try{localStorage.setItem(SOONKEY,JSON.stringify(soon.map(x=>({i:x.w.i,left:x.left,d:x.d}))))}catch(e){}};
 const SFKEY=KEY+'-sentfiles';let sf={};try{sf=JSON.parse(localStorage.getItem(SFKEY)||'{}')||{}}catch(e){}

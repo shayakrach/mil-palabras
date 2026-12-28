@@ -88,6 +88,10 @@ function queueSoon(w){soon=soon.filter(x=>!(x.w===w&&x.d===dir));soon.push({w,le
 let cfuSet=confusingSet();
 $('confu').onclick=()=>{if(!cur||cur.s)return;const on=!cfuSet.has(cur.i);on?cfuSet.add(cur.i):cfuSet.delete(cur.i);$('confu').setAttribute('aria-pressed',String(on));
  logEv('confusing',{item:cur.i,result:on?'on':'off',extra:{step:(P().box[cur.k]||0)}});save();$('note').textContent=on?'Marked as confusing.':'Mark removed.'};
+$('lowp').onclick=()=>{if(!cur||cur.s)return;const w=cur,on=!isLow(w);if(on)lowp[dir][w.i]=Date.now()+CFG.LOWP_DAYS*864e5;else delete lowp[dir][w.i];saveLow();
+ $('lowp').setAttribute('aria-pressed',String(on));logEv('lowp',{item:w.i,result:on?'on':'off',extra:{step:(P().box[w.k]||0),days:CFG.LOWP_DAYS}});save();
+ $('note').textContent=on?'Low priority: you will see it less for '+CFG.LOWP_DAYS+' days.':'Back to normal priority.';
+ if(on){const c=cur;setTimeout(()=>{if(cur===c&&!menu.open)next()},900)}};
 $('soon').onclick=()=>{if(!cur||cur.s)return;const on=!soon.some(x=>x.w===cur&&x.d===dir);soon=soon.filter(x=>!(x.w===cur&&x.d===dir));if(on)queueSoon(cur);else saveSoon();
  $('soon').setAttribute('aria-pressed',String(on));if(on){logEv('soon',{item:cur.i});save()}$('note').textContent=on?'It comes back in a few cards.':''};
 let msgDone=0;
@@ -95,7 +99,7 @@ function next(){exFor=null;$('selfq').classList.remove('hold');meetOn=false;ctx=
  if(S)revQ=null;if(revQ&&!revQ.length){revQ=null;msgDone=1;renderChips();stats()}
  const again=!S&&!revQ?takeSoon(soon,pool(),cur,dir):null;if(!S&&!revQ)saveSoon();
  cur=S?pickGen(sentPool(),P().sbox,P().sseen,false):revQ?W[revQ[0]]:again||pickGen(notWaiting(soon,pool(),dir),P().box,P().seen,true);
- hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur&&x.d===dir)));show('soon',!S&&!!cur);$('confu').setAttribute('aria-pressed',String(!S&&!!cur&&cfuSet.has(cur.i)));show('confu',!S&&!!cur);
+ hintPhrase=false;show('memo',false);$('soon').setAttribute('aria-pressed',String(!S&&soon.some(x=>x.w===cur&&x.d===dir)));show('soon',!S&&!!cur);$('confu').setAttribute('aria-pressed',String(!S&&!!cur&&cfuSet.has(cur.i)));show('confu',!S&&!!cur);$('lowp').setAttribute('aria-pressed',String(!S&&!!cur&&isLow(cur)));show('lowp',!S&&!!cur);
  if(S&&cur)noteSentence(cur.k);
  $('note').textContent=msgDone?'All mistakes reviewed. Back to Words.':'';msgDone=0;$('a').textContent='';$('a').className='ans';
  const c=$('card');c.classList.remove('enter');void c.offsetWidth;c.classList.add('enter');

@@ -1,5 +1,7 @@
 /* Tunable numbers and lists. Change a rule here, not in the code. Loaded first. */
 const CFG={
+ LOWP_DAYS:3,          /* a word marked Low priority stays out of the draw this many days (v1.73.0) */
+ LOWP_KEEP:.1,        /* while marked, it still has this chance of staying in a draw */
  LEARNED_BOX:3,       /* a word at this step or higher counts as learned */
  RECALL_BOX:2,        /* from this step on a word is asked without the four options */
  LAST_BOX:5,          /* highest step */
