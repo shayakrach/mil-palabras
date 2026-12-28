@@ -286,6 +286,8 @@ function stats(){goalLine();renderTopicsBtn();let n=0,l=0,d=0,s=0;for(const w of
  $('progSub').textContent=revQ?'Reviewing your mistakes since yesterday · '+revQ.length+' left':S?'Sentence practice · '+(slevel==='all'?'':LEVELS.find(x=>x[0]===slevel)[1]+' · ')+SLs.length+' sentence'+(SLs.length===1?'':'s'):TW?(realOnly?'Real words'+(topics.length?' in '+(topics.length<=2?topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics'):''):topics.length<=2?'Topics: '+topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics')+' · '+TW.length+' words':deck?'Only words '+decks[deck].n+' (batch '+deck+' of '+(decks.length-1)+')':'';
  if(guardActive())$('progSub').textContent='New words paused · '+unfinished()+' in progress, review first';
  $('prog').innerHTML='<b>'+v.d+'</b> / '+T+(S?' sentences':'')+' learned';$('progL').textContent=v.l+' learning';$('progSub').classList.toggle('hide',!$('progSub').textContent);$('bar').style.width=(T?v.d/T*100:0)+'%';
+ {const rel=S?SLs.length!==SL.length:!!(TW||deck),gd=S?sc.d:d,gt=S?SL.length:tot;show('gwrap',rel&&gt>0);
+  if(rel){$('gtxt').innerHTML='All '+(S?'sentences':'words')+': <b>'+gd+'</b> / '+gt+' learned';$('gbar').style.width=(gt?gd/gt*100:0)+'%';$('gm').setAttribute('aria-label','All '+(S?'sentences':'words')+': '+gd+' of '+gt+' learned')}}
  P().days[dayKey(Date.now())]=[d,l];P().sdays[dayKey(Date.now())]=[sc.d,sc.l];
  list();bkShow();if(curTab==='progress'&&menu.open)renderProgress()}
 
