@@ -52,7 +52,10 @@ function pickCalc(p,B,S,words){const now=Date.now();
  return{lists:[due,fresh,learn],w:[pickW.due,wn,pickW.learn]}}
 const recentS=[];/* keys of the last sentence cards shown */
 function noteSentence(k){recentS.push(k);if(recentS.length>CFG.SENT_REPEAT_WINDOW)recentS.shift()}
+/* Low priority (v1.73.0): words Shay marked "not now" are mostly left out of the draw for CFG.LOWP_DAYS days; per direction, in `lowp` = {dir:{index:untilMs}}. */
+const isLow=w=>{const u=(lowp[dir]||{})[w.i];return !!u&&u>Date.now()};
 function pickGen(p,B,S,words){if(!p.length)return null;
+ if(words&&p.length>1){const q=p.filter(x=>!isLow(x)||Math.random()<CFG.LOWP_KEEP);if(q.length)p=q}
  if(p.length>1)p=p.filter(x=>x!==cur);/* never show the same card twice in a row */
  if(!words){const n=k=>recentS.filter(x=>x===k).length,q=p.filter(x=>n(x.k)<CFG.SENT_REPEAT_MAX);if(q.length)p=q}/* a sentence you are unsure of does not keep coming back */
  if(words&&realP>0&&Math.random()*100<realP){const q=p.filter(x=>REAL[x.es]);if(q.length)p=q}/* Real-words share (Settings → How cards are chosen) */
