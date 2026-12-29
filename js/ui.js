@@ -12,6 +12,12 @@ function renderPickInfo(){const c=pickCalc(pool(),P().box,P().seen,true),t=[0,1,
 for(const [id,k] of wIds){$(id).oninput=()=>{setW(k,+$(id).value);syncW();renderPickInfo()};$(id).onchange=()=>{logSettings();saveUI()}}
 $('wReal').oninput=()=>{realP=+$('wReal').value;$('wRealV').textContent=realP+'%'};$('wReal').onchange=()=>{logSettings();saveUI()};
 $('wReset').onclick=()=>{pickW={...DEF_W};realP=0;$('wReal').value=0;$('wRealV').textContent='0%';syncW();renderPickInfo();logSettings();saveUI()};
+/* Usage badge (v1.74.1): tap = what the score means and the four groups (very common … less common); tap elsewhere or Esc closes. */
+function closeUse(){const b=$('useb'),t=$('usetip');if(!b||!t)return;b.setAttribute('aria-expanded','false');t.classList.add('hide')}
+$('useb').onclick=()=>{const b=$('useb'),t=$('usetip');if(b.getAttribute('aria-expanded')==='true'){closeUse();return}const z=USE[cur.es]||0,me=useBand(z);
+ t.innerHTML='<b>'+esc(useTip(z))+'</b><br>'+BANDS.map(x=>(x[0]===me?'<b>'+x[0]+' ('+x[1]+') ◀</b>':x[0]+' ('+x[1]+')')).join('<br>')+'<br><small>+1 point = 10× more common.</small>';t.classList.remove('hide');b.setAttribute('aria-expanded','true')};
+document.addEventListener('click',e=>{if(!e.target.closest('#useb,#usetip'))closeUse()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('useb').getAttribute('aria-expanded')==='true'){e.preventDefault();e.stopPropagation();closeUse();$('useb').focus()}},true);
 /* Settings explanations: the (i) button opens its note, one at a time; a tap elsewhere or Esc closes it. */
 function closeTips(focus){for(const b of document.querySelectorAll('.info[aria-expanded=true]')){b.setAttribute('aria-expanded','false');$(b.getAttribute('aria-controls')).classList.add('hide');if(focus)b.focus()}}
 document.addEventListener('click',e=>{const b=e.target.closest('.info');if(b){const was=b.getAttribute('aria-expanded')==='true';closeTips();if(!was){b.setAttribute('aria-expanded','true');$(b.getAttribute('aria-controls')).classList.remove('hide')}return}if(!e.target.closest('.itip'))closeTips()});
@@ -121,7 +127,7 @@ function next(){exFor=null;$('selfq').classList.remove('hold');meetOn=false;ctx=
  /* "Real" tag (v1.63.0): the word was heard in real conversations; the number is how many. */
  const rn=S?0:REAL[cur.es]||0,rb=$('realb');rb.textContent=rn?'Real · '+rn:'';if(rn)rb.setAttribute('aria-label','Heard in '+rn+' real conversation'+(rn>1?'s':''));else rb.removeAttribute('aria-label');
  /* Usage badge (v1.74.0): how common the word is in Spanish text and dialogue. */
- const uz=S?0:USE[cur.es]||0,ub=$('useb');ub.textContent=uz?'Usage '+uz.toFixed(1):'';if(uz){ub.title=useTip(uz);ub.setAttribute('aria-label',useTip(uz));ub.dataset.band=useBand(uz)}else{ub.removeAttribute('aria-label');ub.removeAttribute('title')}
+ const uz=S?0:USE[cur.es]||0,ub=$('useb');ub.textContent=uz?useBand(uz)+' · '+uz.toFixed(1):'';ub.hidden=!uz;closeUse();if(uz){ub.setAttribute('aria-label',useTip(uz)+'. Tap for the groups.');ub.dataset.band=useBand(uz)}else ub.removeAttribute('aria-label')
  $('q').textContent=S?(dir==='es'?cur.es:cur.en):qText(cur);
  $('q').className='big'+(S||$('q').textContent.length>14?' long':'');
  lis=dir==='es'&&'speechSynthesis' in window&&(S?listen&&(P().sbox[cur.k]||0)>=CFG.LEARNED_BOX:listenW&&!!Se[cur.k]&&CFG.LISTEN_WORD_BOXES.includes(b));peeked=false;
@@ -303,7 +309,7 @@ function list(){if($('p-words').hidden)return;const q=norm($('search').value);
  if(q){rows=rows.map(w=>[score(w,q),w]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]||a[1].i-b[1].i).map(x=>x[1])}
  const total=rows.length,cap=q||filter!=='all'?400:100;rows=rows.slice(0,cap);
  $('lcount').textContent=q||filter!=='all'?(total?total+' word'+(total>1?'s':'')+(total>cap?' (showing '+cap+')':''):filter==='tricky'&&!q?'No tricky words yet. Words you often get wrong or don’t know show up here.':'No matches.'):'Showing the first 100. Search or pick a filter to see more.';
- $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${REAL[w.es]?` <span class="box real" title="Heard in ${REAL[w.es]} real conversation${REAL[w.es]>1?'s':''}">Real · ${REAL[w.es]}</span>`:''}${USE[w.es]?` <span class="box use" title="${useTip(USE[w.es])}">Usage ${USE[w.es].toFixed(1)}</span>`:''}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
+ $('list').innerHTML=rows.map(w=>{const s=sus(w.i);return `<tr class="${s?'off':''}"><td>${w.i+1}</td><td class="w">${esc(w.es)}</td><td>${esc(w.en)}${REAL[w.es]?` <span class="box real" title="Heard in ${REAL[w.es]} real conversation${REAL[w.es]>1?'s':''}">Real · ${REAL[w.es]}</span>`:''}${USE[w.es]?` <span class="box use" title="${useTip(USE[w.es])}">${useBand(USE[w.es])} · ${USE[w.es].toFixed(1)}</span>`:''}${statLine(w.i)}</td><td><span class="lv l${bx(w.i)}" title="level ${bx(w.i)}"></span></td></tr>`}).join('')}
 $('search').oninput=list;
 
 let armed=false;$('reset').onclick=()=>{if(!armed){armed=true;$('rmsg').textContent=' Tap again to confirm.';setTimeout(()=>{armed=false;$('rmsg').textContent=''},4000);return}{const keep=st.log,sent=st.sent;st=fix({});st.log=keep;st.sent=sent;logEv('reset');}save();reloadSentences();armed=false;$('rmsg').textContent=' Progress cleared.';stats();next()};
