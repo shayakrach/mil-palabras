@@ -311,3 +311,4 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .gwrap{margin-top:6px;font-size:13px;color:var(--muted)}.gwrap b{color:var(--ink)}.meter.thin{height:5px;margin-top:3px}
 #lowp[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 .marks{display:flex;gap:10px;justify-content:center;flex-basis:100%}.marks .speak.hide{display:none}
+.box.use{background:color-mix(in srgb,var(--ink,#333) 9%,var(--card));color:var(--muted,inherit)}.box.use:empty{display:none}.meta{flex-wrap:wrap}

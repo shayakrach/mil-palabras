@@ -53,6 +53,9 @@ function pickCalc(p,B,S,words){const now=Date.now();
 const recentS=[];/* keys of the last sentence cards shown */
 function noteSentence(k){recentS.push(k);if(recentS.length>CFG.SENT_REPEAT_WINDOW)recentS.shift()}
 /* Low priority (v1.73.0): words Shay marked "not now" are mostly left out of the draw for CFG.LOWP_DAYS days; per direction, in `lowp` = {dir:{index:untilMs}}. */
+/* Usage score (v1.74.0): Zipf scale from data/usage.js. 3 = 1 word in a million, 5 = 1 in 10,000, 7 = 1 in 100. */
+const useBand=z=>z>=6?'Very common':z>=5?'Common':z>=4?'Everyday':'Less common';
+const useTip=z=>'Usage '+z.toFixed(1)+' of 8 · '+useBand(z)+' · about 1 in '+(Math.round(1e9/Math.pow(10,z)/10)*10).toLocaleString('en-US')+' words';
 const isLow=w=>{const u=(lowp[dir]||{})[w.i];return !!u&&u>Date.now()};
 function pickGen(p,B,S,words){if(!p.length)return null;
  if(words&&p.length>1){const q=p.filter(x=>!isLow(x)||Math.random()<CFG.LOWP_KEEP);if(q.length)p=q}
