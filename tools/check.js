@@ -13,7 +13,7 @@ const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const problems = [];
 const fail = msg => problems.push(msg);
-const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'data/hooks.js', 'data/real.js', 'data/confusions.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/confusions.js', 'js/share.js'];
+const CODE_FILES = ['css/app.css', 'data/words.js', 'data/examples.js', 'data/topics.js', 'data/hooks.js', 'data/real.js', 'data/usage.js', 'data/confusions.js', 'js/config.js', 'js/state.js', 'js/engine.js', 'js/store.js', 'js/ui.js', 'js/stories.js', 'js/confusions.js', 'js/share.js'];
 const APP_FILES = ['index.html', ...CODE_FILES, 'sw.js', 'manifest.json', 'icon-192.png', 'icon-512.png', 'icon-maskable-192.png', 'icon-maskable-512.png'];
 
 // Version numbers in the three places: <title>, the .ver badge, sw.js VERSION.
@@ -105,6 +105,15 @@ try {
       if (!x.es || !x.en) fail('data/confusions.js: ' + g.id + ' has a word without es/en');
       if (x.ex && !x.ex.toLowerCase().includes(String(x.es).toLowerCase())) fail('data/confusions.js: example of ' + x.es + ' does not contain it');
     }
+  }
+}
+// 1g. Usage scores (data/usage.js): a number between 1 and 9 for each of the 1,000 words. Data only.
+{
+  const um = read('data/usage.js').match(/const USE=(\{[\s\S]*?\});/);
+  let use = null, rl = null;
+  try { use = JSON.parse(um[1]); rl = JSON.parse(read('data/words.js').match(/const RAW=(\[[\s\S]*?\]);/)[1]); } catch (e) { fail('data/usage.js: could not read const USE={...}: ' + e.message); }
+  if (use && rl) {
+    rl.forEach(x => { const es = x.split('|')[0]; const z = use[es]; if (typeof z !== 'number' || z < 1 || z > 9) fail(`data/usage.js: "${es}" needs a usage score between 1 and 9.`); });
   }
 }
 // 1e. "Real" tag data (data/real.js): only words and counts, no conversation text. Conversation files must never be committed.
