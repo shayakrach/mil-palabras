@@ -49,6 +49,16 @@ function exStep(d,via){exAnim=d>0?'L':'R';const L=exList();if(L.length<2){exNone
  logEv('more_ex',{item:cur.i,extra:{via,shown:exI,have:L.length-1}});save();renderHint();exAnim=''}
 const memoOf=w=>w&&!w.s?MEMO[w.es]:null;
 const spkBtn=(cls,label,data)=>'<button type="button" class="speak '+cls+'" aria-label="'+label+'" title="'+label+'"'+(data||'')+'><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
+/* v1.77.0: copy Spanish only. cpyBtn(text) makes a small icon button; one click handler on the document copies its data-t and shows a short note. */
+const CPY_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>';
+const cpyBtn=(t,label)=>'<button type="button" class="speak cpy" data-t="'+esc(t)+'" aria-label="'+(label||'Copy the Spanish')+'" title="'+(label||'Copy the Spanish')+'">'+CPY_ICON+'</button>';
+let copyT=0;
+function copyNote(m){const el=$('copyMsg');el.textContent=m;el.classList.add('on');clearTimeout(copyT);copyT=setTimeout(()=>el.classList.remove('on'),1800)}
+async function copyEs(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch(e2){}}
+ if(ok)copyNote('Copied');else if(navigator.share){try{await navigator.share({text:t});ok=true}catch(e){}}else copyNote('Could not copy');
+ logEv('copy',{extra:{n:t.length}});save();return ok}
+document.addEventListener('click',e=>{const b=e.target.closest('.cpy[data-t]');if(b)copyEs(b.dataset.t)});
+const cardEs=()=>{if(!cur)return'';if(cur.s)return cur.es;const x=EXS[cur.i];return cur.es+(x?'\n'+x.es:'')};
 const answerShown=()=>answered||$('a').classList.contains('show');
 function hintHTML(){const L=cur&&!cur.s&&EXS[cur.i]?exList():null;if(!L)return'';const e=L[Math.min(exI,L.length-1)];
  const spk='<button type="button" class="speak hsay" aria-label="Hear the sentence" title="Hear the sentence"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>';
@@ -86,6 +96,7 @@ function showMemo(){const m=memoOf(cur),ps=partners(cur);if(!(m&&m.h)&&!ps.lengt
 $('memo').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{pair:1}});save();speakText(W[+b.dataset.i].es)}};
 function queueSoon(w){soon=soon.filter(x=>!(x.w===w&&x.d===dir));soon.push({w,left:soonDelay(soonR,Math.random()),d:dir});saveSoon()}
 let cfuSet=confusingSet();
+$('cpy').onclick=()=>{const t=cardEs();if(t)copyEs(t)};
 $('confu').onclick=()=>{if(!cur||cur.s)return;const on=!cfuSet.has(cur.i);on?cfuSet.add(cur.i):cfuSet.delete(cur.i);$('confu').setAttribute('aria-pressed',String(on));
  logEv('confusing',{item:cur.i,result:on?'on':'off',extra:{step:(P().box[cur.k]||0)}});save();$('note').textContent=on?'Marked as confusing.':'Mark removed.'};
 $('lowp').onclick=()=>{if(!cur||cur.s)return;const w=cur,on=!isLow(w);if(on)lowp[dir][w.i]=Date.now()+CFG.LOWP_DAYS*864e5;else delete lowp[dir][w.i];saveLow();
@@ -444,7 +455,7 @@ function selectTab(name,focus){const from=curTab;curTab=name;for(const k in SECS
 const RVL={d:'Didn’t know',w:'Missed it',n:'Not sure'},rvLeft=t=>{const h=Math.max(1,Math.ceil((t+864e5-Date.now())/36e5));return h+' h left'};
 function renderReview(){const L=reviewList().sort((a,b)=>({d:0,w:1,n:2}[a.k]-{d:0,w:1,n:2}[b.k])||b.t-a.t);
  $('rvCount').textContent=L.length?L.length+' word'+(L.length>1?'s':'')+' · each stays 24 hours':'Nothing to review. Words you answer Don’t know, Missed it or Not sure show here for 24 hours.';
- $('rvList').innerHTML=L.map(x=>{const w=W[x.i],m=MEMO[w.es],e=EXS[x.i];return '<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+x.i+'"')+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+' <span class="box">'+RVL[x.k]+'</span> <small class="left">'+rvLeft(x.t)+'</small>'+(m&&m.p?'<small>'+esc(m.p[0])+' · '+esc(m.p[1])+'</small>':'')+(e?'<small>'+esc(e.es)+' — '+esc(e.en)+'</small>':'')+'</span></div>'}).join('');
+ $('rvList').innerHTML=L.map(x=>{const w=W[x.i],m=MEMO[w.es],e=EXS[x.i];return '<div class="mpair">'+spkBtn('msay','Hear '+esc(w.es),' data-i="'+x.i+'"')+cpyBtn(w.es+(e?'\n'+e.es:''))+'<span><b>'+esc(w.es)+'</b> '+esc(w.en)+' <span class="box">'+RVL[x.k]+'</span> <small class="left">'+rvLeft(x.t)+'</small>'+(m&&m.p?'<small>'+esc(m.p[0])+' · '+esc(m.p[1])+'</small>':'')+(e?'<small>'+esc(e.es)+' — '+esc(e.en)+'</small>':'')+'</span></div>'}).join('');
  $('rvShare').disabled=!L.length;$('rvMsg').textContent=''}
 $('rvList').onclick=e=>{const b=e.target.closest('.msay');if(b){logEv('audio',{item:+b.dataset.i,extra:{reviewList:1}});save();speakText(W[+b.dataset.i].es)}};
 const rvLink=()=>location.origin+location.pathname+'#review';
