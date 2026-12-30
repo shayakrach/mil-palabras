@@ -9,7 +9,7 @@ const confBackup=()=>({custom:cf.custom.map(g=>g.w.map(x=>x.es)),score:cf.st,arc
 const allGroups=()=>CONF.concat(cf.custom);
 /* v1.76.0: a group Shay has figured out can be archived: it leaves the list and the game and waits in a closed section at the bottom (Restore brings it back). */
 const cfArch=g=>cf.arch.includes(g.id),activeGroups=()=>allGroups().filter(g=>!cfArch(g)),archivedGroups=()=>allGroups().filter(cfArch);
-const cfGroupHtml=(g,arch)=>'<section class="cfg"><h3>'+g.w.map(x=>esc(x.es)).join(' / ')+'</h3>'
+const cfGroupHtml=(g,arch)=>'<section class="cfg"><div class="cfh"><h3>'+g.w.map(x=>esc(x.es)).join(' / ')+'</h3>'+cpyBtn(g.w.map(x=>x.es).join(' / ')+g.w.filter(x=>x.ex).map(x=>'\n'+x.ex).join(''),'Copy this group in Spanish')+'</div>'
   +g.w.map(x=>'<div class="mpair">'+spkBtn('cfsay','Hear '+esc(x.es),' data-s="'+esc(x.es)+'"')+'<span><b>'+esc(x.es)+'</b> '+esc(x.en)+(x.ex?'<small>'+esc(x.ex)+(x.exen?' — '+esc(x.exen):'')+'</small>':'')+'</span></div>').join('')
   +'<button type="button" class="cfarch" data-g="'+esc(g.id)+'" data-a="'+(arch?0:1)+'">'+(arch?'Restore to the list':'I figured it out · archive')+'</button>'
   +(g.mine?'<button type="button" class="cfdel" data-g="'+esc(g.id)+'">Remove my group</button>':'')+'</section>';
