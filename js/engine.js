@@ -26,9 +26,11 @@ const status=i=>sus(i)?'susp':!P().seen[i]?'new':bx(i)>=CFG.LEARNED_BOX?'learned
 /* Topic filter: any number of topics at once (empty = all words). Topics override the batch of 100. */
 const topicOf=id=>TOPICS.find(t=>t.id===id)||null;
 const topicIdx=ids=>[...new Set(ids.flatMap(id=>(topicOf(id)||{i:[]}).i))].sort((a,b)=>a-b);
-const filterOn=()=>topics.length>0||realOnly;
+/* v1.75.1: "Ignore real filter" keeps the Real tag on real words but switches off the Only-real filter and the extra chance, so real words are drawn like any other word. */
+const realOn=()=>realOnly&&!realIgnore,realPe=()=>realIgnore?0:realP;
+const filterOn=()=>topics.length>0||realOn();
 /* Real filter (v1.65.0): realOnly narrows the topics (or all words) to the words tagged real in data/real.js. */
-const topicWords=()=>filterOn()?(topics.length?topicIdx(topics).map(i=>W[i]).filter(Boolean):W).filter(w=>!realOnly||REAL[w.es]):null;
+const topicWords=()=>filterOn()?(topics.length?topicIdx(topics).map(i=>W[i]).filter(Boolean):W).filter(w=>!realOn()||REAL[w.es]):null;
 const pool=()=>(topicWords()||W.slice(decks[deck].a,decks[deck].b)).filter(w=>!sus(w.i));
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
 
@@ -61,7 +63,7 @@ function pickGen(p,B,S,words){if(!p.length)return null;
  if(words&&p.length>1){const q=p.filter(x=>!isLow(x)||Math.random()<CFG.LOWP_KEEP);if(q.length)p=q}
  if(p.length>1)p=p.filter(x=>x!==cur);/* never show the same card twice in a row */
  if(!words){const n=k=>recentS.filter(x=>x===k).length,q=p.filter(x=>n(x.k)<CFG.SENT_REPEAT_MAX);if(q.length)p=q}/* a sentence you are unsure of does not keep coming back */
- if(words&&realP>0&&Math.random()*100<realP){const q=p.filter(x=>REAL[x.es]);if(q.length)p=q}/* Real-words share (Settings → How cards are chosen) */
+ if(words&&realPe()>0&&Math.random()*100<realPe()){const q=p.filter(x=>REAL[x.es]);if(q.length)p=q}/* Real-words share (Settings → How cards are chosen) */
  const c=pickCalc(p,B,S,words),g=[0,1,2].filter(i=>c.lists[i].length&&c.w[i]>0);
  if(!g.length){const sp=p.filter(x=>S[x.k]);return sp.length?rnd(sp):p[0]}
  let r=Math.random()*g.reduce((t,i)=>t+c.w[i],0),k=g[g.length-1];for(const i of g){if((r-=c.w[i])<=0){k=i;break}}
