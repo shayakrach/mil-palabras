@@ -27,9 +27,11 @@ function cfPickQ(){
  let r=Math.random()*wt.reduce((a,b)=>a+b,0),k=0;for(;k<flat.length-1;k++){r-=wt[k];if(r<=0)break}
  const {g,w}=flat[k],bl=w.ex?cfBlank(w.ex,w.es):null,fmt=bl&&Math.random()<.5?'phrase':'meaning';
  return{g,w,fmt,bl,opts:cfShuffle(g.w),done:false}}
+/* v1.75.0: one event per game (result = right of asked, ms = how long, extra = missed words, quit = stopped early). */
+function cfGameEnd(quit){if(!cfRound||cfRound.logged||!cfRound.n)return;cfRound.logged=true;logEv('conf_game',{result:cfRound.right+'/'+cfRound.n,ms:Date.now()-(cfRound.t0||Date.now()),extra:{right:cfRound.right,asked:cfRound.n,missed:[...new Set(cfRound.missed)],quit:quit?1:0}});save()}
 function cfNext(){
- if(cfRound.n>=cfRound.total){cfView='end';cfBody('<div class="pcard"><h3>'+cfRound.right+' of '+cfRound.total+' right</h3><p class="hint">'+(cfRound.right===cfRound.total?'Clean round.':'The words you missed will come back more often.')+'</p><button type="button" class="pri wide" id="cfAgain">Play again</button><button type="button" class="wide" id="cfBack" style="margin-top:8px">All groups</button></div>');$('cfAgain').focus();return}
- cfQ=cfPickQ();cfRound.last=cfQ.w.es;cfView='game';
+ if(cfRound.n>=cfRound.total){cfView='end';cfGameEnd(false);cfBody('<div class="pcard"><h3>'+cfRound.right+' of '+cfRound.total+' right</h3><p class="hint">'+(cfRound.right===cfRound.total?'Clean round.':'The words you missed will come back more often.')+'</p><button type="button" class="pri wide" id="cfAgain">Play again</button><button type="button" class="wide" id="cfBack" style="margin-top:8px">All groups</button></div>');$('cfAgain').focus();return}
+ cfQ=cfPickQ();cfQ.t=Date.now();cfRound.last=cfQ.w.es;cfView='game';
  const p=cfQ.fmt==='phrase'?'<p class="cfq big">'+esc(cfQ.bl)+'</p><p class="hint">'+esc(cfQ.w.exen||'')+'</p><p class="hint">Which word fits?</p>':'<p class="cfq big">'+esc(cfQ.w.en)+'</p><p class="hint">Which Spanish word is this?</p>';
  cfBody('<div class="pcard"><p class="hint" id="cfProg">Question '+(cfRound.n+1)+' of '+cfRound.total+'</p>'+p
   +'<div class="opts" id="cfOpts">'+cfQ.opts.map((o,i)=>'<button type="button" data-i="'+i+'">'+esc(o.es)+'</button>').join('')+'</div>'
@@ -37,9 +39,9 @@ function cfNext(){
   +'<button type="button" class="wide" id="cfQuit" style="margin-top:8px">Stop</button></div>');
  $('cfOpts').firstChild.focus({preventScroll:true})}
 function cfAnswer(i){if(!cfQ||cfQ.done)return;cfQ.done=true;const pick=cfQ.opts[i],ok=pick.es===cfQ.w.es,s=cfStat(cfQ.w.es);
- if(ok){s.ok++;cfRound.right++}else s.bad++;cfRound.n++;
+ if(ok){s.ok++;cfRound.right++}else{s.bad++;cfRound.missed.push(cfQ.w.es)}cfRound.n++;
  if(!ok&&cfRound.extra<4){cfRound.extra++;cfRound.total++}
- saveCf();logEv('conf_answer',{item:cfQ.w.es,result:ok?'k':'w',extra:{g:cfQ.g.id,fmt:cfQ.fmt,...(ok?{}:{picked:pick.es})}});save();
+ saveCf();logEv('conf_answer',{item:cfQ.w.es,result:ok?'k':'w',ms:Date.now()-(cfQ.t||Date.now()),extra:{g:cfQ.g.id,fmt:cfQ.fmt,...(ok?{}:{picked:pick.es})}});save();
  [...$('cfOpts').children].forEach((b,j)=>{b.disabled=true;if(cfQ.opts[j].es===cfQ.w.es)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
  $('cfFb').innerHTML=(ok?'Right. ':'Not quite. ')+'<b>'+esc(cfQ.w.es)+'</b> = '+esc(cfQ.w.en)+(ok?'':'. You picked <b>'+esc(pick.es)+'</b> = '+esc(pick.en))+(cfQ.w.ex?'<br>'+esc(cfQ.w.ex)+(cfQ.w.exen?' — '+esc(cfQ.w.exen):''):'');
  show('cfAfter',true);$('cfNextB').focus({preventScroll:true})}
@@ -57,9 +59,9 @@ function renderConf(){if(cfView==='game'||cfView==='end'||cfView==='add')cfView=
 const cfEl=$('cfBody');
 cfEl.addEventListener('click',e=>{const t=e.target,b=t.closest('button');if(!b)return;
  if(b.classList.contains('cfsay')){logEv('audio',{extra:{conf:1}});save();speakText(b.dataset.s);return}
- if(b.id==='cfPlay'||b.id==='cfAgain'){cfRound={n:0,right:0,total:8,extra:0,last:null};cfNext();return}
+ if(b.id==='cfPlay'||b.id==='cfAgain'){cfRound={n:0,right:0,total:8,extra:0,last:null,t0:Date.now(),missed:[]};cfNext();return}
  if(b.id==='cfNextB'){cfNext();return}
- if(b.id==='cfQuit'||b.id==='cfBack'||b.id==='cfCancel'){cfList();return}
+ if(b.id==='cfQuit'||b.id==='cfBack'||b.id==='cfCancel'){if(b.id==='cfQuit')cfGameEnd(true);cfList();return}
  if(b.id==='cfAdd'){cfPick=[];cfAddView();return}
  if(b.id==='cfSave'){cfSaveGroup();return}
  if(b.closest('#cfOpts')){cfAnswer(+b.dataset.i);return}
