@@ -35,7 +35,25 @@ const CONF=[
  {es:'siete',en:'seven',ex:'Son las siete.',exen:'It is seven o’clock.'}]},
 {id:'eso',w:[
  {es:'esos',en:'those (far)',ex:'Esos libros son míos.',exen:'Those books are mine.'},
- {es:'estos',en:'these (here)',ex:'Estos libros son míos.',exen:'These books are mine.'}]},
+ {es:'estos',en:'these (here)',ex:'Estos libros son míos.',exen:'These books are mine.'},
+ {es:'este',en:'this (masc.)',ex:'Este perro es nuevo.',exen:'This dog is new.'},
+ {es:'eso',en:'that (thing)',ex:'Eso es todo.',exen:'That is all.'}]},
+{id:'aqui',w:[
+ {es:'aquí',en:'here',ex:'Aquí hay agua.',exen:'There is water here.'},
+ {es:'allí',en:'there (far)',ex:'Allí hay una mesa.',exen:'There is a table over there.'},
+ {es:'ahí',en:'there (near you)',ex:'Ahí está tu libro.',exen:'Your book is there.'}]},
+{id:'nue',w:[
+ {es:'nueve',en:'nine',ex:'Tengo nueve años.',exen:'I am nine years old.'},
+ {es:'nuevo',en:'new (masc.)',ex:'un libro nuevo',exen:'a new book'}]},
+{id:'once',w:[
+ {es:'once',en:'eleven',ex:'Son las once.',exen:'It is eleven o’clock.'},
+ {es:'doce',en:'twelve',ex:'Son las doce.',exen:'It is twelve o’clock.'},
+ {es:'eso',en:'that (thing)',ex:'Eso es todo.',exen:'That is all.'}]},
+{id:'pron',w:[
+ {es:'me',en:'me / to me',ex:'Me dice la verdad.',exen:'He tells me the truth.'},
+ {es:'te',en:'you / to you',ex:'Te dice la verdad.',exen:'He tells you the truth.'},
+ {es:'se',en:'himself / themselves',ex:'Él se va a casa.',exen:'He goes home.'},
+ {es:'nos',en:'us / to us',ex:'Nos dice la verdad.',exen:'He tells us the truth.'}]},
 {id:'tu',w:[
  {es:'tu',en:'your (no accent)',ex:'Tu casa es nueva.',exen:'Your house is new.'},
  {es:'tú',en:'you (with accent)',ex:'Tú eres mi amigo.',exen:'You are my friend.'}]},

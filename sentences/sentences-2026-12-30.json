@@ -1,0 +1,1045 @@
+{
+ "sentences": [
+  {
+   "es": "Está fuera de casa.",
+   "en": "He is outside the house.",
+   "level": "easy",
+   "words": [
+    "está",
+    "fuera",
+    "de",
+    "casa"
+   ]
+  },
+  {
+   "es": "El perro está fuera.",
+   "en": "The dog is outside.",
+   "level": "easy",
+   "words": [
+    "el",
+    "perro",
+    "está",
+    "fuera"
+   ]
+  },
+  {
+   "es": "Ella está fuera de la ciudad.",
+   "en": "She is out of the city.",
+   "level": "easy",
+   "words": [
+    "ella",
+    "está",
+    "fuera",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "Me dice la verdad.",
+   "en": "He tells me the truth.",
+   "level": "easy",
+   "words": [
+    "me",
+    "dice",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Ella me dice que sí.",
+   "en": "She tells me yes.",
+   "level": "easy",
+   "words": [
+    "ella",
+    "me",
+    "dice",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "¿Me puede dar el agua?",
+   "en": "Can you give me the water?",
+   "level": "medium",
+   "words": [
+    "me",
+    "puede",
+    "dar",
+    "el",
+    "agua"
+   ]
+  },
+  {
+   "es": "Aquel hombre es mi padre.",
+   "en": "That man is my father.",
+   "level": "medium",
+   "words": [
+    "aquel",
+    "hombre",
+    "es",
+    "mi",
+    "padre"
+   ]
+  },
+  {
+   "es": "Aquel día hace frío.",
+   "en": "It is cold that day.",
+   "level": "medium",
+   "words": [
+    "aquel",
+    "día",
+    "hace",
+    "frío"
+   ]
+  },
+  {
+   "es": "Aquel perro es de la mujer.",
+   "en": "That dog is the woman's.",
+   "level": "medium",
+   "words": [
+    "aquel",
+    "perro",
+    "es",
+    "de",
+    "la",
+    "mujer"
+   ]
+  },
+  {
+   "es": "Ella no podía ver nada.",
+   "en": "She could not see anything.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "no",
+    "podía",
+    "ver",
+    "nada"
+   ]
+  },
+  {
+   "es": "Yo no podía ir a casa.",
+   "en": "I could not go home.",
+   "level": "medium",
+   "words": [
+    "yo",
+    "no",
+    "podía",
+    "ir",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Él podía hablar con todos.",
+   "en": "He could talk with everyone.",
+   "level": "medium",
+   "words": [
+    "él",
+    "podía",
+    "hablar",
+    "con",
+    "todos"
+   ]
+  },
+  {
+   "es": "Falta agua.",
+   "en": "There is no water (water is missing).",
+   "level": "medium",
+   "words": [
+    "falta",
+    "agua"
+   ]
+  },
+  {
+   "es": "Hace falta tiempo.",
+   "en": "Time is needed.",
+   "level": "medium",
+   "words": [
+    "hace",
+    "falta",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Falta muy poco.",
+   "en": "Very little is missing.",
+   "level": "medium",
+   "words": [
+    "falta",
+    "muy",
+    "poco"
+   ]
+  },
+  {
+   "es": "Me falta tiempo.",
+   "en": "I lack time.",
+   "level": "medium",
+   "words": [
+    "me",
+    "falta",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Todo el pueblo sabe la verdad.",
+   "en": "The whole town knows the truth.",
+   "level": "medium",
+   "words": [
+    "todo",
+    "el",
+    "pueblo",
+    "sabe",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Mi madre está en el pueblo.",
+   "en": "My mother is in the town.",
+   "level": "medium",
+   "words": [
+    "mi",
+    "madre",
+    "está",
+    "en",
+    "el",
+    "pueblo"
+   ]
+  },
+  {
+   "es": "Hay luz en la casa.",
+   "en": "There is light in the house.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "luz",
+    "en",
+    "la",
+    "casa"
+   ]
+  },
+  {
+   "es": "No hay luz.",
+   "en": "There is no light.",
+   "level": "easy",
+   "words": [
+    "no",
+    "hay",
+    "luz"
+   ]
+  },
+  {
+   "es": "Es la tierra de mi padre.",
+   "en": "It is my father's land.",
+   "level": "medium",
+   "words": [
+    "es",
+    "la",
+    "tierra",
+    "de",
+    "mi",
+    "padre"
+   ]
+  },
+  {
+   "es": "El equipo es muy bueno.",
+   "en": "The team is very good.",
+   "level": "medium",
+   "words": [
+    "el",
+    "equipo",
+    "es",
+    "muy",
+    "bueno"
+   ]
+  },
+  {
+   "es": "Nuestro equipo es el mejor.",
+   "en": "Our team is the best.",
+   "level": "medium",
+   "words": [
+    "nuestro",
+    "equipo",
+    "es",
+    "el",
+    "mejor"
+   ]
+  },
+  {
+   "es": "Todo el equipo está en casa.",
+   "en": "The whole team is at home.",
+   "level": "medium",
+   "words": [
+    "todo",
+    "el",
+    "equipo",
+    "está",
+    "en",
+    "casa"
+   ]
+  },
+  {
+   "es": "Tiene su propio trabajo.",
+   "en": "He has his own job.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "su",
+    "propio",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Es mi propio país.",
+   "en": "It is my own country.",
+   "level": "medium",
+   "words": [
+    "es",
+    "mi",
+    "propio",
+    "país"
+   ]
+  },
+  {
+   "es": "Hemos dicho que no.",
+   "en": "We have said no.",
+   "level": "medium",
+   "words": [
+    "hemos",
+    "dicho",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "Hemos hecho el trabajo.",
+   "en": "We have done the work.",
+   "level": "medium",
+   "words": [
+    "hemos",
+    "hecho",
+    "el",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Todo está en orden.",
+   "en": "Everything is in order.",
+   "level": "medium",
+   "words": [
+    "todo",
+    "está",
+    "en",
+    "orden"
+   ]
+  },
+  {
+   "es": "El orden del día es importante.",
+   "en": "The order of the day is important.",
+   "level": "medium",
+   "words": [
+    "el",
+    "orden",
+    "del",
+    "día",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Es igual.",
+   "en": "It is the same.",
+   "level": "medium",
+   "words": [
+    "es",
+    "igual"
+   ]
+  },
+  {
+   "es": "Todo es igual.",
+   "en": "Everything is the same.",
+   "level": "medium",
+   "words": [
+    "todo",
+    "es",
+    "igual"
+   ]
+  },
+  {
+   "es": "Yo soy igual que tú.",
+   "en": "I am the same as you.",
+   "level": "hard",
+   "words": [
+    "yo",
+    "soy",
+    "igual",
+    "que",
+    "tú"
+   ]
+  },
+  {
+   "es": "Se dice que sí.",
+   "en": "They say yes.",
+   "level": "easy",
+   "words": [
+    "se",
+    "dice",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Él se va a casa.",
+   "en": "He goes home.",
+   "level": "easy",
+   "words": [
+    "él",
+    "se",
+    "va",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Ella quiere aprender español.",
+   "en": "She wants to learn Spanish.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "quiere",
+    "aprender",
+    "español"
+   ]
+  },
+  {
+   "es": "Es importante aprender.",
+   "en": "It is important to learn.",
+   "level": "easy",
+   "words": [
+    "es",
+    "importante",
+    "aprender"
+   ]
+  },
+  {
+   "es": "Creo que sí.",
+   "en": "I think so.",
+   "level": "medium",
+   "words": [
+    "creo",
+    "que",
+    "sí"
+   ]
+  },
+  {
+   "es": "Creo que no.",
+   "en": "I think not.",
+   "level": "medium",
+   "words": [
+    "creo",
+    "que",
+    "no"
+   ]
+  },
+  {
+   "es": "Creo que es verdad.",
+   "en": "I think it is true.",
+   "level": "medium",
+   "words": [
+    "creo",
+    "que",
+    "es",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Creo que hay agua.",
+   "en": "I think there is water.",
+   "level": "medium",
+   "words": [
+    "creo",
+    "que",
+    "hay",
+    "agua"
+   ]
+  },
+  {
+   "es": "Gracias a Dios.",
+   "en": "Thank God.",
+   "level": "medium",
+   "words": [
+    "gracias",
+    "a",
+    "dios"
+   ]
+  },
+  {
+   "es": "Puede enseñar español.",
+   "en": "He can teach Spanish.",
+   "level": "medium",
+   "words": [
+    "puede",
+    "enseñar",
+    "español"
+   ]
+  },
+  {
+   "es": "¿Puede enseñar la casa?",
+   "en": "Can you show the house?",
+   "level": "medium",
+   "words": [
+    "puede",
+    "enseñar",
+    "la",
+    "casa"
+   ]
+  },
+  {
+   "es": "Es el único hijo.",
+   "en": "He is the only son.",
+   "level": "medium",
+   "words": [
+    "es",
+    "el",
+    "único",
+    "hijo"
+   ]
+  },
+  {
+   "es": "Es mi único trabajo.",
+   "en": "It is my only job.",
+   "level": "medium",
+   "words": [
+    "es",
+    "mi",
+    "único",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Puede mandar el correo.",
+   "en": "He can send the mail.",
+   "level": "medium",
+   "words": [
+    "puede",
+    "mandar",
+    "el",
+    "correo"
+   ]
+  },
+  {
+   "es": "Debe mandar el correo hoy.",
+   "en": "He must send the mail today.",
+   "level": "medium",
+   "words": [
+    "debe",
+    "mandar",
+    "el",
+    "correo",
+    "hoy"
+   ]
+  },
+  {
+   "es": "Algunas personas no tienen casa.",
+   "en": "Some people have no house.",
+   "level": "medium",
+   "words": [
+    "algunas",
+    "personas",
+    "no",
+    "tienen",
+    "casa"
+   ]
+  },
+  {
+   "es": "Incluso yo sé la verdad.",
+   "en": "Even I know the truth.",
+   "level": "easy",
+   "words": [
+    "incluso",
+    "yo",
+    "sé",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Todos, incluso ella.",
+   "en": "Everyone, even her.",
+   "level": "easy",
+   "words": [
+    "todos",
+    "incluso",
+    "ella"
+   ]
+  },
+  {
+   "es": "Querer es poder.",
+   "en": "Where there is a will, there is a way.",
+   "level": "medium",
+   "words": [
+    "querer",
+    "es",
+    "poder"
+   ]
+  },
+  {
+   "es": "Es importante querer a la familia.",
+   "en": "It is important to love the family.",
+   "level": "medium",
+   "words": [
+    "es",
+    "importante",
+    "querer",
+    "a",
+    "la",
+    "familia"
+   ]
+  },
+  {
+   "es": "No hay ningún problema.",
+   "en": "There is no problem.",
+   "level": "medium",
+   "words": [
+    "no",
+    "hay",
+    "ningún",
+    "problema"
+   ]
+  },
+  {
+   "es": "No tiene ningún libro.",
+   "en": "He has no book.",
+   "level": "medium",
+   "words": [
+    "no",
+    "tiene",
+    "ningún",
+    "libro"
+   ]
+  },
+  {
+   "es": "Hasta la vista.",
+   "en": "See you later.",
+   "level": "medium",
+   "words": [
+    "hasta",
+    "la",
+    "vista"
+   ]
+  },
+  {
+   "es": "Tiene una vista de la ciudad.",
+   "en": "It has a view of the city.",
+   "level": "medium",
+   "words": [
+    "tiene",
+    "una",
+    "vista",
+    "de",
+    "la",
+    "ciudad"
+   ]
+  },
+  {
+   "es": "El campo es verde.",
+   "en": "The countryside is green.",
+   "level": "medium",
+   "words": [
+    "el",
+    "campo",
+    "es",
+    "verde"
+   ]
+  },
+  {
+   "es": "Ella tiene razón.",
+   "en": "She is right.",
+   "level": "medium",
+   "words": [
+    "ella",
+    "tiene",
+    "razón"
+   ]
+  },
+  {
+   "es": "No tiene razón.",
+   "en": "He is not right.",
+   "level": "medium",
+   "words": [
+    "no",
+    "tiene",
+    "razón"
+   ]
+  },
+  {
+   "es": "Es un programa público.",
+   "en": "It is a public program.",
+   "level": "easy",
+   "words": [
+    "es",
+    "un",
+    "programa",
+    "público"
+   ]
+  },
+  {
+   "es": "Nos dice la verdad.",
+   "en": "He tells us the truth.",
+   "level": "easy",
+   "words": [
+    "nos",
+    "dice",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Eso no es verdad.",
+   "en": "That is not true.",
+   "level": "easy",
+   "words": [
+    "eso",
+    "no",
+    "es",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Por eso no va.",
+   "en": "That is why he is not going.",
+   "level": "easy",
+   "words": [
+    "por",
+    "eso",
+    "no",
+    "va"
+   ]
+  },
+  {
+   "es": "Ha sido un buen día.",
+   "en": "It has been a good day.",
+   "level": "medium",
+   "words": [
+    "ha",
+    "sido",
+    "un",
+    "buen",
+    "día"
+   ]
+  },
+  {
+   "es": "Ha sido el mejor año.",
+   "en": "It has been the best year.",
+   "level": "medium",
+   "words": [
+    "ha",
+    "sido",
+    "el",
+    "mejor",
+    "año"
+   ]
+  },
+  {
+   "es": "Hay once personas en la casa.",
+   "en": "There are eleven people in the house.",
+   "level": "easy",
+   "words": [
+    "hay",
+    "once",
+    "personas",
+    "en",
+    "la",
+    "casa"
+   ]
+  },
+  {
+   "es": "Allí hay una mesa.",
+   "en": "There is a table over there.",
+   "level": "easy",
+   "words": [
+    "allí",
+    "hay",
+    "una",
+    "mesa"
+   ]
+  },
+  {
+   "es": "Él está aquí y ella está allí.",
+   "en": "He is here and she is there.",
+   "level": "easy",
+   "words": [
+    "él",
+    "está",
+    "aquí",
+    "y",
+    "ella",
+    "allí"
+   ]
+  },
+  {
+   "es": "Aquí es mi casa y allí es el trabajo.",
+   "en": "Here is my house and there is work.",
+   "level": "easy",
+   "words": [
+    "aquí",
+    "es",
+    "mi",
+    "casa",
+    "y",
+    "allí",
+    "el",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Es una cosa importante.",
+   "en": "It is an important thing.",
+   "level": "easy",
+   "words": [
+    "es",
+    "una",
+    "cosa",
+    "importante"
+   ]
+  },
+  {
+   "es": "Cada cosa tiene su tiempo.",
+   "en": "Everything has its time.",
+   "level": "easy",
+   "words": [
+    "cada",
+    "cosa",
+    "tiene",
+    "su",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "¿Cuál es tu casa?",
+   "en": "Which is your house?",
+   "level": "easy",
+   "words": [
+    "cuál",
+    "es",
+    "tu",
+    "casa"
+   ]
+  },
+  {
+   "es": "¿Cuál es el problema?",
+   "en": "What is the problem?",
+   "level": "medium",
+   "words": [
+    "cuál",
+    "es",
+    "el",
+    "problema"
+   ]
+  },
+  {
+   "es": "Este es mi trabajo.",
+   "en": "This is my job.",
+   "level": "easy",
+   "words": [
+    "este",
+    "es",
+    "mi",
+    "trabajo"
+   ]
+  },
+  {
+   "es": "Este perro es nuevo.",
+   "en": "This dog is new.",
+   "level": "easy",
+   "words": [
+    "este",
+    "perro",
+    "es",
+    "nuevo"
+   ]
+  },
+  {
+   "es": "Ella te dice adiós.",
+   "en": "She says goodbye to you.",
+   "level": "easy",
+   "words": [
+    "ella",
+    "te",
+    "dice",
+    "adiós"
+   ]
+  },
+  {
+   "es": "Sé la verdad.",
+   "en": "I know the truth.",
+   "level": "easy",
+   "words": [
+    "sé",
+    "la",
+    "verdad"
+   ]
+  },
+  {
+   "es": "No sé nada.",
+   "en": "I know nothing.",
+   "level": "easy",
+   "words": [
+    "no",
+    "sé",
+    "nada"
+   ]
+  },
+  {
+   "es": "Sé que es importante.",
+   "en": "I know it is important.",
+   "level": "easy",
+   "words": [
+    "sé",
+    "que",
+    "es",
+    "importante"
+   ]
+  },
+  {
+   "es": "Vale, es verdad.",
+   "en": "OK, it is true.",
+   "level": "easy",
+   "words": [
+    "vale",
+    "es",
+    "verdad"
+   ]
+  },
+  {
+   "es": "Vale, tengo tiempo.",
+   "en": "OK, I have time.",
+   "level": "easy",
+   "words": [
+    "vale",
+    "tengo",
+    "tiempo"
+   ]
+  },
+  {
+   "es": "Luego va a casa.",
+   "en": "Then he goes home.",
+   "level": "easy",
+   "words": [
+    "luego",
+    "va",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Primero el trabajo, luego el vino.",
+   "en": "First work, then wine.",
+   "level": "easy",
+   "words": [
+    "primero",
+    "el",
+    "trabajo",
+    "luego",
+    "vino"
+   ]
+  },
+  {
+   "es": "Hasta luego.",
+   "en": "See you later.",
+   "level": "easy",
+   "words": [
+    "hasta",
+    "luego"
+   ]
+  },
+  {
+   "es": "Aunque es tarde, va a casa.",
+   "en": "Although it is late, he goes home.",
+   "level": "medium",
+   "words": [
+    "aunque",
+    "es",
+    "tarde",
+    "va",
+    "a",
+    "casa"
+   ]
+  },
+  {
+   "es": "Aunque hay frío, el día es bueno.",
+   "en": "Although it is cold, the day is good.",
+   "level": "medium",
+   "words": [
+    "aunque",
+    "hay",
+    "frío",
+    "el",
+    "día",
+    "es",
+    "bueno"
+   ]
+  },
+  {
+   "es": "El perro está en la casa.",
+   "en": "The dog is in the house.",
+   "level": "easy",
+   "words": [
+    "el",
+    "perro",
+    "está",
+    "en",
+    "la",
+    "casa"
+   ]
+  },
+  {
+   "es": "Mi perro es blanco.",
+   "en": "My dog is white.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "perro",
+    "es",
+    "blanco"
+   ]
+  },
+  {
+   "es": "Son las nueve.",
+   "en": "It is nine o'clock.",
+   "level": "medium",
+   "words": [
+    "son",
+    "las",
+    "nueve"
+   ]
+  },
+  {
+   "es": "Tengo nueve años.",
+   "en": "I am nine years old.",
+   "level": "easy",
+   "words": [
+    "tengo",
+    "nueve",
+    "años"
+   ]
+  },
+  {
+   "es": "Mi casa es nueva y tengo nueve años.",
+   "en": "My house is new and I am nine years old.",
+   "level": "easy",
+   "words": [
+    "mi",
+    "casa",
+    "es",
+    "nueva",
+    "y",
+    "tengo",
+    "nueve",
+    "años"
+   ]
+  }
+ ]
+}
