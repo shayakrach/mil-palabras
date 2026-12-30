@@ -37,6 +37,12 @@ function confusingList(){const on=confusingSet(),m={};
  for(const r of st.log){if(r[2]==='confusing'&&r[7]==='on'&&on.has(r[6])){const o=m[r[6]]||(m[r[6]]={n:0,last:0,mix:{}});o.n++;o.last=Math.max(o.last,r[0])}}
  for(const r of st.log){if(r[2]!=='answer'||!m[r[6]]||r[7]==='k')continue;const x=r[13]||{},p=x.picked||x.typed;if(p)m[r[6]].mix[p]=(m[r[6]].mix[p]||0)+1}
  return Object.entries(m).map(([i,o])=>({es:W[i].es,en:W[i].en,marked:o.n,last:new Date(o.last).toISOString().slice(0,10),mixedWith:Object.entries(o.mix).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,n])=>w+' x'+n)})).sort((a,b)=>b.marked-a.marked)}
+/* v1.75.0: the common mistakes of every word, not only the marked ones: which option or word was picked instead of the right one (word cards and the Confusions game). Top 40 pairs. */
+function mixupList(){const m={};
+ for(const r of st.log){if(r[7]==='k'||r[7]==='o')continue;const x=r[13]||{},p=x.picked;if(!p)continue;let w=null,src=null;
+  if(r[2]==='answer'&&r[3]==='es'){const q=W[r[6]];if(q){w=q.es;src='cards'}}else if(r[2]==='conf_answer'){w=r[6];src='game'}
+  if(!w)continue;const k=w+'>'+p+'>'+src,o=m[k]||(m[k]={w,p,src,n:0,last:0});o.n++;o.last=Math.max(o.last,r[0])}
+ return Object.values(m).sort((a,b)=>b.n-a.n||b.last-a.last).slice(0,40).map(o=>({word:o.w,pickedInstead:o.p,times:o.n,last:new Date(o.last).toISOString().slice(0,10),source:o.src}))}
 function exRequests(){const m={};for(const r of st.log){if(r[2]!=='more_ex')continue;const w=W[r[6]];if(!w)continue;const o=m[w.es]||(m[w.es]={n:0,last:0});o.n++;o.last=Math.max(o.last,r[0])}
  return Object.entries(m).map(([es,o])=>({es,asked:o.n,last:new Date(o.last).toISOString().slice(0,10)})).sort((a,b)=>b.asked-a.asked)}
 /* The log goes last and newest first, so a reader that cuts the file off loses only the oldest rows. Nothing is dropped. */
@@ -44,7 +50,7 @@ const backupText=()=>JSON.stringify({app:'milpalabras',v:4,logFields:LOGF,logOrd
  /* coach comes before the long parts on purpose (see listenSummary). */
  coach:{speed:speechRate,autoPlay:auto,listenCards:listen,...listenSummary(st.log,st.dirs.es,getSL(),W,Date.now())},
  ...listsOf('es'),byDirection:{es:listsOf('es'),en:listsOf('en')},
- confusing:confusingList(),lowPriority:lowList(),confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
+ confusing:confusingList(),mixups:mixupList(),lowPriority:lowList(),confusions:typeof confBackup==='function'?confBackup():null,moreExamples:exRequests(),
  sentenceCount:getSL().length,st:{...st,log:[...st.log].reverse()}});
 const today=()=>new Date().toISOString().slice(0,10);
 /* Back up: Android's share sheet (pick Drive), or a download where sharing files isn't possible.
