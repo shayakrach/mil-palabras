@@ -279,8 +279,8 @@ document.addEventListener('keydown',e=>{const t=e.target.tagName;if($('menu').op
 function goalLine(){const d=dayInfo();let h='Today <b>'+d.today+(goalN?' / '+goalN:'')+'</b>'+(goalN&&d.today>=goalN?' ✓':goalN?'':' answers');
  if(d.streak)h+=' · '+d.streak+'-day streak';$('goalLine').innerHTML=h}
 const sentOn=()=>mode==='sent'&&slevel!=='all';
-const focusLabel=()=>mode==='sent'?(sentOn()?LEVELS.find(l=>l[0]===slevel)[1]:'Focus'):(filterOn()?topicLabel():realP?'Real '+realP+'%':'Focus');
-const renderTopicsBtn=()=>{$('topicBtnT').textContent=focusLabel();$('topicBtn').classList.toggle('on',mode==='sent'?sentOn():filterOn()||realP>0)};
+const focusLabel=()=>mode==='sent'?(sentOn()?LEVELS.find(l=>l[0]===slevel)[1]:'Focus'):(filterOn()?topicLabel():realPe()?'Real '+realPe()+'%':'Focus');
+const renderTopicsBtn=()=>{$('topicBtnT').textContent=focusLabel();$('topicBtn').classList.toggle('on',mode==='sent'?sentOn():filterOn()||realPe()>0)};
 function stats(){goalLine();renderTopicsBtn();let n=0,l=0,d=0,s=0;for(const w of W){const c=status(w.i);if(c==='susp')s++;else if(c==='new')n++;else if(c==='learned')d++;else l++}
  const tot=W.length-s,SL=getSL(),sc=sentCounts(SL),S=mode==='sent';
  /* In Sentences mode the whole main screen counts sentences, and the page gets the sentence colour. */
@@ -463,30 +463,31 @@ menu.querySelectorAll('.mrow').forEach(b=>b.onclick=()=>selectTab(b.dataset.sec,
 $('menuBack').onclick=()=>selectTab('home',true);
 /* Topics: a button on the practice screen opens a sheet where any number of topics can be ticked. */
 const topicNames=()=>topics.length<=2?topics.map(id=>topicOf(id).n).join(', '):topics.length+' topics';
-const topicLabel=()=>!filterOn()?'All words':realOnly?(topics.length?'Real + '+(topics.length===1?topicOf(topics[0]).n:topics.length+' topics'):'Real words'):topicNames();
+const topicLabel=()=>!filterOn()?'All words':realOn()?(topics.length?'Real + '+(topics.length===1?topicOf(topics[0]).n:topics.length+' topics'):'Real words'):topicNames();
 function topicSummary(){if(mode==='sent'){const SL=getSL();$('topicSum').textContent=SL.filter(x=>slevel==='all'||lvl(x)===slevel).length+' sentences';return}const n=filterOn()?topicWords().length:W.length;$('topicSum').textContent=n?(realOnly?'Real only · ':'')+(topics.length?topics.length+' topic'+(topics.length===1?'':'s')+' · ':'')+n+' words':'No real words in these topics yet'}
 function focusChips(){const S=mode==='sent';$('fWords').classList.toggle('hide',S);$('fSent').classList.toggle('hide',!S);
  chips($('fDecks'),decks.map((d,i)=>[i,d.n]),deck,k=>{deck=+k},()=>{focusChips();renderTopics()});
  chips($('fLevels'),LEVELS.map(([k,t])=>[k,t+' ('+(k==='all'?getSL().length:getSL().filter(x=>lvl(x)===k).length)+')']),slevel,k=>{slevel=k},()=>{focusChips();renderTopics()});
  $('fReal').value=realP;$('fRealV').textContent=realP+'%'}
-function renderTopics(){renderTopicsBtn();$('realChip').setAttribute('aria-pressed',String(realOnly));$('realN').textContent=W.filter(w=>REAL[w.es]).length;
+function renderTopics(){renderTopicsBtn();$('realChip').setAttribute('aria-pressed',String(realOnly));$('realIgn').setAttribute('aria-pressed',String(realIgnore));$('realChip').disabled=realIgnore;$('fReal').disabled=realIgnore;$('fWords').classList.toggle('realoff',realIgnore);$('realN').textContent=W.filter(w=>REAL[w.es]).length;
  $('topicChips').innerHTML=TOPICS.map(t=>'<button type="button" data-id="'+t.id+'" aria-pressed="'+topics.includes(t.id)+'">'+esc(t.n)+' <small>'+t.i.length+'</small></button>').join('');
- $('topicAll').disabled=mode==='sent'?!sentOn():!(filterOn()||realP>0);topicSummary()}
+ $('topicAll').disabled=mode==='sent'?!sentOn():!(filterOn()||realPe()>0||realOnly||realP>0||realIgnore);topicSummary()}
 let topicsBefore='';
-const focusKey=()=>[topics.join(),realOnly,realP,deck,slevel].join('|');
+const focusKey=()=>[topics.join(),realOnly,realIgnore,realP,deck,slevel].join('|');
 function openTopics(){topicsBefore=focusKey();focusChips();renderTopics();$('topicDlg').showModal();$('realChip').focus()}
 function closeTopics(){const d=$('topicDlg');if(!d.open||d.classList.contains('closing'))return;const done=()=>{d.classList.remove('closing');d.close();$('topicBtn').focus();
   if(focusKey()!==topicsBefore){revQ=null;logSettings();saveUI();stats();renderChips();next()}};
  if(reduced())done();else{d.classList.add('closing');setTimeout(done,160)}}
 $('topicBtn').onclick=openTopics;$('topicDone').onclick=closeTopics;$('topicX').onclick=closeTopics;
-$('topicAll').onclick=()=>{if(mode==='sent')slevel='all';else{topics=[];realOnly=false;realP=0}focusChips();renderTopics()};
+$('topicAll').onclick=()=>{if(mode==='sent')slevel='all';else{topics=[];realOnly=false;realIgnore=false;realP=0}focusChips();renderTopics()};
 $('fReal').oninput=()=>{realP=+$('fReal').value;$('fRealV').textContent=realP+'%';renderTopics()};
 $('realChip').onclick=()=>{realOnly=!realOnly;renderTopics();$('realChip').focus()};
+$('realIgn').onclick=()=>{realIgnore=!realIgnore;renderTopics();$('realIgn').focus()};
 $('topicChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;topics=topics.includes(id)?topics.filter(x=>x!==id):[...topics,id];b.setAttribute('aria-pressed',String(topics.includes(id)));renderTopics()};
 $('topicDlg').addEventListener('cancel',e=>{e.preventDefault();closeTopics()});
 $('topicDlg').addEventListener('click',e=>{if(e.target===$('topicDlg'))closeTopics()});
 renderTopics();
-logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,realOnly,realP,meet,guardN,ctxOn});save();
+logEv('open',{extra:{v:appVersion()}});lastSet=JSON.stringify({mode,dir,deck,slevel,auto,lapseX,pickW,brakeN,capN,goalN,theme,listen,missWait,speechRate,topics,realOnly,realIgnore,realP,meet,guardN,ctxOn});save();
 renderChips();stats();next();bkShow();
 
 openFromHash();addEventListener('hashchange',openFromHash);

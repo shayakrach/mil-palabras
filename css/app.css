@@ -313,3 +313,4 @@ dialog#storyDlg[open]{animation:tsIn .22s ease-out}dialog#storyDlg.closing{anima
 .marks{display:flex;gap:10px;justify-content:center;flex-basis:100%}.marks .speak.hide{display:none}
 .box.use{background:color-mix(in srgb,var(--ink,#333) 9%,var(--card));color:var(--muted,inherit)}.box.use:empty{display:none}.meta{flex-wrap:wrap}
 .meta{flex-wrap:nowrap;max-width:calc(100% - 24px);gap:6px}.meta .box{padding:2px 8px;font-size:11.5px;flex:none}.meta .box.use{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;display:block}.meta .box.use:empty{display:none}.meta .rank{flex:none}
+#fWords.realoff .wrow,#fWords.realoff #realChip{opacity:.45}
